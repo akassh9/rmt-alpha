@@ -1,0 +1,564 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage[hidelinks,colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{1B365D}
+\definecolor{ClaudeBlue}{HTML}{2C4DC7}
+\definecolor{GeminiTeal}{HTML}{127A63}
+\definecolor{OpenAICoral}{HTML}{B54534}
+\definecolor{OrthoPurple}{HTML}{6D3FB5}
+\definecolor{RandGray}{HTML}{666662}
+\definecolor{LightGray}{HTML}{9C9C95}
+\definecolor{AmberCtrl}{HTML}{B8742A}
+\definecolor{HeatPos}{HTML}{2C4DC7}
+\definecolor{HeatNeg}{HTML}{A52F26}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlist[itemize]{nosep,leftmargin=1.4em}
+\setlist[enumerate]{nosep,leftmargin=1.6em}
+
+% Helper macro for signed heatmap cells
+\newcommand{\hcell}[1]{%
+  \begingroup
+  \pgfmathsetmacro{\v}{#1}%
+  \pgfmathsetmacro{\absv}{abs(\v)}%
+  \pgfmathparse{\absv > 0.54 ? 1 : 0}%
+  \ifnum\pgfmathresult=1\def\txtcol{white}\else\def\txtcol{black}\fi
+  \pgfmathparse{\v < 0 ? 1 : 0}%
+  \ifnum\pgfmathresult=1
+    \pgfmathsetmacro{\inten}{min(85, round(6 + 68*\absv))}%
+    \edef\x{\noexpand\colorbox{HeatNeg!\inten!white}{\noexpand\makebox[2.1em][c]{\noexpand\textcolor{\txtcol}{\noexpand\scriptsize\ensuremath{#1}}}}}%
+  \else
+    \pgfmathsetmacro{\inten}{min(90, round(5 + 80*\absv))}%
+    \edef\x{\noexpand\colorbox{HeatPos!\inten!white}{\noexpand\makebox[2.1em][c]{\noexpand\textcolor{\txtcol}{\noexpand\scriptsize\ensuremath{+#1}}}}}%
+  \fi
+  \x
+  \endgroup
+}
+\newcommand{\dcell}{\colorbox{black!6}{\makebox[2.1em][c]{\scriptsize ---}}}
+
+\title{\textbf{Same Brain, Same Book: Effective Rank, Direction Skill, and Cross-Lab Crowding in AI-Generated Equity Signals}}
+
+\author{
+  Akash Khanikor\\
+  \small Washington University in St.\ Louis\\
+  \small \href{mailto:khanikor@wustl.edu}{\texttt{khanikor@wustl.edu}}
+}
+
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A growing thesis in quantitative finance holds that frontier large language models (LLMs) wired into automated alpha-search loops will discover large libraries of independent equity signals that compound with model capability. We test this thesis empirically across \textbf{36 signal pools} ($\approx 2{,}724$ real-data signals) spanning three frontier labs---Anthropic (Claude~5.5 Haiku, Sonnet, Opus), Google (Gemini~4 Hydrogen, Neon, Carbon), and OpenAI (GPT-6 Luna, Terra, Sol)---benchmarked against WorldQuant Alpha101, a Gaussian i.i.d.\ null, and a depth-limited random expression grammar on 210 liquid S\&P~500 equities (2020--2026), including an 81-day strictly post-cutoff slice (August--November 2026). Using Marchenko--Pastur random matrix theory, column-shuffle empirical noise edges, noise-trimmed participation ratios at matched pool sizes ($k=38$ held-out; $k=20$ post-cutoff), and raw versus in-sample-aligned book correlations, we establish four findings. First, all models uncover roughly the same number of above-noise factors as random formulas ($\sim 5$--$6$ held-out modes), but concentrate substantially more variance on PC1 (24--36\% vs.\ $19.9\% \pm 2.1\%$ for random formulas), with no upward tier trend detected across capability ladders. Second, \emph{switching labs does not de-crowd a portfolio}: before seeing a single day of market data, Anthropic, Google, and OpenAI converge onto raw equal-weight books correlated at $+0.51$ to $+0.94$ ($+0.59$ to $+0.90$ post-cutoff; PC1 correlation $0.93$--$0.99$) versus $-0.01 \pm 0.19$ for random formulas, driven by a shared textbook prior long 60-day momentum ($r=+0.51$ to $+0.84$) and low volatility ($r=+0.23$ to $+0.75$) and short 20-day reversal ($r=-0.13$ to $-0.83$). Both a three-lab minimal-prompt ablation (removing all factor hints and family enums) and a controlled within-model reasoning ablation (Gemini~4 Carbon at $0$ vs.\ $10{,}337$ thinking tokens/call) leave this pre-data crowding intact. Third, no lab exhibits detectable positive direction skill over random formulas ($\le 52.5\%$ held-out sign hit rate vs.\ $52.5\%$ random and $86.4\%$ published Alpha101). Fourth, once oriented by in-sample returns, even random formulas crowd to $+0.87 \pm 0.02$; forcing in-sample orthogonality ($|r|<0.35$) is the only mechanism that modestly widens real-factor breadth ($4.81 \pm 0.41$ vs.\ $3.42 \pm 0.22$ na\"ive Haiku, Welch $p=0.013$), driven by the filter itself rather than the LLM ($4.67 \pm 0.26$ for random formulas through the same filter, $p=0.63$), and paid for in lower return per unit traded. Across all 36 pools, none clears 5\,bps/side net on our pre-declared headline portfolio. Code, logs, and all 36 signal pools are available at \url{https://github.com/akassh9/rmt-alpha}.
+\end{abstract}
+
+\section{Introduction}
+
+Under the Fundamental Law of Active Management \cite{grinold1989,grinold2000}, a systematic portfolio's information ratio scales as $\mathrm{IR} \approx \mathrm{IC}\sqrt{\mathrm{BR}}$, where $\mathrm{IC}$ measures per-signal forecasting skill and $\mathrm{BR}$ counts the number of \emph{independent} bets---not the raw cardinality of a signal library. As AI-native quantitative funds deploy frontier LLMs to generate and rank thousands or millions of formulaic equity signals, three structural questions determine whether LLM-driven alpha search genuinely expands $\mathrm{IR}$:
+\begin{enumerate}
+  \item \textbf{Effective breadth:} When frontier models invent dozens of price-volume alpha formulas, how many statistically independent factors do they span relative to random expressions drawn from the same syntax, and does scaling up model tiers widen that factor cone?
+  \item \textbf{Cross-lab crowding:} Do separate teams querying \emph{different} frontier labs (Anthropic, Google, OpenAI) build orthogonal books, or do distinct pretraining pipelines converge on the same factors and directions before any backtest runs?
+  \item \textbf{Direction skill and orthogonalization:} Do LLMs predict the profitable sign of their own formulas better than chance, and can an orthogonalizing feedback harness ($|r| < 0.35$) genuinely break the crowding ceiling without destroying net risk-adjusted return?
+\end{enumerate}
+
+Answering these questions requires separating \emph{market geometry} (the low-rank correlation structure of daily US equity price-volume data) from \emph{model behavior} (shared LLM priors), and separating \emph{pre-data crowding} (agreement in raw intended directions) from \emph{backtest-induced crowding} (agreement after orienting formulas to maximize in-sample performance). We construct an end-to-end strictly causal daily US equity evaluation suite over 210 S\&P~500 stocks (2020--2026) and evaluate 36 pools spanning three frontier model families, WorldQuant Alpha101 \cite{kakushadze2016}, a random DSL grammar null, a random-orthogonal control, a three-lab minimal-prompt ablation, and a controlled within-model reasoning ablation.
+
+Our main empirical findings are concise and sobering:
+\begin{itemize}
+  \item \textbf{Same factor count, tighter PC1 concentration.} Every naïve AI pool across Anthropic, Google, and OpenAI uncovers roughly the same number of above-noise modes as random DSL formulas ($\sim 5$--$6$ at matched $k=38$ held-out), but concentrates 24--36\% of variance on PC1 (vs.\ $19.9 \pm 2.1\%$ random), with noise-trimmed participation ratio strictly below Random DSL ($3.08$--$3.90$ vs.\ $4.13 \pm 0.32$) and no upward tier trend detected.
+  \item \textbf{Universal cross-lab pre-data crowding.} Before seeing any market data, Claude~5.5, Gemini~4, and GPT-6 produce $+0.51$ to $+0.94$ raw-correlated books ($0.93$--$0.99$ PC1 correlation) versus $-0.01 \pm 0.19$ for random formulas, because all three labs share a textbook prior long 60-day momentum and low volatility and short 20-day reversal. Stripping all factor hints in a minimal-prompt ablation actually \emph{increases} PC1 concentration ($31.8$--$37.7\%$) and preserves $+0.51$--$+0.81$ cross-lab raw correlation ($0.98$--$0.99$ PC1).
+  \item \textbf{Reasoning depth does not de-crowd.} Increasing Gemini~4 Carbon from $0$ thinking tokens/call (\texttt{LOW}) to $10{,}337$ thinking tokens/call (\texttt{MEDIUM}) leaves raw book correlation between settings at $+0.84$--$+0.91$, trimmed PR at $3.51$ vs.\ $3.47$, and held-out direction hit rate at $48.1\%$ vs.\ $46.9\%$.
+  \item \textbf{No positive direction skill and filter-driven breadth.} Intended formula directions add no detectable positive skill over random formulas ($\le 52.5\%$ held-out across all three labs). Once oriented in-sample, even random formulas crowd to $+0.87 \pm 0.02$. Enforcing $|r| < 0.35$ modestly widens real-factor breadth ($4.81 \pm 0.41$ trimmed PR), but the gain comes from the filter itself---random formulas through the same filter reach $4.67 \pm 0.26$ (Welch $p=0.63$)---and orthogonality lowers gross return per unit traded, leaving net Sharpe negative across all 36 pools at 5\,bps/side.
+\end{itemize}
+
+\section{Experimental Design and Methodology}
+
+\subsection{Universe, Point-in-Time Execution, and Timeline Splits}
+
+We assemble daily split- and dividend-adjusted OHLCV data for $N=210$ liquid S\&P~500 constituents balanced across all 11 GICS sectors from January~2, 2020 through November~27, 2026 ($1{,}736$ trading days; \texttt{GOOG} is dropped so Alphabet is not duplicated alongside \texttt{GOOGL}). Because daily OHLCV lacks intraday trade-weighted prints, \texttt{vwap} is approximated by typical price $(H+L+C)/3$.
+
+To eliminate look-ahead leakage, every signal $S_{t,i}$ computed from information available at $\mathrm{close}(t)$ is converted to cross-sectional dollar-neutral, unit-gross-leverage weights:
+\begin{equation}
+  w_{t,i} = \frac{\tilde{r}_{t,i}}{\sum_{j=1}^{N} |\tilde{r}_{t,j}|}, \qquad \tilde{r}_{t,i} = \mathrm{rank}(S_{t,i}) - \overline{\mathrm{rank}}(S_t),
+\end{equation}
+so that $\sum_i w_{t,i} = 0$ and $\sum_i |w_{t,i}| = 1$ daily. Trades execute at $\mathrm{open}(t+1)$ and hold to $\mathrm{open}(t+2)$, earning forward open-to-open return $R^{\mathrm{fwd}}_{t,i} = \mathrm{open}_{t+2,i}/\mathrm{open}_{t+1,i} - 1$. Daily turnover is $\mathrm{TO}_t = \sum_i |w_{t,i} - w_{t-1,i}|$, and net returns subtract linear transaction costs of $c = 5$\,bps per side ($n_t = g_t - c\,\mathrm{TO}_t$). Because daily rebalancing on liquid megacaps incurs high turnover (median $\approx 0.85$/day on Alpha101), we also evaluate an exponentially weighted moving-average (EMA) smoothed book with $\alpha = 0.2$ ($\approx 5$-day effective holding period), re-normalized daily to preserve exact dollar neutrality and unit gross leverage.
+
+To evaluate both selection out-of-sample performance and strict post-training generalization, the sample splits into three windows (with 2020 reserved as rolling-window warm-up):
+\begin{itemize}
+  \item \textbf{In-sample (IS):} $T_{\mathrm{IS}} = 1{,}005$ trading days (2021-01-01 to 2024-12-31), used exclusively for IS sign orientation, correlation filtering, and portfolio selection.
+  \item \textbf{Held-out (HO):} $T_{\mathrm{HO}} = 476$ trading days (2025-01-01 to 2026-11-24), unseen by our selection code and generation prompts, though overlapping newer models' pretraining windows.
+  \item \textbf{Post-cutoff (PC):} $T_{\mathrm{PC}} = 81$ trading days (2026-08-01 to 2026-11-24), spanning $\approx 31$ to $120+$ days past every model's stated knowledge cutoff ($\approx 31$ days past end-of-June 2026 for Claude~5.5, 61 days past June~1 for GPT-6.1/6.2, 75 days past May~18 for GPT-6 Luna, and $\approx 123$ days past March 2026 for Gemini~4). Because 81-day Sharpe ratios are noisy, we evaluate the post-cutoff window primarily for correlation structure and matched-$k$ ($k=20$, $q=0.247$) spectra.
+\end{itemize}
+
+\subsection{Strictly Causal DSL and Pool Construction}
+
+All human, random, and AI signals are expressed in a single AST-validated, strictly causal price-volume DSL exposing matrices \texttt{open}, \texttt{high}, \texttt{low}, \texttt{close}, \texttt{volume}, \texttt{vwap}, \texttt{returns}, and \texttt{adv20}, cross-sectional operators (\texttt{rank}, \texttt{demean}, \texttt{zscore}, \texttt{scale}, \texttt{sector\_demean}), causal rolling operators with integer windows $d \in [1, 252]$ (\texttt{delay}, \texttt{delta}, \texttt{ts\_mean}, \texttt{ts\_sum}, \texttt{ts\_std}, \texttt{ts\_min}, \texttt{ts\_max}, \texttt{ts\_rank}, \texttt{ts\_corr}, \texttt{ts\_cov}, \texttt{decay\_linear}, \texttt{ts\_argmax}, \texttt{ts\_argmin}), and elementwise arithmetic/nonlinear functions. Higher signal values go long and lower values go short.
+
+We construct \textbf{36 signal pools} across five categories:
+\begin{enumerate}
+  \item \textbf{Null and human controls (12 pools):} A synthetic Gaussian i.i.d.\ matrix ($T_{\mathrm{IS}} \times 80$); 5 independent seeds of a depth-limited, dimensionally sensible \textbf{Random DSL} grammar ($P=80$ each); 5 seeds of \textbf{Random + Ortho} ($P=80$ each) passing random DSL formulas through an in-sample $|r|<0.35$ acceptance filter; and 45 published \textbf{WorldQuant Alpha101} \cite{kakushadze2016} formulas (44 valid with $\ge 250$ active IS days).
+  \item \textbf{Tri-lab naïve pools (17 pools, $P=80$ each, $1{,}360$ signals):} Using the identical \texttt{NAIVE\_SYSTEM} prompt and structured JSON schema across Anthropic Claude~5.5 (Haiku $\times 3$, Sonnet $\times 2$, Opus $\times 1$), Google Gemini~4 (Hydrogen $\times 2$, Neon $\times 2$, Carbon $\times 2$, uniform explicit \texttt{thinkingLevel: LOW}), and OpenAI GPT-6 (Luna $\times 2$, Terra $\times 2$, Sol $\times 1$). Only accepted names/expressions are shown across batch rounds to avoid exact duplicates ($|r| \ge 0.995$); no held-out or post-cutoff returns ever enter any prompt. Every trial is logged for Deflated Sharpe Ratio \cite{bailey2014} accounting.
+  \item \textbf{Orthogonalizing feedback harness (3 pools):} \texttt{harness\_ortho\_r1..r3} runs Claude~5.5 Haiku inside a 24-round collision-feedback loop that rejects any candidate with $\max_j |r_{\mathrm{IS}}(\text{cand}, j)| \ge 0.35$ and returns recent collisions to the prompt.
+  \item \textbf{Minimal-prompt ablation (3 pools):} \texttt{ablation\_minimal\_\{haiku,hydrogen,luna\}\_r1} ($P=80$ each) strips every factor mechanism hint (momentum, reversal, volatility, liquidity, etc.) from the system prompt and removes the \texttt{family} enum from the JSON schema.
+  \item \textbf{Within-model reasoning ablation (2 pools):} \texttt{naive\_gemini\_carbon\_medium\_r1..r2} ($P=80$ each) runs Gemini~4 Carbon at explicit \texttt{MEDIUM} thinking ($\approx 10.3\text{k}$ thinking tokens/call) alongside the untouched \texttt{LOW} ($0$ thinking tokens/call) runs.
+\end{enumerate}
+
+Table~\ref{tab:reasoning} records the verified stated knowledge cutoffs, reasoning configurations, and per-call token telemetry across all models. Notably, direct inspection of a raw Vertex AI \texttt{gemini-4-carbon} response at \texttt{LOW} (\texttt{promptTokenCount}=867, \texttt{candidatesTokenCount}=295, \texttt{totalTokenCount}=1{,}162, 1{,}094 JSON characters $\approx 3.71$\,chars/tok, \texttt{thoughtsTokenCount} absent) confirms Carbon emits zero thinking tokens at \texttt{LOW}. By our pre-declared main-row rule---promote \texttt{Carbon MEDIUM} to Carbon's main row only if its thinking tokens/call fall near Hydrogen/Neon's \texttt{LOW} range ($\sim 1.4$--$1.8\text{k}$)---we retain \texttt{Carbon LOW} as Carbon's uniform-Gemini main row (since \texttt{MEDIUM} averages $10{,}337$ thoughts/call, $\approx 6$--$7\times$ higher) and report \texttt{Carbon MEDIUM} as the controlled reasoning ablation.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Model Knowledge Cutoffs, Reasoning Settings, and Per-Call Token Telemetry.} Usage statistics are averaged across all API calls in \texttt{data/pools/*.json}. In an earlier exploratory Gemini run under omitted (unbounded default) \texttt{thinkingConfig}, two round-3 calls timed out at 180\,s and were discarded; all 6 final \texttt{LOW} Gemini pools were regenerated from scratch with zero retries or timeouts.}
+\label{tab:reasoning}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrrl@{}}
+\toprule
+Model & Cutoff (Source) & Param Sent & Effective Setting & Out/Call & Rea/Th & Ret/TO \\
+\midrule
+\texttt{claude-haiku-5-5} (na\"ive, $n=3$) & Jun 2026 \cite{anthropic2026} & omitted & Adaptive (def.\ \texttt{medium}) & 2,460 & n/a & 0 / 0 \\
+\texttt{claude-haiku-5-5} (ortho, $n=3$) & Jun 2026 \cite{anthropic2026} & omitted & Adaptive (def.\ \texttt{medium}) & 4,076 & n/a & 0 / 0 \\
+\texttt{claude-sonnet-5-5} ($n=2$) & Jun 2026 \cite{anthropic2026} & omitted & Adaptive (def.\ \texttt{high}) & 2,710 & n/a & 0 / 0 \\
+\texttt{claude-opus-5-5} ($n=1$) & Jun 2026 \cite{anthropic2026} & omitted & Adaptive (always on; \texttt{medium}) & 2,095 & n/a & 0 / 0 \\
+\midrule
+\texttt{gemini-4-hydrogen} ($n=2$) & Mar 2026 \cite{deepmind_hyd2026} & \texttt{LOW} & Explicit \texttt{LOW} & 1,663 & 1,375 & 0 / 0 \\
+\texttt{gemini-4-neon} ($n=2$) & Mar 2026 \cite{deepmind_neon2026} & \texttt{LOW} & Explicit \texttt{LOW} & 1,662 & 1,810 & 0 / 0 \\
+\texttt{gemini-4-carbon} ($n=2$, main) & Mar 2026 \cite{deepmind_carb2026} & \texttt{LOW} & Explicit \texttt{LOW} (0 thoughts) & 2,488 & 0 & 0 / 0 \\
+\texttt{gemini-4-carbon} ($n=2$, abl.) & Mar 2026 \cite{deepmind_carb2026} & \texttt{MEDIUM} & Explicit \texttt{MEDIUM} (all $>0$) & 2,178 & 10,337 & 1 / 1$^\dagger$ \\
+\midrule
+\texttt{gpt-6-luna} ($n=2$) & May 18, 2026 \cite{openai_luna2026} & omitted & API default reasoning & 3,461 & 2,316 & 0 / 0 \\
+\texttt{gpt-6.1-terra} ($n=2$) & Jun 1, 2026 \cite{openai_terra2026} & omitted & API default reasoning & 3,294 & 1,828 & 0 / 0 \\
+\texttt{gpt-6.2-sol} ($n=1$) & Jun 1, 2026 \cite{openai_sol2026} & omitted & API default reasoning & 3,813 & 1,313 & 0 / 0 \\
+\midrule
+Minimal abl.\ (Haiku/Hyd/Luna) & As above & omit/\texttt{LOW}/omit & No factor hints, no \texttt{family} & 2.1/1.6/4.2k & n/a / 1.4k / 2.9k & 0 / 0 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}\raggedright\scriptsize $^\dagger$\texttt{carbon\_medium\_r1} logged 1 empty round-1 batch (21 output / 669 thoughts) and 1 logged 360\,s timeout/retry on round 3; \texttt{r2} had 0 retries/timeouts. Claude API does not separate thinking from output tokens.
+\end{table}
+
+\subsection{Spectral, Crowding, Direction-Skill, and Portfolio Estimators}
+
+Let $X \in \mathbb{R}^{T \times P}$ denote the standardized daily gross P\&L matrix of a pool of $P$ signals over $T$ days with aspect ratio $q = P/T$, and let $\lambda_1 \ge \dots \ge \lambda_P \ge 0$ be the eigenvalues of its sample correlation matrix $C = \frac{1}{T} X^\top X$ ($\sum_{i=1}^P \lambda_i = P$). Under an i.i.d.\ Gaussian null \cite{mp1967,laloux1999,potters2020}, eigenvalues lie inside the Marchenko--Pastur bulk $[\lambda_-, \lambda_+]$ where $\lambda_\pm = (1 \pm \sqrt{q})^2$. Because equity returns exhibit heavy tails and volatility clustering, we also estimate an empirical 95th-percentile noise edge $\hat{\lambda}_{0.95}$ by independently permuting the time index of each column of $X$ (destroying cross-sectional correlation while preserving marginal distributions).
+
+Effective breadth is measured by the Participation Ratio (inverse Herfindahl index of the spectrum) and by its \emph{noise-trimmed} counterpart restricted strictly to eigenvalues above the empirical shuffle edge:
+\begin{equation}
+  N_{\mathrm{eff}}^{\mathrm{PR}} = \frac{\left(\sum_{i=1}^P \lambda_i\right)^2}{\sum_{i=1}^P \lambda_i^2} = \frac{P^2}{\sum_{i=1}^P \lambda_i^2},
+  \qquad
+  N_{\mathrm{eff}}^{\mathrm{trim}} = \frac{\left(\sum_{\lambda_i > \hat{\lambda}_{0.95}} \lambda_i\right)^2}{\sum_{\lambda_i > \hat{\lambda}_{0.95}} \lambda_i^2}.
+\end{equation}
+To eliminate pool-size ($P$) and aspect-ratio ($q=P/T$) artifacts when comparing pools of different sizes ($P=38$--$80$) or short windows ($T_{\mathrm{PC}}=81$), we compute \textbf{matched-$k$ subsampled spectra} at $k=38$ on held-out ($q=0.080$, 50 random $k$-column draws $\times$ 60 date shuffles each) and $k=20$ on post-cutoff ($q=0.247$).
+
+For cross-pool crowding between pools $A$ and $B$ on an evaluation window $W \in \{\mathrm{HO}, \mathrm{PC}\}$, we compute:
+\begin{itemize}
+  \item \textbf{Raw book correlation} $r_{\mathrm{raw}}(A, B) = \mathrm{corr}\!\left(\bar{z}^{(W)}_A,\, \bar{z}^{(W)}_B\right)$, where $\bar{z}^{(W)}_A = \frac{1}{P_A}\sum_{j=1}^{P_A} z^{(W)}_{A,j}$ is the standardized equal-weight book in the signals' intended signs.
+  \item \textbf{IS-sign-aligned book correlation} $r_{\mathrm{aligned}}(A, B) = \mathrm{corr}\!\left(\bar{z}^{(W,\mathrm{IS})}_A,\, \bar{z}^{(W,\mathrm{IS})}_B\right)$, where each signal $j$ is first multiplied by $s_j = \mathrm{sign}(\bar{g}^{\mathrm{IS}}_j) \in \{-1, +1\}$ derived strictly from 2021--2024 IS gross returns (never aligned on the window being measured).
+  \item \textbf{PC1 correlation} $|\mathrm{corr}(u^{(1)}_A, u^{(1)}_B)|$ and \textbf{top-$m$ subspace overlap} $\frac{1}{m}\|U_{A,m}^\top U_{B,m}\|_F^2$ ($m=5$), where $U_{A,m} \in \mathbb{R}^{T \times m}$ holds the leading $m$ orthonormal left singular vectors of $X_A$.
+\end{itemize}
+
+For \textbf{direction skill}, we measure the fraction of formulas with strictly positive gross mean return in their intended direction, paired with Wilson 95\% confidence intervals, two-sided Fisher exact $p$-values against the pooled Random DSL reference ($n=400$), and mean signed daily cross-sectional Spearman rank IC. For portfolio returns, we pre-declare a single headline rule: \textbf{Equal-Weight EMA-smoothed ($\alpha=0.2$), IS-sign-aligned} ($w_j = s_j / P$), computing net return with exact sign-invariant transaction cost accounting $r^{\mathrm{net}}_t = \sum_j w_j g_{t,j} - \sum_j |w_j| (g_{t,j} - n_{t,j})$ so flipped weights ($w_j < 0$) never convert transaction costs into profits.
+
+\section{Empirical Results}
+
+\subsection{Finding A: Same Number of Real Factors, Tighter PC1 Concentration}
+
+Table~\ref{tab:breadth} and Figure~\ref{fig:spectra} present the spectral comparison across all 14 pool families at full IS, matched $k=38$ held-out ($q=0.080$), and matched $k=20$ post-cutoff ($q=0.247$).
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=5.4cm,
+  xlabel={Eigenvalue rank $i$ (top 20 of $P$)},
+  ylabel={Eigenvalue $\lambda_i$},
+  xmin=0.5, xmax=20.5, ymin=0, ymax=26,
+  grid=major, grid style={dashed,gray!25},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  legend style={font=\tiny, at={(0.98,0.98)}, anchor=north east, draw=gray!40, fill=white, fill opacity=0.92, cells={anchor=west}},
+]
+\addplot[color=ClaudeBlue, thick, mark=*, mark size=1.2pt] coordinates {
+  (1,23.90) (2,9.73) (3,7.93) (4,4.82) (5,3.13) (6,2.52) (7,2.32) (8,2.21) (9,1.74) (10,1.55)
+  (11,1.42) (12,1.34) (13,1.19) (14,1.12) (15,1.02) (16,0.93) (17,0.86) (18,0.78) (19,0.73) (20,0.71)
+}; \addlegendentry{Claude Opus (IS)}
+\addplot[color=GeminiTeal, thick, mark=square*, mark size=1.1pt] coordinates {
+  (1,21.65) (2,10.98) (3,5.07) (4,3.85) (5,2.54) (6,2.31) (7,1.90) (8,1.70) (9,1.62) (10,1.46)
+  (11,1.36) (12,1.25) (13,1.25) (14,1.17) (15,1.12) (16,1.10) (17,1.02) (18,0.96) (19,0.93) (20,0.88)
+}; \addlegendentry{Gemini Carbon (IS)}
+\addplot[color=OpenAICoral, thick, mark=triangle*, mark size=1.3pt] coordinates {
+  (1,18.85) (2,9.36) (3,4.62) (4,3.39) (5,2.87) (6,2.12) (7,2.02) (8,1.92) (9,1.60) (10,1.41)
+  (11,1.35) (12,1.31) (13,1.24) (14,1.21) (15,1.17) (16,1.13) (17,1.08) (18,1.03) (19,1.01) (20,1.00)
+}; \addlegendentry{OpenAI Sol (IS)}
+\addplot[color=RandGray, thick, densely dashed] coordinates {
+  (1,16.21) (2,10.13) (3,7.76) (4,3.79) (5,3.62) (6,3.10) (7,2.23) (8,1.92) (9,1.61) (10,1.47)
+  (11,1.28) (12,1.24) (13,1.14) (14,1.12) (15,1.08) (16,1.03) (17,0.99) (18,0.98) (19,0.96) (20,0.93)
+}; \addlegendentry{Random DSL (IS)}
+\addplot[color=OrthoPurple, thick] coordinates {
+  (1,5.53) (2,3.54) (3,3.21) (4,2.45) (5,1.99) (6,1.65) (7,1.53) (8,1.38) (9,1.24) (10,1.18)
+  (11,1.08) (12,0.97) (13,0.95) (14,0.91) (15,0.84) (16,0.78) (17,0.71) (18,0.67) (19,0.65) (20,0.61)
+}; \addlegendentry{Haiku+Ortho (HO)}
+\addplot[color=LightGray, dotted, thick] coordinates {(0.5,1.65) (20.5,1.65)};
+\addlegendentry{Emp.\ 95\% edge (1.65)}
+\end{axis}
+\end{tikzpicture}
+\subcaption{Top-20 correlation eigenvalues vs.\ empirical edge}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=5.4cm,
+  xlabel={Raw signal count $k$},
+  ylabel={Participation ratio $N_{\mathrm{eff}}^{\mathrm{PR}}$},
+  xmin=0, xmax=84, ymin=0, ymax=78,
+  grid=major, grid style={dashed,gray!25},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  legend style={font=\tiny, at={(0.03,0.97)}, anchor=north west, draw=gray!40, fill=white, fill opacity=0.92, cells={anchor=west}},
+]
+\addplot[color=LightGray, thick, densely dashed] coordinates {
+  (5,4.98) (10,9.91) (15,14.79) (20,19.63) (30,29.17) (38,36.68) (40,38.52) (50,47.72) (65,61.15) (80,74.26)
+}; \addlegendentry{Gaussian null (74.3)}
+\addplot[color=AmberCtrl, thick] coordinates {
+  (5,4.82) (10,9.10) (15,12.91) (20,16.59) (30,22.67) (38,27.11) (40,28.23) (50,32.53) (65,37.75) (80,42.45)
+}; \addlegendentry{Random+Ortho HO (42.5)}
+\addplot[color=OrthoPurple, thick, mark=diamond*, mark size=1.4pt] coordinates {
+  (5,4.50) (10,7.62) (15,10.45) (20,12.95) (30,15.61) (38,17.50)
+}; \addlegendentry{Haiku+Ortho HO (17.5)}
+\addplot[color=RandGray, thick, densely dotted] coordinates {
+  (5,4.08) (10,6.24) (15,7.91) (20,8.68) (30,10.36) (38,11.43) (40,11.24) (50,11.83) (65,12.55) (80,12.88)
+}; \addlegendentry{Random DSL (12.9)}
+\addplot[color=OpenAICoral, thick] coordinates {
+  (5,3.95) (10,6.58) (15,8.06) (20,9.29) (30,9.83) (38,10.52) (40,10.91) (50,11.27) (65,12.05) (80,12.19)
+}; \addlegendentry{OpenAI Sol (12.2)}
+\addplot[color=GeminiTeal, thick] coordinates {
+  (5,3.68) (10,5.67) (15,6.86) (20,7.25) (30,8.27) (38,8.73) (40,8.93) (50,9.08) (65,9.18) (80,9.52)
+}; \addlegendentry{Gemini Carbon (9.5)}
+\addplot[color=ClaudeBlue, thick] coordinates {
+  (5,3.41) (10,4.95) (15,6.33) (20,6.34) (30,6.99) (38,7.51) (40,7.43) (50,7.52) (65,7.87) (80,8.02)
+}; \addlegendentry{Claude Opus (8.0)}
+\addplot[color=black, thick] coordinates {
+  (5,3.02) (10,4.08) (15,4.31) (20,4.53) (30,4.97) (38,4.98) (40,5.06) (44,5.06)
+}; \addlegendentry{Alpha101 (5.1)}
+\end{axis}
+\end{tikzpicture}
+\subcaption{Breadth saturation ($k$ raw signals vs.\ $N_{\mathrm{eff}}^{\mathrm{PR}}$)}
+\end{subfigure}
+\caption{\textbf{Eigenvalue Spectra and Effective-Rank Saturation Across Frontier Labs.} (a) Every naïve flagship pool spikes sharply on PC1 ($\lambda_1 = 18.9$--$23.9$) while discovering roughly the same count of modes above the empirical 95\% shuffle edge ($\approx 1.65$) as Random DSL ($\lambda_1=16.2$). (b) Raw participation ratio saturates around 8--12 for naïve pools; orthogonalized pools (\texttt{Haiku+Ortho}, \texttt{Random+Ortho}, plotted strictly on held-out 2025--2026) rise higher mainly by spreading variance across below-edge noise modes (see trimmed PR in Table~\ref{tab:breadth}).}
+\label{fig:spectra}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Finding A: Effective Rank, PC1 Concentration, and Matched-$k$ Noise-Trimmed PR Across All Pool Families.} Multi-run families report mean $\pm$ SD across independent runs/seeds. Held-out ($q=0.080$) and post-cutoff ($q=0.247$) columns evaluate matched-$k$ subsamples (50 draws $\times$ 60 date shuffles).}
+\label{tab:breadth}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Pool Family & $P$ & IS Modes & IS PC1 & HO $k{=}38$ PR & HO $k{=}38$ \textbf{Trim} & HO Modes & PC $k{=}20$ PR & PC Trim \\
+\midrule
+Gaussian null & 80 & 0 & 2.1\% & --- & --- & --- & --- & --- \\
+Random DSL ($n{=}5$) & 80 & $8.2{\pm}1.1$ & $19.9{\pm}2.1\%$ & $11.25{\pm}1.40$ & $\mathbf{4.13{\pm}0.32}$ & $5.3{\pm}0.2$ & $6.55{\pm}0.47$ & $1.77{\pm}0.09$ \\
+WorldQuant Alpha101 & 44 & 5 & 40.8\% & 5.70 & \textbf{2.82} & 4.6 & 5.14 & 2.12 \\
+\midrule
+Claude Haiku 5.5 ($n{=}3$) & 80 & $8.7{\pm}0.6$ & $34.5{\pm}3.0\%$ & $6.85{\pm}0.54$ & $\mathbf{3.42{\pm}0.22}$ & $5.5{\pm}0.1$ & $4.10{\pm}0.21$ & $1.48{\pm}0.13$ \\
+Claude Sonnet 5.5 ($n{=}2$) & 80 & $8.0{\pm}1.4$ & $36.3{\pm}3.6\%$ & $5.95{\pm}0.66$ & $\mathbf{3.08{\pm}0.35}$ & $5.0{\pm}0.2$ & $3.97{\pm}0.16$ & $1.49{\pm}0.02$ \\
+Claude Opus 5.5 ($n{=}1$) & 80 & 9 & 29.9\% & 7.73 & \textbf{3.90} & 5.7 & 4.54 & 1.58 \\
+\midrule
+Gemini 4 Hydrogen ($n{=}2$) & 80 & $9.5{\pm}0.7$ & $31.1{\pm}1.9\%$ & $7.24{\pm}0.15$ & $\mathbf{3.89{\pm}0.09}$ & $5.7{\pm}0.0$ & $4.61{\pm}0.09$ & $1.65{\pm}0.11$ \\
+Gemini 4 Neon ($n{=}2$) & 80 & $9.0{\pm}1.4$ & $32.3{\pm}5.8\%$ & $6.87{\pm}1.26$ & $\mathbf{3.78{\pm}0.42}$ & $5.6{\pm}0.2$ & $4.00{\pm}0.63$ & $1.58{\pm}0.21$ \\
+Gemini 4 Carbon ($n{=}2$, \texttt{LOW}) & 80 & $8.5{\pm}0.7$ & $30.4{\pm}4.7\%$ & $7.91{\pm}1.39$ & $\mathbf{3.47{\pm}0.09}$ & $5.0{\pm}0.0$ & $5.13{\pm}1.21$ & $1.89{\pm}0.21$ \\
+\midrule
+OpenAI GPT-6 Luna ($n{=}2$) & 80 & $9.5{\pm}0.7$ & $30.9{\pm}1.2\%$ & $7.18{\pm}0.39$ & $\mathbf{3.61{\pm}0.11}$ & $5.7{\pm}0.3$ & $4.14{\pm}0.06$ & $1.50{\pm}0.05$ \\
+OpenAI GPT-6.1 Terra ($n{=}2$) & 80 & $9.0{\pm}0.0$ & $28.5{\pm}3.0\%$ & $8.16{\pm}0.45$ & $\mathbf{3.57{\pm}0.25}$ & $5.2{\pm}0.2$ & $5.22{\pm}0.62$ & $1.70{\pm}0.22$ \\
+OpenAI GPT-6.2 Sol ($n{=}1$) & 80 & 8 & 23.6\% & 10.76 & \textbf{3.52} & 4.8 & 7.79 & 1.69 \\
+\midrule
+Haiku + Ortho ($n{=}3$) & 38--43 & $8.0{\pm}0.0$ & $8.3{\pm}1.0\%$ & $18.18{\pm}1.16$ & $\mathbf{4.81{\pm}0.41}$ & $5.7{\pm}0.8$ & $8.29{\pm}0.56$ & $1.54{\pm}0.21$ \\
+Random + Ortho ($n{=}5$) & 80 & $10.2{\pm}0.4$ & $5.2{\pm}0.3\%$ & $26.71{\pm}0.54$ & $\mathbf{4.67{\pm}0.26}$ & $5.0{\pm}0.2$ & $11.42{\pm}0.44$ & $1.47{\pm}0.08$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three structural facts stand out:
+\begin{enumerate}
+  \item \textbf{Factor count is invariant; PC1 concentration is not.} Every naïve model uncovers 8--10 IS modes and 4.8--5.7 held-out matched-$k=38$ modes above the empirical 95\% shuffle edge, matching Random DSL ($8.2 \pm 1.1$ IS; $5.3 \pm 0.2$ HO). However, LLMs concentrate 23.6--36.3\% of total variance onto PC1 (vs.\ $19.9 \pm 2.1\%$ Random DSL), placing \emph{every} naïve AI pool strictly below Random DSL ($4.13 \pm 0.32$) on held-out noise-trimmed PR ($3.08$--$3.90$).
+  \item \textbf{No tier trend detected.} Moving from base to flagship tiers produces no detectable upward trend in real-factor breadth (Claude $3.42 \to 3.08 \to 3.90$; Gemini $3.89 \to 3.78 \to 3.47$; OpenAI $3.61 \to 3.57 \to 3.52$), with the caveat that Opus and Sol are $n=1$ (Carbon is $n=2$) and reasoning budgets were not matched across tiers. Although OpenAI Sol achieves a higher \emph{raw} PR ($10.76$), its noise-trimmed PR remains flat ($3.52$, $4.8$ modes), showing the extra dispersion resides in noise eigenvalues.
+  \item \textbf{Not Alpha101 memorization.} Across all $1{,}360$ naïve AI signals, only \emph{one} formula (\texttt{Gemini Neon r2}) matched a normalized Alpha101 expression exactly, and 0--5 formulas per pool had $|r_{\mathrm{IS}}| > 0.90$ with any Alpha101 signal.
+\end{enumerate}
+
+\subsection{Finding B: Switching Labs Does Not De-Crowd You}
+
+Comparing raw book correlations against IS-sign-aligned book correlations separates two distinct crowding channels (Figure~\ref{fig:crowding} and Table~\ref{tab:crowding}).
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\setlength{\tabcolsep}{1.0pt}\renewcommand{\arraystretch}{1.12}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rccccccccc@{}}
+& \scriptsize A101 & \scriptsize Rand & \scriptsize Haik & \scriptsize Opus & \scriptsize Hyd & \scriptsize Carb & \scriptsize Luna & \scriptsize Sol & \scriptsize Orth \\
+\scriptsize A101 & \dcell & \hcell{0.25} & \hcell{-0.26} & \hcell{0.27} & \hcell{0.07} & \hcell{0.39} & \hcell{-0.43} & \hcell{-0.29} & \hcell{-0.23} \\
+\scriptsize Rand & \hcell{0.25} & \dcell & \hcell{-0.17} & \hcell{-0.13} & \hcell{-0.26} & \hcell{-0.31} & \hcell{-0.23} & \hcell{-0.38} & \hcell{-0.01} \\
+\scriptsize Haik & \hcell{-0.26} & \hcell{-0.17} & \dcell & \hcell{0.62} & \hcell{0.78} & \hcell{0.47} & \hcell{0.80} & \hcell{0.79} & \hcell{0.43} \\
+\scriptsize Opus & \hcell{0.27} & \hcell{-0.13} & \hcell{0.62} & \dcell & \hcell{0.86} & \hcell{0.78} & \hcell{0.51} & \hcell{0.67} & \hcell{0.28} \\
+\scriptsize Hyd  & \hcell{0.07} & \hcell{-0.26} & \hcell{0.78} & \hcell{0.86} & \dcell & \hcell{0.79} & \hcell{0.73} & \hcell{0.82} & \hcell{0.39} \\
+\scriptsize Carb & \hcell{0.39} & \hcell{-0.31} & \hcell{0.47} & \hcell{0.78} & \hcell{0.79} & \dcell & \hcell{0.42} & \hcell{0.61} & \hcell{0.15} \\
+\scriptsize Luna & \hcell{-0.43} & \hcell{-0.23} & \hcell{0.80} & \hcell{0.51} & \hcell{0.73} & \hcell{0.42} & \dcell & \hcell{0.85} & \hcell{0.40} \\
+\scriptsize Sol  & \hcell{-0.29} & \hcell{-0.38} & \hcell{0.79} & \hcell{0.67} & \hcell{0.82} & \hcell{0.61} & \hcell{0.85} & \dcell & \hcell{0.35} \\
+\scriptsize Orth & \hcell{-0.23} & \hcell{-0.01} & \hcell{0.43} & \hcell{0.28} & \hcell{0.39} & \hcell{0.15} & \hcell{0.40} & \hcell{0.35} & \dcell \\
+\end{tabular}}
+\subcaption{Held-out \textbf{Raw} book $r$ (pre-data intended signs)}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\setlength{\tabcolsep}{1.0pt}\renewcommand{\arraystretch}{1.12}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rccccccccc@{}}
+& \scriptsize A101 & \scriptsize Rand & \scriptsize Haik & \scriptsize Opus & \scriptsize Hyd & \scriptsize Carb & \scriptsize Luna & \scriptsize Sol & \scriptsize Orth \\
+\scriptsize A101 & \dcell & \hcell{0.65} & \hcell{0.52} & \hcell{0.37} & \hcell{0.44} & \hcell{0.62} & \hcell{0.42} & \hcell{0.24} & \hcell{0.24} \\
+\scriptsize Rand & \hcell{0.65} & \dcell & \hcell{0.84} & \hcell{0.77} & \hcell{0.80} & \hcell{0.59} & \hcell{0.78} & \hcell{0.42} & \hcell{0.65} \\
+\scriptsize Haik & \hcell{0.52} & \hcell{0.84} & \dcell & \hcell{0.87} & \hcell{0.90} & \hcell{0.58} & \hcell{0.90} & \hcell{0.52} & \hcell{0.64} \\
+\scriptsize Opus & \hcell{0.37} & \hcell{0.77} & \hcell{0.87} & \dcell & \hcell{0.91} & \hcell{0.53} & \hcell{0.87} & \hcell{0.62} & \hcell{0.63} \\
+\scriptsize Hyd  & \hcell{0.44} & \hcell{0.80} & \hcell{0.90} & \hcell{0.91} & \dcell & \hcell{0.64} & \hcell{0.88} & \hcell{0.59} & \hcell{0.64} \\
+\scriptsize Carb & \hcell{0.62} & \hcell{0.59} & \hcell{0.58} & \hcell{0.53} & \hcell{0.64} & \dcell & \hcell{0.55} & \hcell{0.39} & \hcell{0.33} \\
+\scriptsize Luna & \hcell{0.42} & \hcell{0.78} & \hcell{0.90} & \hcell{0.87} & \hcell{0.88} & \hcell{0.55} & \dcell & \hcell{0.48} & \hcell{0.65} \\
+\scriptsize Sol  & \hcell{0.24} & \hcell{0.42} & \hcell{0.52} & \hcell{0.62} & \hcell{0.59} & \hcell{0.39} & \hcell{0.48} & \dcell & \hcell{0.35} \\
+\scriptsize Orth & \hcell{0.24} & \hcell{0.65} & \hcell{0.64} & \hcell{0.63} & \hcell{0.64} & \hcell{0.33} & \hcell{0.65} & \hcell{0.35} & \dcell \\
+\end{tabular}}
+\subcaption{Held-out \textbf{IS-aligned} book $r$ (signs fixed on IS)}
+\end{subfigure}
+\caption{\textbf{Finding B: Pre-Data vs.\ Backtest-Induced Cross-Lab Crowding (Held-Out, $T=476$).} (a) In intended directions prior to any backtest, Random DSL is uncorrelated/slightly negative, while the $6\times 6$ block spanning Anthropic (Haiku, Opus), Google (Hydrogen, Carbon), and OpenAI (Luna, Sol) forms a tightly correlated cluster ($+0.42$ to $+0.86$). (b) Once oriented by IS gross signs, Random DSL crowds almost identically to the LLMs ($+0.77$--$+0.84$), while \texttt{Haiku+Ortho} lowers crowding modestly.}
+\label{fig:crowding}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Within-Group and Cross-Lab Crowding Summary (Held-Out $T=476$ and Post-Cutoff $T=81$).}}
+\label{tab:crowding}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Comparison & HO Raw $r$ & HO \textbf{IS-Aligned} $r$ & PC Raw / \textbf{Aligned} $r$ & HO PC1 $r$ / Sub$_5$ \\
+\midrule
+Within Random DSL (5 seeds, 10 pairs) & $-0.012{\pm}0.194$ & $\mathbf{+0.874{\pm}0.023}$ & --- / $\mathbf{+0.896{\pm}0.028}$ & --- \\
+Within Random + Ortho (5 seeds) & $-0.018{\pm}0.154$ & $+0.351{\pm}0.065$ & --- / $+0.316{\pm}0.153$ & --- \\
+Within Claude Haiku (3) / Sonnet (2) & $\mathbf{+0.78}$ / $\mathbf{+0.82}$ & $+0.85$ / $+0.93$ & --- / $+0.90$ / $+0.93$ & --- \\
+Within Gemini Hyd (2) / Neon (2) / Carb (2) & $\mathbf{+0.90 / +0.84 / +0.87}$ & $+0.91 / +0.94 / +0.60$ & $+0.92 / +0.84 / +0.90$ & --- \\
+Within OpenAI Luna (2) / Terra (2) & $\mathbf{+0.96}$ / $\mathbf{+0.95}$ & $+0.94$ / $+0.90$ & $\mathbf{+0.98 / +0.96}$ / $+0.96 / +0.92$ & --- \\
+Within Haiku + Ortho (3 runs) & $+0.151{\pm}0.277$ & $+0.640{\pm}0.058$ & $+0.09$ / $+0.544{\pm}0.076$ & --- \\
+\midrule
+Claude Opus vs.\ Gemini Hyd / Neon / Carb & $\mathbf{+0.86 / +0.93 / +0.78}$ & $+0.91 / +0.95 / +0.53$ & $\mathbf{+0.86 / +0.91 / +0.85}$ & $\mathbf{0.93\text{--}0.98}$ / 76--87\% \\
+Claude Opus vs.\ OpenAI Luna / Terra / Sol & $\mathbf{+0.51 / +0.79 / +0.67}$ & $+0.87 / +0.76 / +0.62$ & $+0.59 / +0.77 / +0.63$ & $\mathbf{0.95\text{--}0.99}$ / 79--87\% \\
+Gemini vs.\ OpenAI (Hyd--Luna / Neon--Terra / Carb--Sol) & $\mathbf{+0.73 / +0.85 / +0.61}$ & $+0.88 / +0.81 / +0.39$ & $\mathbf{+0.85 / +0.86 / +0.61}$ & $\mathbf{0.95\text{--}0.96}$ / 70--88\% \\
+Haiku + Ortho ($r_1$) vs.\ Opus / Carbon / Sol & $+0.28 / +0.15 / +0.35$ & $+0.63 / +0.33 / +0.35$ & $+0.53 / +0.45 / +0.63$ & $0.45\text{--}0.56$ / 44--55\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Pre-data crowding is uniquely shared across all three frontier labs.} Random DSL seeds have arbitrary sign and average $-0.012 \pm 0.194$ raw book correlation. By contrast, within-lab repeats correlate at $+0.78$ to $+0.96$ raw, and \emph{cross-lab} pairs correlate at $+0.51$ to $+0.93$ raw held-out ($+0.59$ to $+0.91$ strictly post-cutoff), sharing a $0.93$--$0.99$-correlated PC1 and 70--88\% top-5 subspace overlap.
+  \item \textbf{Backtest-induced crowding is universal.} Once directions are oriented by IS returns, five independent Random DSL seeds jump from $-0.01$ to $+0.874 \pm 0.023$ held-out ($+0.896$ post-cutoff)---virtually indistinguishable from naïve LLMs ($+0.85$--$+0.94$ within-lab). Book-level crowding after backtesting is largely imposed by what daily OHLCV data rewards.
+  \item \textbf{Decorrelating noise does not count.} Low IS-aligned crowding matters only if the book retains return. \texttt{Random+Ortho} lowers within-group IS-aligned correlation to $0.35 \pm 0.07$, but with erratic gross returns ($0.33\%/\text{yr}$, Sharpe $+0.58 \pm 0.56$) and a $-5.62 \pm 1.00$ net collapse from turnover.
+\end{itemize}
+
+\subsection{Mechanism and Ablations: Shared Textbook Priors, Prompt Conditioning, and Reasoning Depth}
+
+Why do three separate frontier labs converge on the same raw book before seeing data? Correlating each pool's raw equal-weight held-out book against four elementary textbook benchmarks---5-day reversal (\texttt{rev\_5d}), 20-day reversal (\texttt{rev\_20d}), 60-day momentum (\texttt{mom\_60d}), and 20-day low volatility (\texttt{low\_vol\_20d})---exposes the shared prior directly (Figure~\ref{fig:loadings}). Every naïve model across Anthropic, Google, and OpenAI loads positively on \texttt{mom\_60d} ($+0.51$ to $+0.84$) and \texttt{low\_vol\_20d} ($+0.23$ to $+0.75$) and negatively on \texttt{rev\_20d} ($-0.13$ to $-0.83$).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.78\textwidth, height=6.6cm,
+  bar width=3.0pt,
+  xlabel={Held-out raw equal-weight book correlation with textbook factors ($T=476$)},
+  xmin=-0.95, xmax=0.95,
+  ytick=data,
+  yticklabels={
+    Minimal Luna,
+    Minimal Hydrogen,
+    Minimal Haiku,
+    Carbon MEDIUM ($r_1$),
+    Carbon LOW ($r_1$),
+    OpenAI Sol,
+    OpenAI Terra,
+    OpenAI Luna,
+    Gemini Neon,
+    Gemini Hydrogen,
+    Claude Opus,
+    Claude Sonnet,
+    Claude Haiku
+  },
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\scriptsize},
+  xlabel style={font=\footnotesize},
+  xmajorgrids=true, grid style={dashed,gray!25},
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={solid,black!60}},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none, /tikz/every even column/.append style={column sep=8pt}},
+  enlarge y limits=0.05,
+]
+\addplot[fill=ClaudeBlue!85, draw=none] coordinates {
+  (0.57,0) (0.68,1) (0.57,2) (0.53,3) (0.51,4) (0.84,5) (0.75,6) (0.71,7) (0.67,8) (0.66,9) (0.63,10) (0.65,11) (0.61,12)
+}; \addlegendentry{\texttt{mom\_60d} (IS $-0.25$, HO $-0.86$)}
+\addplot[fill=GeminiTeal!85, draw=none] coordinates {
+  (0.42,0) (0.34,1) (0.60,2) (0.42,3) (0.23,4) (0.49,5) (0.48,6) (0.58,7) (0.62,8) (0.63,9) (0.60,10) (0.75,11) (0.64,12)
+}; \addlegendentry{\texttt{low\_vol\_20d} (IS $-0.78$, HO $-0.95$)}
+\addplot[fill=OpenAICoral!85, draw=none] coordinates {
+  (-0.84,0) (-0.73,1) (-0.69,2) (-0.17,3) (-0.13,4) (-0.69,5) (-0.57,6) (-0.83,7) (-0.37,8) (-0.41,9) (-0.25,10) (-0.55,11) (-0.60,12)
+}; \addlegendentry{\texttt{rev\_20d} (IS $+0.06$, HO $+0.26$)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Shared Pre-Data Textbook Prior Across Labs and Ablations.} Every model across Anthropic, Google, and OpenAI---including all three minimal-prompt ablations (no factor hints) and both Carbon reasoning levels ($0$ vs.\ $10.3\text{k}$ thoughts/call)---loads positively on 60-day momentum and low volatility and negatively on 20-day reversal.}
+\label{fig:loadings}
+\end{figure}
+
+Two controlled ablations (Table~\ref{tab:ablations}) rule out prompt conditioning and missing reasoning tokens as explanations:
+\begin{enumerate}
+  \item \textbf{Minimal-prompt ablation:} Because \texttt{NAIVE\_SYSTEM} names factor mechanisms and fixes a \texttt{family} enum while Random DSL sees neither, factor convergence in Table~\ref{tab:breadth} is conditional on that prompt. Stripping every mechanism name and deleting the \texttt{family} field across Haiku, Hydrogen, and Luna actually \emph{raises} PC1 share ($31.8$--$37.7\%$), keeps each pool $+0.66$--$+0.82$ raw-correlated with its original pool ($0.94$--$0.95$ PC1), and preserves $+0.51$--$+0.81$ cross-lab raw correlation ($0.98$--$0.99$ PC1) with the same momentum/low-vol loadings.
+  \item \textbf{Within-model reasoning ablation (\texttt{Carbon MEDIUM} vs.\ \texttt{LOW}):} Turning on $10{,}337$ thinking tokens/call inside \texttt{gemini-4-carbon} ($n=2$ each) produces $+0.84$--$+0.91$ raw book correlation between \texttt{MEDIUM} and \texttt{LOW} ($+0.86$--$+0.93$ post-cutoff; 78--89\% top-5 subspace overlap), identical matched-$k=38$ trimmed PR ($3.51$ vs.\ $3.47$), identical chance-level direction hit rate ($48.1\%$ vs.\ $46.9\%$), and the same low headline Sharpe ($+0.45$ vs.\ $+0.31$ gross). Within the same model, extra reasoning did not change crowding or direction skill.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Controlled Ablations: Minimal Prompt (No Factor Hints) and Within-Model Reasoning (\texttt{Carbon MEDIUM} vs.\ \texttt{LOW}).}}
+\label{tab:ablations}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Ablation Pool & Thoughts/Call & IS PC1 & HO $k{=}38$ Trim & Raw $r$ vs.\ Baseline (HO / PC) & HO Dir Hit & HO EW Gross / Net \\
+\midrule
+\texttt{ablation\_minimal\_haiku} & n/a & 37.7\% & 3.34 & $+0.76$ / $+0.83$ (0.95 PC1) & 41.2\% & $+1.02$ / $-2.85$ \\
+\texttt{ablation\_minimal\_hydrogen} & 1,350 & 34.8\% & 3.78 & $+0.66$ / $+0.71$ (0.94 PC1) & 51.2\% & $+1.19$ / $-1.34$ \\
+\texttt{ablation\_minimal\_luna} & 2,934 & 31.8\% & 4.02 & $+0.82$ / $+0.89$ (0.94 PC1) & 28.7\% & $+0.63$ / $-3.23$ \\
+\midrule
+\texttt{Carbon LOW} ($n{=}2$, main) & 0 & $30.4{\pm}4.7\%$ & $3.47{\pm}0.09$ & Within-group $+0.87$ / $+0.90$ & 46.9\% & $+0.31$ / $-1.60$ \\
+\texttt{Carbon MEDIUM} ($n{=}2$, abl.) & 10,337 & $28.4{\pm}0.9\%$ & $3.51{\pm}0.17$ & vs.\ \texttt{LOW}: $\mathbf{+0.84\text{--}+0.91}$ & 48.1\% & $+0.45$ / $-1.20$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Finding C: Zero Detectable Positive Direction Skill}
+
+Table~\ref{tab:direction} reports the share of signals earning positive gross mean return in their intended direction. Published Alpha101 formulas---which carry publication and backtest sign selection---hit $70.5\%$ IS and $86.4\%$ held-out ($p < 0.0001$, mean signed IC $+0.0035$). Across all three frontier labs, the minimal-prompt ablation, the Carbon reasoning ablation, and the orthogonal harness, \emph{no} pool exceeds Random DSL's $52.5\%$ held-out hit rate.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Finding C: Intended-Direction Hit Rates, Fisher Exact $p$-Values vs.\ Pooled Random DSL ($n=400$), and Mean Signed Daily Rank IC.}}
+\label{tab:direction}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Pool Family & $n$ & IS Hit Rate & HO Hit Rate (95\% CI) & HO $p$ vs.\ Rand & HO Signed IC \\
+\midrule
+WorldQuant Alpha101 & 44 & 70.5\% & \textbf{86.4\%} [73.3--93.6\%] & $<0.0001$ & $+0.0035$ \\
+Pooled Random DSL (5 seeds) & 400 & 52.2\% & \textbf{52.5\%} [47.6--57.4\%] & ref & $+0.0002$ \\
+Pooled Random + Ortho (5 seeds) & 400 & 54.8\% & 49.8\% [44.9--54.6\%] & 0.48 & $-0.0003$ \\
+\midrule
+Claude Haiku / Sonnet / Opus & 240/160/80 & 52.5 / 44.4 / 37.5\% & 45.4 / 43.1 / 52.5\% & 0.087 / 0.050 / 1.00 & $-0.0009$ to $-0.0006$ \\
+Gemini Hyd / Neon / Carb (\texttt{LOW}) & 160 each & 49.4 / 45.0 / 48.1\% & 37.5 / 43.8 / 46.9\% & 0.0015 / 0.075 / 0.26 & $-0.0011$ to $+0.0010$ \\
+Gemini Carbon (\texttt{MEDIUM}) & 160 & 44.4\% & 48.1\% [40.5--55.8\%] & 0.35 & $+0.0001$ \\
+OpenAI Luna / Terra / Sol & 160/160/80 & 41.2 / 48.8 / 43.8\% & \textbf{24.4 / 35.6 / 32.5\%} & $<0.0001$--0.0014 & $-0.0028$ to $-0.0007$ \\
+Haiku + Ortho (3 runs) & 120 & 47.5\% & 47.5\% [38.8--56.4\%] & 0.35 & $-0.0004$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Crucially, OpenAI's $24.4$--$35.6\%$ held-out hit rates (and Gemini Hydrogen's $37.5\%$ held-out or Claude Opus's $37.5\%$ IS across $\sim 20$ Fisher tests) should \emph{not} be interpreted as independent anti-skill. Binomial and Fisher tests assume independent draws, whereas OpenAI's formulas load most heavily onto \texttt{mom\_60d} ($+0.71$--$+0.84$) and \texttt{low\_vol\_20d} ($+0.48$--$+0.58$), and \emph{both} factors lost money in-sample as well as held-out (\texttt{mom\_60d}: IS $-0.25$, HO $-0.86$, PC $-3.09$; \texttt{low\_vol\_20d}: IS $-0.78$, HO $-0.95$). Low held-out hit rates are a direct consequence of correlated textbook-prior crowding catching the wrong side of a single regime.
+
+\subsection{Finding D: The Filter Drives Breadth, at a Cost in Return per Trade}
+
+Putting Haiku inside the $|r|<0.35$ collision-feedback harness hits a consistent semantic gravity well across three independent runs: $8.6 \pm 0.6\%$ acceptance ($38/468$, $39/458$, $43/463$ trials), versus $26.3\%$ for blind \texttt{Random+Ortho}. On held-out matched $k=38$ trimmed PR, \texttt{Haiku+Ortho} ($4.81 \pm 0.41$) significantly widens over naïve Haiku ($3.42 \pm 0.22$, Welch $t=5.14$, $p=0.013$), sits marginally above Random DSL ($4.13 \pm 0.32$, Welch $t=2.46$, $p=0.079$), and is \textbf{statistically indistinguishable from \texttt{Random+Ortho}} ($4.67 \pm 0.26$, Welch $t=0.53$, $p=0.63$). Thus the $|r|<0.35$ filter---not the LLM---drives the modest real-factor breadth gain.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Finding D: Pre-Declared Headline Portfolio (\texttt{Smoothed EW}, $\alpha=0.2$, IS-Sign-Aligned) Across All Pool Families.} Cost drag is annualized gross minus net return ($\%/\text{yr}$).}
+\label{tab:portfolio}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Pool Family & HO Gross SR & HO Net SR & Gross Ret ($\%$/yr) & Cost Drag ($\%$/yr) & Vol ($\%$/yr) / DSR \\
+\midrule
+Alpha101 ($n{=}1$) & $+1.03$ & $-1.76$ & 2.04\% & 5.51\% & 1.97\% / 0.52 \\
+Random DSL ($n{=}5$) & $+1.05{\pm}0.12$ & $-0.84{\pm}0.46$ & 1.86\% & 3.22\% & 1.75\% / 0.48 \\
+\midrule
+Claude Haiku ($n{=}3$) & $+0.87{\pm}0.24$ & $-1.01{\pm}0.76$ & 1.17\% & 2.33\% & 1.29\% / 0.49 \\
+Claude Sonnet ($n{=}2$) & $+0.77{\pm}0.13$ & $-0.59{\pm}0.27$ & 1.32\% & 2.31\% & 1.70\% / 0.19 \\
+Claude Opus ($n{=}1$) & $+0.78$ & $-0.26$ & 1.34\% & 1.78\% & 1.71\% / 0.20 \\
+\midrule
+Gemini Hydrogen ($n{=}2$) & $+1.13{\pm}0.09$ & $-0.28{\pm}0.34$ & 1.71\% & 2.11\% & 1.50\% / 0.41 \\
+Gemini Neon ($n{=}2$) & $+1.01{\pm}0.24$ & $-0.25{\pm}0.24$ & 1.58\% & 1.98\% & 1.57\% / 0.20 \\
+Gemini Carbon ($n{=}2$, \texttt{LOW}) & $+0.31{\pm}0.14$ & $-1.60{\pm}0.34$ & 0.34\% & 2.12\% & 1.14\% / 0.21 \\
+Gemini Carbon ($n{=}2$, \texttt{MEDIUM}) & $+0.45{\pm}0.20$ & $-1.20{\pm}1.09$ & 0.67\% & 1.92\% & 1.33\% / 0.24 \\
+\midrule
+OpenAI Luna ($n{=}2$) & $+0.85{\pm}0.22$ & $-0.42{\pm}0.59$ & 1.40\% & 1.94\% & 1.58\% / 0.49 \\
+OpenAI Terra ($n{=}2$) & $+0.54{\pm}0.17$ & $-1.47{\pm}0.82$ & 0.70\% & 2.42\% & 1.25\% / 0.26 \\
+OpenAI Sol ($n{=}1$) & $+0.24$ & $-2.62$ & 0.24\% & 2.91\% & 1.02\% / 0.25 \\
+\midrule
+Haiku + Ortho ($n{=}3$) & $\mathbf{+0.84{\pm}0.11}$ & $\mathbf{-1.98{\pm}0.34}$ & \textbf{0.72\%} & \textbf{2.40\%} & \textbf{0.86\%} / 0.22 \\
+Random + Ortho ($n{=}5$) & $+0.58{\pm}0.56$ & $-5.62{\pm}1.00$ & 0.33\% & 3.49\% & 0.57\% / 0.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Decomposing returns into annualized gross return, cost drag, and volatility (Table~\ref{tab:portfolio}) exposes an essential economic tradeoff hidden by net Sharpe comparisons across books of differing volatility. \texttt{Haiku+Ortho} pays virtually the same dollar cost drag as naïve Haiku ($2.40\%/\text{yr}$ vs.\ $2.33\%/\text{yr}$), but its diversified, lower-volatility book ($0.86\%$ vol vs.\ $1.29$--$1.71\%$) earns less gross return per unit traded ($0.72\%/\text{yr}$ vs.\ $1.17$--$1.34\%/\text{yr}$), pushing its net Sharpe ($-1.98$) below every non-orthogonal Claude pool. The same pattern appears in lower-vol flagship pools (\texttt{Gemini Carbon} and \texttt{OpenAI Sol}). Across all 36 pools, not one clears 5\,bps/side net, none statistically beats Random DSL ($+1.05 \pm 0.12$ gross), and Deflated Sharpe Ratios sit at $0.19$--$0.52$.
+
+\section{Implications and Limitations}
+
+\paragraph{Implications for AI-native quantitative research.} Syntactically valid signal generation is already solved: base tiers across all three labs exceed 97\% valid DSL syntax out of the box. The true bottlenecks sit elsewhere: (i) multi-lab ensembles do not diversify pre-data factor priors because Anthropic, Google, and OpenAI all distilled the same momentum/low-vol textbook canon; (ii) neither moving up model tiers nor adding $\sim 10\text{k}$ reasoning tokens/call widened real-factor breadth or added sign skill on daily OHLCV; and (iii) because orthogonalization buys modest breadth at the expense of return per unit traded on fast OHLCV, clearing real-world transaction costs requires portfolio-level trade netting, slower holding horizons, and unstructured non-price datasets (filings, transcripts, supply chains, event streams) that escape OHLCV's low-rank ceiling.
+
+\paragraph{Limitations.} Five caveats bound these claims: (1) \emph{Survivorship and inclusion look-ahead:} our 210-stock panel uses current S\&P~500 constituents, which is appropriate for cross-sectional correlation geometry but introduces look-ahead bias into absolute Sharpe levels. (2) \emph{VWAP proxy:} typical price $(H+L+C)/3$ approximates intraday VWAP, affecting exact Alpha101 fidelity. (3) \emph{Unmatched reasoning budgets and top-tier sample sizes:} Opus and Sol are $n=1$ (Carbon $n=2$), and default reasoning budgets vary across tiers (within OpenAI, the smallest model reasoned most). (4) \emph{Short post-cutoff window:} $T_{\mathrm{PC}}=81$ days ($\approx 31$--$120+$ days past stated cutoffs) makes post-cutoff Sharpe noisy; spectral claims there rely strictly on matched-$k=20$ structure. (5) \emph{Trimmed-PR edge discontinuity:} $N_{\mathrm{eff}}^{\mathrm{trim}}$ is discontinuous when an eigenvalue straddles $\hat{\lambda}_{0.95}$ (e.g., \texttt{harness\_ortho\_r1}'s 6th eigenvalue $1.649$ sits on the $1.64$--$1.68$ boundary, absorbed by the 3-run mean).
+
+\section{Conclusion}
+
+Across 36 pools spanning Anthropic, Google, and OpenAI, frontier LLMs do not expand the independent factor space of daily US equity price-volume signals, show no detectable positive direction skill over random formulas, and crowd tightly onto the same textbook momentum and low-volatility book before seeing a single day of market data---whether prompted with factor hints or not, and whether allocated $0$ or $10{,}337$ thinking tokens per call. After backtesting, everyone crowds anyway, and enforcing orthogonality ($|r|<0.35$)---with or without an LLM in the loop---is the only mechanism here that modestly widens real-factor breadth, at a cost in return per trade.
+
+\small
+\begin{thebibliography}{14}
+\bibitem{grinold1989} R.~C. Grinold, ``The Fundamental Law of Active Management,'' \emph{Journal of Portfolio Management}, vol.~15, no.~3, pp.~30--37, 1989.
+\bibitem{grinold2000} R.~C. Grinold and R.~N. Kahn, \emph{Active Portfolio Management}, 2nd ed. McGraw-Hill, 2000.
+\bibitem{mp1967} V.~A. Marchenko and L.~A. Pastur, ``Distribution of eigenvalues for some sets of random matrices,'' \emph{Mathematics of the USSR-Sbornik}, vol.~1, no.~4, pp.~457--483, 1967.
+\bibitem{laloux1999} L.~Laloux, P.~Cizeau, J.-P. Bouchaud, and M.~Potters, ``Noise dressing of financial correlation matrices,'' \emph{Physical Review Letters}, vol.~83, no.~7, pp.~1467--1470, 1999.
+\bibitem{potters2020} M.~Potters and J.-P. Bouchaud, \emph{A First Course in Random Matrix Theory: For Physicists, Engineers and Data Scientists}. Cambridge University Press, 2020.
+\bibitem{kakushadze2016} Z.~Kakushadze, ``101 Formulaic Alphas,'' \emph{Wilmott}, vol.~2016, no.~84, pp.~72--81, 2016.
+\bibitem{bailey2014} D.~H. Bailey and M.~L\'opez de Prado, ``The Deflated Sharpe Ratio: Correcting for selection bias, backtest overfitting, and non-normality,'' \emph{Journal of Portfolio Management}, vol.~40, no.~5, pp.~94--107, 2014.
+\bibitem{anthropic2026} Anthropic, ``Claude Models Overview (Claude~5.5 Haiku, Sonnet, Opus),'' \url{https://platform.claude.com/docs/en/models/overview}, 2026.
+\bibitem{deepmind_hyd2026} Google DeepMind, ``Gemini~4 Hydrogen Model Card,'' \url{https://deepmind.google/models/model-cards/gemini-4-hydrogen/}, 2026.
+\bibitem{deepmind_neon2026} Google DeepMind, ``Gemini~4 Neon Model Card,'' \url{https://deepmind.google/models/model-cards/gemini-4-neon/}, 2026.
+\bibitem{deepmind_carb2026} Google DeepMind, ``Gemini~4 Carbon Model Card,'' \url{https://deepmind.google/models/model-cards/gemini-4-carbon/}, 2026.
+\bibitem{openai_luna2026} OpenAI, ``GPT-6 Luna Model Documentation,'' \url{https://developers.openai.com/api/docs/models/gpt-6-luna}, 2026.
+\bibitem{openai_terra2026} OpenAI, ``GPT-6.1 Terra Model Documentation,'' \url{https://developers.openai.com/api/docs/models/gpt-6.1-terra}, 2026.
+\bibitem{openai_sol2026} OpenAI, ``GPT-6.2 Sol Model Documentation,'' \url{https://developers.openai.com/api/docs/models/gpt-6.2-sol}, 2026.
+\end{thebibliography}
+
+\end{document}

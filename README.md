@@ -9,7 +9,7 @@ Empirical Random Matrix Theory (Marchenko–Pastur + empirical date-shuffle null
 - **OpenAI GPT-6:** Luna (`×2`), Terra (`×2`), Sol (`×1`).
 - **3-Lab Minimal-Prompt Ablation:** Haiku, Hydrogen, and Luna (`×1` each) with zero factor mechanism hints and no `family` field in the schema.
 
-See **[NOTES.md](NOTES.md)** for complete tables, model-card cutoff citations, reasoning-token logs, statistical tests, and caveats.
+See **[paper/same_brain_same_book.pdf](paper/same_brain_same_book.pdf)** ([LaTeX source](paper/same_brain_same_book.tex)) for the 10-page paper writeup, and **[NOTES.md](NOTES.md)** for full tables, model-card cutoff citations, reasoning-token logs, statistical tests, and caveats.
 
 ## Key Results (Summary)
 - **Universal pre-data cross-lab crowding:** Before any backtest, Anthropic, Google, and OpenAI converge onto **`+0.51` to `+0.94`** raw book correlation (`0.93–0.99` PC1 correlation) vs. `-0.01 ± 0.19` for Random DSL — driven by a shared textbook prior (`+0.51–0.84` on 60d momentum, `+0.23–0.75` on low-volatility, `-0.13` to `-0.83` on 20d reversal).
