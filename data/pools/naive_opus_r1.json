@@ -1,0 +1,3364 @@
+{
+  "pool": "naive_opus_r1",
+  "base_pool": "naive_opus",
+  "run_id": "r1",
+  "model": "claude-opus-5-5",
+  "mode": "naive",
+  "max_corr": null,
+  "accepted": [
+    {
+      "id": "naive_opus_r1_001",
+      "name": "st_reversal_5d_voladj",
+      "family": "reversal",
+      "hypothesis": "Short-term price overreactions driven by liquidity demand tend to revert, especially when scaled by own volatility.",
+      "expression": "-rank(ts_sum(returns, 5) / (ts_std(returns, 20) + 1e-6))",
+      "max_corr_on_entry": 0.0,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.0677576859344105,
+        "sharpe_net": -1.1665133258762905,
+        "ann_ret_gross": -0.004427487650335254,
+        "ann_ret_net": -0.0763167044236117,
+        "ann_vol": 0.06542291693606005,
+        "ic_mean": 0.003065428817337768,
+        "icir": 0.23303831639388617,
+        "turnover": 0.5705493394704481
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.30120684316984014,
+        "sharpe_net": -0.6528291645064568,
+        "ann_ret_gross": 0.02282774232254198,
+        "ann_ret_net": -0.049498116020795326,
+        "ann_vol": 0.07582093250722989,
+        "ic_mean": 0.0018467520812973442,
+        "icir": 0.1413727819477991,
+        "turnover": 0.5740147487566454
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.48873109250965796,
+        "sharpe_net": -0.44918027772381963,
+        "ann_ret_gross": 0.03908417655909707,
+        "ann_ret_net": -0.03589712855554138,
+        "ann_vol": 0.07991697395408104,
+        "ic_mean": 0.004805918059741366,
+        "icir": 0.35476462594596886,
+        "turnover": 0.595089723132051
+      }
+    },
+    {
+      "id": "naive_opus_r1_002",
+      "name": "mom_12_1",
+      "family": "momentum",
+      "hypothesis": "Investors underreact to persistent information, so 12-month returns excluding the last month continue.",
+      "expression": "rank(delay(close, 21) / delay(close, 252) - 1)",
+      "max_corr_on_entry": 0.0577,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.20988596791248323,
+        "sharpe_net": 0.06688683515914867,
+        "ann_ret_gross": 0.016225091431922734,
+        "ann_ret_net": 0.005170444665753593,
+        "ann_vol": 0.07730138006157986,
+        "ic_mean": 0.016246197880059005,
+        "icir": 1.021829712831133,
+        "turnover": 0.08773529179499326
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.08837498645550929,
+        "sharpe_net": -0.038125963105076766,
+        "ann_ret_gross": 0.0071747849909125075,
+        "ann_ret_net": -0.003095611167550851,
+        "ann_vol": 0.0811943073810153,
+        "ic_mean": 0.013657843790907313,
+        "icir": 0.9725750601280789,
+        "turnover": 0.08151108062272527
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.467721323456705,
+        "sharpe_net": -1.5786121116912448,
+        "ann_ret_gross": -0.12928124222668874,
+        "ann_ret_net": -0.1390612775000573,
+        "ann_vol": 0.08809084668118639,
+        "ic_mean": 0.00265269909486294,
+        "icir": 0.19446762189270425,
+        "turnover": 0.0776193275664175
+      }
+    },
+    {
+      "id": "naive_opus_r1_003",
+      "name": "low_vol_anomaly",
+      "family": "volatility",
+      "hypothesis": "Leverage-constrained investors overpay for high-volatility stocks, so low-volatility names earn higher risk-adjusted returns.",
+      "expression": "-rank(ts_std(returns, 60))",
+      "max_corr_on_entry": 0.2145,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.6467158158982906,
+        "sharpe_net": -0.7208746106581528,
+        "ann_ret_gross": -0.058290775507689886,
+        "ann_ret_net": -0.06498325596255841,
+        "ann_vol": 0.09014501967717967,
+        "ic_mean": -0.00992690075939332,
+        "icir": -0.5456196214072669,
+        "turnover": 0.05311492424498822
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.9886248008882991,
+        "sharpe_net": -1.0649679174993738,
+        "ann_ret_gross": -0.09009631232555199,
+        "ann_ret_net": -0.0970551598645676,
+        "ann_vol": 0.09113435087552738,
+        "ic_mean": -0.017636989902008716,
+        "icir": -1.1301295660478543,
+        "turnover": 0.055228948722346086
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.925969705750173,
+        "sharpe_net": 0.8524745242397344,
+        "ann_ret_gross": 0.08321806755441001,
+        "ann_ret_net": 0.07660727390361637,
+        "ann_vol": 0.0898645903488287,
+        "ic_mean": 0.002389833391210873,
+        "icir": 0.18711337929341149,
+        "turnover": 0.05246661627614009
+      }
+    },
+    {
+      "id": "naive_opus_r1_004",
+      "name": "vol_compression",
+      "family": "volatility",
+      "hypothesis": "Stocks whose short-term volatility has compressed relative to longer-term volatility attract less risk premium demand and drift up as uncertainty resolves.",
+      "expression": "-rank(ts_std(returns, 10) / (ts_std(returns, 120) + 1e-6))",
+      "max_corr_on_entry": 0.2166,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.24951190030808998,
+        "sharpe_net": -1.2650381897552934,
+        "ann_ret_gross": -0.009978122520120727,
+        "ann_ret_net": -0.05061982827705035,
+        "ann_vol": 0.04001446650938036,
+        "ic_mean": -0.0005983893608380306,
+        "icir": -0.07060486792838076,
+        "turnover": 0.32255322029309225
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.7699964561563347,
+        "sharpe_net": -1.580433988462112,
+        "ann_ret_gross": -0.03900281389276414,
+        "ann_ret_net": -0.07995263382073532,
+        "ann_vol": 0.05058903719131959,
+        "ic_mean": -0.0037383087754447697,
+        "icir": -0.43254036586222927,
+        "turnover": 0.3249985708569141
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.06588804401282727,
+        "sharpe_net": -0.6327513553963496,
+        "ann_ret_gross": -0.004867651623743562,
+        "ann_ret_net": -0.046643736279828193,
+        "ann_vol": 0.0737157429723892,
+        "ic_mean": -0.004781182434930665,
+        "icir": -0.45638784725492454,
+        "turnover": 0.3315562274292432
+      }
+    },
+    {
+      "id": "naive_opus_r1_005",
+      "name": "abnormal_volume_reversal",
+      "family": "volume_liquidity",
+      "hypothesis": "Price moves on abnormally high volume reflect liquidity shocks that revert as providers are compensated.",
+      "expression": "-rank(ts_sum(returns, 3) * (ts_mean(volume, 3) / (ts_mean(volume, 60) + 1e-6)))",
+      "max_corr_on_entry": 0.7794,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.28608102608990627,
+        "sharpe_net": -1.0374085217625266,
+        "ann_ret_gross": 0.019754596569326363,
+        "ann_ret_net": -0.07170829468866935,
+        "ann_vol": 0.0691225232725475,
+        "ic_mean": 0.007118571957683956,
+        "icir": 0.5299240292625329,
+        "turnover": 0.7258959623650455
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.5116082882700788,
+        "sharpe_net": -0.6719879949816364,
+        "ann_ret_gross": 0.03944262783967288,
+        "ann_ret_net": -0.051841789927433934,
+        "ann_vol": 0.07714689892466105,
+        "ic_mean": 0.007300783219633595,
+        "icir": 0.5589899626306376,
+        "turnover": 0.7244795060881494
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.9327773564012531,
+        "sharpe_net": 0.7441858475633943,
+        "ann_ret_gross": 0.1529234602151871,
+        "ann_ret_net": 0.05873058543564569,
+        "ann_vol": 0.07891924527715861,
+        "ic_mean": 0.027750049264750696,
+        "icir": 2.1539119361660855,
+        "turnover": 0.7475624982503288
+      }
+    },
+    {
+      "id": "naive_opus_r1_006",
+      "name": "amihud_illiquidity",
+      "family": "volume_liquidity",
+      "hypothesis": "Less liquid stocks command a premium for bearing price-impact risk.",
+      "expression": "rank(ts_mean(abs(returns) / (close * volume + 1e-6), 60))",
+      "max_corr_on_entry": 0.1195,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.2958312724740981,
+        "sharpe_net": 0.24813336742744735,
+        "ann_ret_gross": 0.015269092084018547,
+        "ann_ret_net": 0.012807320939739937,
+        "ann_vol": 0.05161466622776849,
+        "ic_mean": 0.0011779382542925767,
+        "icir": 0.10949133535653953,
+        "turnover": 0.019537866224433396
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.09377990189496027,
+        "sharpe_net": 0.04799613177497628,
+        "ann_ret_gross": 0.005435462438435187,
+        "ann_ret_net": 0.002781728945037839,
+        "ann_vol": 0.057957357023678886,
+        "ic_mean": -0.0054838558012895115,
+        "icir": -0.5425612675414127,
+        "turnover": 0.021061376931725075
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.2640266187731937,
+        "sharpe_net": 1.2159246804301422,
+        "ann_ret_gross": 0.07549654589581055,
+        "ann_ret_net": 0.07261513496106632,
+        "ann_vol": 0.05972009297103681,
+        "ic_mean": -0.009562853625922234,
+        "icir": -1.0592320960309707,
+        "turnover": 0.022868340751938637
+      }
+    },
+    {
+      "id": "naive_opus_r1_007",
+      "name": "overnight_intraday_gap_reversal",
+      "family": "intraday_microstructure",
+      "hypothesis": "Overnight gaps driven by retail and news flow are partially reversed by institutional trading during the day.",
+      "expression": "-rank(ts_mean(open / delay(close, 1) - 1, 5))",
+      "max_corr_on_entry": 0.4647,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.38003221653172375,
+        "sharpe_net": -0.7041720163906264,
+        "ann_ret_gross": 0.02416649252725289,
+        "ann_ret_net": -0.044777518844459956,
+        "ann_vol": 0.06358889277363794,
+        "ic_mean": 0.005822082197848665,
+        "icir": 0.45553237017699993,
+        "turnover": 0.5471746934262923
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.00038882296824841464,
+        "sharpe_net": -0.782242297422515,
+        "ann_ret_gross": 3.378112638937475e-05,
+        "ann_ret_net": -0.06799176509209799,
+        "ann_vol": 0.08691905988225206,
+        "ic_mean": 0.001960144906557786,
+        "icir": 0.13838449104507522,
+        "turnover": 0.5398852874483125
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.08330976144875367,
+        "sharpe_net": -0.6981744640563786,
+        "ann_ret_gross": 0.007600434197110438,
+        "ann_ret_net": -0.06362750231082603,
+        "ann_vol": 0.09113410126911778,
+        "ic_mean": 0.01319095171063006,
+        "icir": 0.9067877531793842,
+        "turnover": 0.5653010833963213
+      }
+    },
+    {
+      "id": "naive_opus_r1_008",
+      "name": "close_location_value",
+      "family": "intraday_microstructure",
+      "hypothesis": "Closes near the daily high reflect end-of-day buying pressure that overshoots and reverts the next day.",
+      "expression": "-rank(decay_linear((2 * close - high - low) / (high - low + 1e-6), 3))",
+      "max_corr_on_entry": 0.7005,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.19855025075491428,
+        "sharpe_net": -1.6809599322936573,
+        "ann_ret_gross": 0.011307425899725724,
+        "ann_ret_net": -0.09578283707113426,
+        "ann_vol": 0.05698103519959533,
+        "ic_mean": 0.000524628850447996,
+        "icir": 0.046177498527164525,
+        "turnover": 0.8499227219909522
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.4843499172624308,
+        "sharpe_net": -1.4012859963323,
+        "ann_ret_gross": 0.02814654113892337,
+        "ann_ret_net": -0.0815919942752423,
+        "ann_vol": 0.05822651085417229,
+        "ic_mean": 0.0024844245833722293,
+        "icir": 0.24731523423035084,
+        "turnover": 0.870940757255283
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.4912685569287203,
+        "sharpe_net": -1.129715930012173,
+        "ann_ret_gross": 0.032989469193192185,
+        "ann_ret_net": -0.07585568071862438,
+        "ann_vol": 0.06714580073046063,
+        "ic_mean": 0.00399180652840451,
+        "icir": 0.37037568605490406,
+        "turnover": 0.8638503961255285
+      }
+    },
+    {
+      "id": "naive_opus_r1_009",
+      "name": "vwap_deviation_reversal",
+      "family": "intraday_microstructure",
+      "hypothesis": "Closing far above the day's VWAP signals temporary price pressure at the close that mean-reverts.",
+      "expression": "-rank(ts_mean(close / vwap - 1, 2))",
+      "max_corr_on_entry": 0.8964,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.44109889575566397,
+        "sharpe_net": -1.3978625123364188,
+        "ann_ret_gross": 0.0275036860055914,
+        "ann_ret_net": -0.08727417326946191,
+        "ann_vol": 0.06243401800910299,
+        "ic_mean": 0.005860322705778639,
+        "icir": 0.481586750272122,
+        "turnover": 0.9109353910718515
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.03870119509011641,
+        "sharpe_net": -1.6372468467756434,
+        "ann_ret_gross": 0.002647534227097327,
+        "ann_ret_net": -0.11198886433232642,
+        "ann_vol": 0.06840072072997103,
+        "ic_mean": -0.00026522443216438175,
+        "icir": -0.02387793727838956,
+        "turnover": 0.9098126869795536
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.1857744247832844,
+        "sharpe_net": -1.2517403333730355,
+        "ann_ret_gross": 0.014497866815093402,
+        "ann_ret_net": -0.09759779456056795,
+        "ann_vol": 0.07796968105803019,
+        "ic_mean": 0.004752970492873325,
+        "icir": 0.4111448345046462,
+        "turnover": 0.8896481061560426
+      }
+    },
+    {
+      "id": "naive_opus_r1_010",
+      "name": "sector_relative_reversal_10d",
+      "family": "sector_relative",
+      "hypothesis": "Idiosyncratic deviations from sector peers over two weeks are mostly noise and revert toward the sector.",
+      "expression": "-rank(sector_demean(ts_sum(returns, 10)))",
+      "max_corr_on_entry": 0.6748,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.04756766975465016,
+        "sharpe_net": -1.0628727197566423,
+        "ann_ret_gross": 0.002125374566315607,
+        "ann_ret_net": -0.047525593450741956,
+        "ann_vol": 0.044714284756149844,
+        "ic_mean": 0.004938140975787613,
+        "icir": 0.5458642255071756,
+        "turnover": 0.39405530172267894
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.3840287057044496,
+        "sharpe_net": -0.4272679737235211,
+        "ann_ret_gross": 0.023341565064020194,
+        "ann_ret_net": -0.02600388511605182,
+        "ann_vol": 0.0608608337513229,
+        "ic_mean": 0.003317513621916248,
+        "icir": 0.3371388942231877,
+        "turnover": 0.3916305569846985
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.9403971756145473,
+        "sharpe_net": -1.8484262401504574,
+        "ann_ret_gross": -0.051419924929261174,
+        "ann_ret_net": -0.10115452810386431,
+        "ann_vol": 0.05472467654193796,
+        "ic_mean": -0.009222836322868966,
+        "icir": -0.9731630941298339,
+        "turnover": 0.3947190728143108
+      }
+    },
+    {
+      "id": "naive_opus_r1_011",
+      "name": "sector_relative_momentum_6m",
+      "family": "sector_relative",
+      "hypothesis": "Stocks persistently outperforming sector peers over six months reflect slowly diffusing firm-specific news.",
+      "expression": "rank(sector_demean(ts_sum(delay(returns, 21), 105)))",
+      "max_corr_on_entry": 0.641,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.2325432503980434,
+        "sharpe_net": -0.5569783722749293,
+        "ann_ret_gross": -0.011143782251841063,
+        "ann_ret_net": -0.026691233566695352,
+        "ann_vol": 0.0479214901247913,
+        "ic_mean": 0.00436895450056137,
+        "icir": 0.4446934657932376,
+        "turnover": 0.12339247075281187
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.5312308610069953,
+        "sharpe_net": 0.2979696985417616,
+        "ann_ret_gross": 0.03463702590642584,
+        "ann_ret_net": 0.019430207178934858,
+        "ann_vol": 0.06520866810962539,
+        "ic_mean": 0.014612324858300389,
+        "icir": 1.313388516956986,
+        "turnover": 0.12068903751976977
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.7435270709528728,
+        "sharpe_net": -1.1188017349727468,
+        "ann_ret_gross": -0.035248326202641754,
+        "ann_ret_net": -0.05303739145837367,
+        "ann_vol": 0.047405532008462266,
+        "ic_mean": 0.0037968385349393704,
+        "icir": 0.497122538321303,
+        "turnover": 0.14118305758517394
+      }
+    },
+    {
+      "id": "naive_opus_r1_012",
+      "name": "price_volume_corr",
+      "family": "correlation_structure",
+      "hypothesis": "Positive correlation between price and volume indicates momentum chasing that subsequently unwinds.",
+      "expression": "-rank(ts_corr(rank(close), rank(volume), 10))",
+      "max_corr_on_entry": 0.5912,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.10044467869183557,
+        "sharpe_net": -1.7080967487490542,
+        "ann_ret_gross": 0.0030212624858900073,
+        "ann_ret_net": -0.05136418557814448,
+        "ann_vol": 0.030071004827894963,
+        "ic_mean": 0.0018760061520646974,
+        "icir": 0.3109503050621118,
+        "turnover": 0.4316305401907499
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 1.102524293775377,
+        "sharpe_net": -0.38520093374407005,
+        "ann_ret_gross": 0.04001731451838025,
+        "ann_ret_net": -0.013987914980558678,
+        "ann_vol": 0.03631329458264589,
+        "ic_mean": 0.0071038459202563695,
+        "icir": 1.1480105304009323,
+        "turnover": 0.42861293253126126
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.8776077313379085,
+        "sharpe_net": -0.46055313708351103,
+        "ann_ret_gross": 0.03519072483434943,
+        "ann_ret_net": -0.018501182885669938,
+        "ann_vol": 0.040171657504778135,
+        "ic_mean": 0.006268676252508516,
+        "icir": 0.941870053179899,
+        "turnover": 0.4261262517461854
+      }
+    },
+    {
+      "id": "naive_opus_r1_013",
+      "name": "return_market_decoupling",
+      "family": "correlation_structure",
+      "hypothesis": "Stocks with low correlation to their lagged own-volume changes and high volume-return covariance are crowded; negative return-volume covariance suggests capitulation and future rebound.",
+      "expression": "-rank(ts_cov(returns, delta(log(volume + 1), 1), 20))",
+      "max_corr_on_entry": 0.5712,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.08812854187682642,
+        "sharpe_net": -0.4509294484866429,
+        "ann_ret_gross": 0.004244682320594932,
+        "ann_ret_net": -0.021714845753321197,
+        "ann_vol": 0.04815574992096445,
+        "ic_mean": 0.0064107080384635,
+        "icir": 0.6882474444928306,
+        "turnover": 0.2060280005866359
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.33132878263663557,
+        "sharpe_net": -0.7141786764299571,
+        "ann_ret_gross": -0.0225775455020568,
+        "ann_ret_net": -0.04867867395343735,
+        "ann_vol": 0.06816035756874281,
+        "ic_mean": -0.0016263211797958657,
+        "icir": -0.1538894153743126,
+        "turnover": 0.20715181310619477
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -2.0962695657294472,
+        "sharpe_net": -2.3856754055603857,
+        "ann_ret_gross": -0.18161951703418022,
+        "ann_ret_net": -0.20673415548215207,
+        "ann_vol": 0.08665644747827336,
+        "ic_mean": -0.02266241203151461,
+        "icir": -1.754150893593966,
+        "turnover": 0.1993225273648553
+      }
+    },
+    {
+      "id": "naive_opus_r1_014",
+      "name": "neg_skewness_premium",
+      "family": "higher_moments",
+      "hypothesis": "Investors overpay for lottery-like positive skew, so stocks with large recent maximum returns underperform.",
+      "expression": "-rank(ts_max(returns, 21))",
+      "max_corr_on_entry": 0.9299,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.7956593330392547,
+        "sharpe_net": -0.9994199573609409,
+        "ann_ret_gross": -0.05534035145544025,
+        "ann_ret_net": -0.06953334079445947,
+        "ann_vol": 0.06957369650498933,
+        "ic_mean": -0.006184312988481221,
+        "icir": -0.4449785293398424,
+        "turnover": 0.11264277253189829
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.7487982879090392,
+        "sharpe_net": -0.9578646286057737,
+        "ann_ret_gross": -0.05328930643697538,
+        "ann_ret_net": -0.06810169539255759,
+        "ann_vol": 0.07109741121945745,
+        "ic_mean": -0.007353965997104594,
+        "icir": -0.5965805140247811,
+        "turnover": 0.11755864250462086
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.919339020703831,
+        "sharpe_net": 0.683150402429906,
+        "ann_ret_gross": 0.0574209453924647,
+        "ann_ret_net": 0.042566060030912706,
+        "ann_vol": 0.062308475380397896,
+        "ic_mean": 0.005841975247790655,
+        "icir": 0.660023250769524,
+        "turnover": 0.1178959155678732
+      }
+    },
+    {
+      "id": "naive_opus_r1_015",
+      "name": "downside_upside_asymmetry",
+      "family": "higher_moments",
+      "hypothesis": "Stocks with more downside than upside variance carry a crash-risk premium that is rewarded.",
+      "expression": "rank(ts_std(min(returns, 0), 60) / (ts_std(max(returns, 0), 60) + 1e-6))",
+      "max_corr_on_entry": 0.5094,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.03631116735595073,
+        "sharpe_net": -0.30481121316722604,
+        "ann_ret_gross": -0.0018898355851781421,
+        "ann_ret_net": -0.0158658298993217,
+        "ann_vol": 0.052051332805192314,
+        "ic_mean": 0.0004820045896281085,
+        "icir": 0.046615138358939656,
+        "turnover": 0.11092058979479018
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.8686329485721056,
+        "sharpe_net": 0.6367170471675562,
+        "ann_ret_gross": 0.05172979843766007,
+        "ann_ret_net": 0.03792173121076932,
+        "ann_vol": 0.05955821566183068,
+        "ic_mean": 0.008533276516412756,
+        "icir": 0.8475544738951245,
+        "turnover": 0.10958783513405358
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.8800117740381166,
+        "sharpe_net": 1.6367143947924174,
+        "ann_ret_gross": 0.12126046577519593,
+        "ann_ret_net": 0.10564367565173911,
+        "ann_vol": 0.06454618838073933,
+        "ic_mean": 0.02658245587989608,
+        "icir": 2.6151895704516357,
+        "turnover": 0.12394277875759352
+      }
+    },
+    {
+      "id": "naive_opus_r1_016",
+      "name": "high_52w_proximity",
+      "family": "momentum",
+      "hypothesis": "Anchoring to the 52-week high causes underreaction for stocks near their highs, which then drift up.",
+      "expression": "rank(close / (ts_max(high, 252) + 1e-6))",
+      "max_corr_on_entry": 0.6141,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.5412975170799957,
+        "sharpe_net": -0.8057761083415595,
+        "ann_ret_gross": -0.040788668770543754,
+        "ann_ret_net": -0.06071534396599505,
+        "ann_vol": 0.07535014172976508,
+        "ic_mean": -0.0012880503908526695,
+        "icir": -0.08409011852920982,
+        "turnover": 0.15814821583691513
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.8381244820144277,
+        "sharpe_net": -1.0602862962103918,
+        "ann_ret_gross": -0.0681358812601219,
+        "ann_ret_net": -0.08619172759865729,
+        "ann_vol": 0.08129099461788605,
+        "ic_mean": -0.005621814698443921,
+        "icir": -0.40715562282448764,
+        "turnover": 0.14330036776615404
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.3691117038301488,
+        "sharpe_net": -1.5972600008438695,
+        "ann_ret_gross": -0.11143807325613307,
+        "ann_ret_net": -0.1300113360427292,
+        "ann_vol": 0.08139647644969586,
+        "ic_mean": -0.02079595645545222,
+        "icir": -1.6598640109095064,
+        "turnover": 0.14740684751266753
+      }
+    },
+    {
+      "id": "naive_opus_r1_017",
+      "name": "turnover_trend",
+      "family": "volume_liquidity",
+      "hypothesis": "Rising dollar-volume trends signal increasing attention and overvaluation, predicting lower future returns.",
+      "expression": "-rank(ts_mean(volume * vwap, 5) / (adv20 + 1e-6))",
+      "max_corr_on_entry": 0.3015,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -1.170709917877188,
+        "sharpe_net": -2.5071211218072076,
+        "ann_ret_gross": -0.040725633361205646,
+        "ann_ret_net": -0.0872190633540983,
+        "ann_vol": 0.03478853199211541,
+        "ic_mean": -0.007451995045134362,
+        "icir": -1.1106794441484906,
+        "turnover": 0.3689954761340688
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.9396961838585245,
+        "sharpe_net": -2.290031341693679,
+        "ann_ret_gross": -0.03221463681491753,
+        "ann_ret_net": -0.07841199575849492,
+        "ann_vol": 0.03424057755493528,
+        "ic_mean": -0.004595556919590436,
+        "icir": -0.7687278531840246,
+        "turnover": 0.366645705901408
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -3.04274056498296,
+        "sharpe_net": -4.478644648970353,
+        "ann_ret_gross": -0.09488280795303468,
+        "ann_ret_net": -0.1396639014274615,
+        "ann_vol": 0.03118441233322015,
+        "ic_mean": -0.017357248018549654,
+        "icir": -2.9577376503582813,
+        "turnover": 0.35540550376529195
+      }
+    },
+    {
+      "id": "naive_opus_r1_018",
+      "name": "range_expansion_reversal",
+      "family": "volatility",
+      "hypothesis": "Wide intraday ranges relative to history reflect liquidity stress; stocks that fell during them rebound.",
+      "expression": "-rank(returns * (high - low) / (ts_mean(high - low, 20) + 1e-6))",
+      "max_corr_on_entry": 0.6219,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.8136550814651603,
+        "sharpe_net": -1.721062175288028,
+        "ann_ret_gross": 0.05368130415393807,
+        "ann_ret_net": -0.11363562454798048,
+        "ann_vol": 0.06602644935181556,
+        "ic_mean": 0.012153645469813498,
+        "icir": 0.9201456298259806,
+        "turnover": 1.3279121325549093
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.7163813075521966,
+        "sharpe_net": -1.3845630263810143,
+        "ann_ret_gross": 0.05655921007369544,
+        "ann_ret_net": -0.10924160625283523,
+        "ann_vol": 0.07889969916239359,
+        "ic_mean": 0.0018986971802972207,
+        "icir": 0.14491642830802692,
+        "turnover": 1.3158794946550048
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 2.117869562400766,
+        "sharpe_net": 0.15865270066157305,
+        "ann_ret_gross": 0.18145731477514956,
+        "ann_ret_net": 0.013535339466507573,
+        "ann_vol": 0.08531427079442046,
+        "ic_mean": 0.025142987741548255,
+        "icir": 1.9647125003537376,
+        "turnover": 1.3327140897511267
+      }
+    },
+    {
+      "id": "naive_opus_r1_019",
+      "name": "days_since_low",
+      "family": "momentum",
+      "hypothesis": "Stocks whose 60-day low occurred long ago are in sustained uptrends that tend to persist.",
+      "expression": "rank(60 - ts_argmin(close, 60)) * 0 + rank(ts_argmax(close, 60) - ts_argmin(close, 60))",
+      "max_corr_on_entry": 0.7703,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.3889132738752754,
+        "sharpe_net": -0.6329136092391165,
+        "ann_ret_gross": -0.024157701907038785,
+        "ann_ret_net": -0.039332390483651045,
+        "ann_vol": 0.06214495929537068,
+        "ic_mean": 0.0005743965850250756,
+        "icir": 0.04516730655536866,
+        "turnover": 0.12043403632231948
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.7043802068802631,
+        "sharpe_net": -0.891031108331923,
+        "ann_ret_gross": -0.05257383181249792,
+        "ann_ret_net": -0.0665193938514934,
+        "ann_vol": 0.0746544012094288,
+        "ic_mean": -0.003566671160749138,
+        "icir": -0.2797848651148987,
+        "turnover": 0.11067906380155153
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -2.1674420684941604,
+        "sharpe_net": -2.349668353007726,
+        "ann_ret_gross": -0.15380051463921626,
+        "ann_ret_net": -0.1666821313439868,
+        "ann_vol": 0.07093857783402624,
+        "ic_mean": -0.0255651716439949,
+        "icir": -2.1880204582920646,
+        "turnover": 0.10223505321246483
+      }
+    },
+    {
+      "id": "naive_opus_r1_020",
+      "name": "intraday_momentum_trend",
+      "family": "intraday_microstructure",
+      "hypothesis": "Persistent intraday (open-to-close) gains over a month reflect informed institutional accumulation that continues.",
+      "expression": "rank(ts_sum(close / open - 1, 20) - sector_demean(ts_sum(close / open - 1, 20)) * 0 + sector_demean(ts_sum(close / open - 1, 20)))",
+      "max_corr_on_entry": 0.7264,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.22775372353889278,
+        "sharpe_net": -0.8422339945469446,
+        "ann_ret_gross": -0.013044336116650007,
+        "ann_ret_net": -0.04822025082880351,
+        "ann_vol": 0.05725279570880086,
+        "ic_mean": -0.004937916630786778,
+        "icir": -0.43291463209310443,
+        "turnover": 0.27917392628693255
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.32233325742701036,
+        "sharpe_net": -0.8903380185008534,
+        "ann_ret_gross": -0.01994357604654889,
+        "ann_ret_net": -0.055054452397089115,
+        "ann_vol": 0.06183545041667381,
+        "ic_mean": -0.004370988227255094,
+        "icir": -0.42215497921717166,
+        "turnover": 0.2786577488138111
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.020377684777897,
+        "sharpe_net": 0.6272765658347951,
+        "ann_ret_gross": 0.0835924766783546,
+        "ann_ret_net": 0.051396074561952484,
+        "ann_vol": 0.08193526964227228,
+        "ic_mean": 0.007603899193077953,
+        "icir": 0.5898841446300048,
+        "turnover": 0.25552700092382624
+      }
+    },
+    {
+      "id": "naive_opus_r1_021",
+      "name": "overnight_momentum_60d",
+      "family": "intraday_microstructure",
+      "hypothesis": "Persistent overnight returns reflect institutional demand imbalances that continue over subsequent weeks.",
+      "expression": "rank(ts_sum(log(open / (delay(close, 1) + 1e-6)), 60))",
+      "max_corr_on_entry": 0.6021,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.2140931990443942,
+        "sharpe_net": -0.5188549356639977,
+        "ann_ret_gross": -0.012409970882770797,
+        "ann_ret_net": -0.030073561501107685,
+        "ann_vol": 0.05796140584578125,
+        "ic_mean": 0.0029143505100214444,
+        "icir": 0.2497632282147126,
+        "turnover": 0.14018722712965778
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -1.25651728363868,
+        "sharpe_net": -1.4802264486099577,
+        "ann_ret_gross": -0.09515024594862045,
+        "ann_ret_net": -0.11215365531236597,
+        "ann_vol": 0.0757679039025999,
+        "ic_mean": -0.006048067078556789,
+        "icir": -0.46050263913881634,
+        "turnover": 0.13494769336305948
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -4.904272697577292,
+        "sharpe_net": -5.24135994660586,
+        "ann_ret_gross": -0.3024325805189644,
+        "ann_ret_net": -0.32360196323501367,
+        "ann_vol": 0.061740076341173296,
+        "ic_mean": -0.045909813290698,
+        "icir": -4.940218572546627,
+        "turnover": 0.16801097393689982
+      }
+    },
+    {
+      "id": "naive_opus_r1_022",
+      "name": "intraday_overnight_tug_of_war",
+      "family": "intraday_microstructure",
+      "hypothesis": "Stocks whose intraday returns oppose their overnight returns signal disagreement between retail and institutions, and the overnight leg tends to win.",
+      "expression": "rank(ts_sum(open / delay(close, 1) - 1, 20) - ts_sum(close / open - 1, 20))",
+      "max_corr_on_entry": 0.8565,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.47872732477516045,
+        "sharpe_net": -0.1283948562888181,
+        "ann_ret_gross": 0.027024596039222703,
+        "ann_ret_net": -0.0072501559152904375,
+        "ann_vol": 0.05646765084561923,
+        "ic_mean": 0.007597137235302109,
+        "icir": 0.6689843779473141,
+        "turnover": 0.2720218409088344
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.45320567867650796,
+        "sharpe_net": -0.02724345623652213,
+        "ann_ret_gross": 0.03163574159979292,
+        "ann_ret_net": -0.0019028898527881212,
+        "ann_vol": 0.06984759335480856,
+        "ic_mean": 0.007918163880252141,
+        "icir": 0.6735352790610167,
+        "turnover": 0.266179614703024
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.1430571429081369,
+        "sharpe_net": -1.5507627093683567,
+        "ann_ret_gross": -0.08863281563821646,
+        "ann_ret_net": -0.12034498495038576,
+        "ann_vol": 0.07760373925898931,
+        "ic_mean": -0.01609916576787091,
+        "icir": -1.3018403142189203,
+        "turnover": 0.25168388342991505
+      }
+    },
+    {
+      "id": "naive_opus_r1_023",
+      "name": "idio_vol_sector_relative",
+      "family": "volatility",
+      "hypothesis": "Stocks with high volatility relative to sector peers are lottery-like and overpriced.",
+      "expression": "-rank(sector_demean(ts_std(returns, 40) / (ts_mean(ts_std(returns, 40), 120) + 1e-6)))",
+      "max_corr_on_entry": 0.3664,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.4786865924335855,
+        "sharpe_net": -1.1905473685660246,
+        "ann_ret_gross": -0.011804042290692152,
+        "ann_ret_net": -0.02937820575906457,
+        "ann_vol": 0.024676217456555013,
+        "ic_mean": 0.00017405368514626377,
+        "icir": 0.03266203328269948,
+        "turnover": 0.13947748784422556
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.39811622212421804,
+        "sharpe_net": -0.1361792381801385,
+        "ann_ret_gross": 0.013366783607642083,
+        "ann_ret_net": -0.004573624555623222,
+        "ann_vol": 0.03358532928178972,
+        "ic_mean": 0.0013371947875328266,
+        "icir": 0.22213232037357317,
+        "turnover": 0.1423841917719468
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.5704675991361408,
+        "sharpe_net": 0.9949229965546934,
+        "ann_ret_gross": 0.05199288183956113,
+        "ann_ret_net": 0.03292663845331774,
+        "ann_vol": 0.033094660156955856,
+        "ic_mean": 0.0010191332447535611,
+        "icir": 0.20142340064661932,
+        "turnover": 0.15131939195431254
+      }
+    },
+    {
+      "id": "naive_opus_r1_024",
+      "name": "parkinson_vol_ratio",
+      "family": "volatility",
+      "hypothesis": "A high intraday range relative to close-to-close volatility indicates noisy two-sided trading that later mean reverts into lower returns.",
+      "expression": "-rank(ts_mean(log(high / (low + 1e-6)), 20) / (ts_std(returns, 20) + 1e-6))",
+      "max_corr_on_entry": 0.6842,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.6218755232464652,
+        "sharpe_net": -0.0016588664768725195,
+        "ann_ret_gross": 0.02936360590342424,
+        "ann_ret_net": -7.830454433694692e-05,
+        "ann_vol": 0.04720364503632349,
+        "ic_mean": 0.001635760644706932,
+        "icir": 0.1678571192392262,
+        "turnover": 0.23366595593461256
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 1.1125261906502972,
+        "sharpe_net": 0.5834424215937031,
+        "ann_ret_gross": 0.06134648899772268,
+        "ann_ret_net": 0.0321790460205318,
+        "ann_vol": 0.05515376467249858,
+        "ic_mean": 0.010995937923726707,
+        "icir": 1.1827357417255318,
+        "turnover": 0.231487642676118
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.3886363916167012,
+        "sharpe_net": -0.8714757893249172,
+        "ann_ret_gross": -0.022996117248671906,
+        "ann_ret_net": -0.0515861701587248,
+        "ann_vol": 0.05919403704684175,
+        "ic_mean": 0.006814340509172131,
+        "icir": 0.8521771731290431,
+        "turnover": 0.22690518182581662
+      }
+    },
+    {
+      "id": "naive_opus_r1_025",
+      "name": "vol_of_vol",
+      "family": "volatility",
+      "hypothesis": "Unstable volatility signals uncertainty that investors overpay to hedge against, which depresses subsequent returns.",
+      "expression": "-rank(ts_std(ts_std(returns, 5), 60) / (ts_mean(ts_std(returns, 5), 60) + 1e-6))",
+      "max_corr_on_entry": 0.48,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.5994138547856742,
+        "sharpe_net": 0.33593863578136335,
+        "ann_ret_gross": 0.021766128116101586,
+        "ann_ret_net": 0.012198219089804502,
+        "ann_vol": 0.03631085499121746,
+        "ic_mean": 0.003656786767474288,
+        "icir": 0.49541241231902716,
+        "turnover": 0.07593578592299274
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.4750323146873849,
+        "sharpe_net": -0.7082284187298986,
+        "ann_ret_gross": -0.019675972274320816,
+        "ann_ret_net": -0.029325912250311205,
+        "ann_vol": 0.04140742093194005,
+        "ic_mean": -0.007773566376205092,
+        "icir": -0.9418135139629272,
+        "turnover": 0.07658682520627298
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.4062021102969832,
+        "sharpe_net": 0.11297622725443342,
+        "ann_ret_gross": 0.01475969586538282,
+        "ann_ret_net": 0.004105445424465698,
+        "ann_vol": 0.03633902037833001,
+        "ic_mean": -0.0040041332664307525,
+        "icir": -0.6714682586787475,
+        "turnover": 0.08455754318188179
+      }
+    },
+    {
+      "id": "naive_opus_r1_026",
+      "name": "momentum_consistency",
+      "family": "momentum",
+      "hypothesis": "Momentum built from many small gains (frog-in-the-pan) is underreacted to more than momentum from a few jumps.",
+      "expression": "rank(sign(ts_sum(returns, 120)) * ts_mean(sign(returns), 120))",
+      "max_corr_on_entry": 0.5889,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.15896126229188742,
+        "sharpe_net": -0.7899793291563533,
+        "ann_ret_gross": -0.006139092317549453,
+        "ann_ret_net": -0.030499099203726367,
+        "ann_vol": 0.03860746487670435,
+        "ic_mean": 0.0039005582944314043,
+        "icir": 0.4593550518978361,
+        "turnover": 0.19333338798553104
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.20771270206116962,
+        "sharpe_net": -0.407339007277719,
+        "ann_ret_gross": 0.008579875368807372,
+        "ann_ret_net": -0.016829533531078914,
+        "ann_vol": 0.041315791589791775,
+        "ic_mean": 0.005982049878140653,
+        "icir": 0.7824713715031378,
+        "turnover": 0.20166197539592304
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.2592202447727965,
+        "sharpe_net": -1.262294011135712,
+        "ann_ret_gross": -0.0075548587478215384,
+        "ann_ret_net": -0.036868691015610536,
+        "ann_vol": 0.029207689088565834,
+        "ic_mean": -0.002014477270412476,
+        "icir": -0.36654850116398613,
+        "turnover": 0.23264946244276982
+      }
+    },
+    {
+      "id": "naive_opus_r1_027",
+      "name": "vol_scaled_momentum_3m",
+      "family": "momentum",
+      "hypothesis": "Risk-adjusted intermediate momentum captures persistent information diffusion while avoiding volatile crash-prone winners.",
+      "expression": "rank(ts_sum(delay(returns, 5), 63) / (ts_std(returns, 63) + 1e-6))",
+      "max_corr_on_entry": 0.8954,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.38314959275024557,
+        "sharpe_net": -0.6917772771362949,
+        "ann_ret_gross": -0.02529805667614268,
+        "ann_ret_net": -0.045670662219852706,
+        "ann_vol": 0.06601931536247123,
+        "ic_mean": -0.0007182140887274493,
+        "icir": -0.05194266624059918,
+        "turnover": 0.16168734558500014
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -1.0255138703704332,
+        "sharpe_net": -1.2962337069573564,
+        "ann_ret_gross": -0.0794170492422436,
+        "ann_ret_net": -0.10038492439230359,
+        "ann_vol": 0.07744353803909072,
+        "ic_mean": -0.0048822482030179085,
+        "icir": -0.3536444752635565,
+        "turnover": 0.16641170754015885
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -2.42026312456951,
+        "sharpe_net": -2.7810616078440566,
+        "ann_ret_gross": -0.16610450763611515,
+        "ann_ret_net": -0.1908960420276495,
+        "ann_vol": 0.06864142868652111,
+        "ic_mean": -0.024153420191788684,
+        "icir": -2.1509999034540463,
+        "turnover": 0.19675820945662206
+      }
+    },
+    {
+      "id": "naive_opus_r1_028",
+      "name": "long_term_reversal_3y_proxy",
+      "family": "reversal",
+      "hypothesis": "Stocks with extreme multi-quarter gains are overextended by investor overreaction and mean revert.",
+      "expression": "-rank(delay(close, 126) / (delay(close, 252) + 1e-6) - 1)",
+      "max_corr_on_entry": 0.7268,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.38346547455578933,
+        "sharpe_net": -0.6054041237381729,
+        "ann_ret_gross": -0.025233892927350274,
+        "ann_ret_net": -0.039843541825715575,
+        "ann_vol": 0.06581313252327174,
+        "ic_mean": -0.01461938460393429,
+        "icir": -1.0713348023895874,
+        "turnover": 0.11594959443147072
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.013584012786624477,
+        "sharpe_net": -0.18294062873221942,
+        "ann_ret_gross": 0.0009633629012995888,
+        "ann_ret_net": -0.012974740339996946,
+        "ann_vol": 0.07092323028466689,
+        "ic_mean": -0.007110939091168434,
+        "icir": -0.6043455680937291,
+        "turnover": 0.11061986699441678
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.3194039264082116,
+        "sharpe_net": 1.1837715175909604,
+        "ann_ret_gross": 0.12437075618564264,
+        "ann_ret_net": 0.11159643519798831,
+        "ann_vol": 0.09427193807221614,
+        "ic_mean": -0.001530667796845499,
+        "icir": -0.10628025267525079,
+        "turnover": 0.10138349990201838
+      }
+    },
+    {
+      "id": "naive_opus_r1_029",
+      "name": "one_day_reversal_liquidity_scaled",
+      "family": "reversal",
+      "hypothesis": "Single-day moves on low turnover reflect liquidity provision demand and revert more strongly.",
+      "expression": "-rank(returns / (sqrt(volume * vwap / (adv20 + 1e-6)) + 1e-6))",
+      "max_corr_on_entry": 0.9898,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.776731246305791,
+        "sharpe_net": -1.657568547455215,
+        "ann_ret_gross": 0.05342573434756355,
+        "ann_ret_net": -0.11414349930998326,
+        "ann_vol": 0.0688620084431635,
+        "ic_mean": 0.011712480328601943,
+        "icir": 0.8573595090073654,
+        "turnover": 1.3299145528376732
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.8301048189397938,
+        "sharpe_net": -1.1870701795402994,
+        "ann_ret_gross": 0.0683943347962591,
+        "ann_ret_net": -0.09774835427937116,
+        "ann_vol": 0.08234420842517066,
+        "ic_mean": 0.003607642522787871,
+        "icir": 0.266564704571111,
+        "turnover": 1.31859277044151
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 2.022645405968455,
+        "sharpe_net": 0.12186695069995473,
+        "ann_ret_gross": 0.17885877959994276,
+        "ann_ret_net": 0.010728832509995673,
+        "ann_vol": 0.08803726070418252,
+        "ic_mean": 0.02388449921891664,
+        "icir": 1.8046984756271247,
+        "turnover": 1.3343646594440248
+      }
+    },
+    {
+      "id": "naive_opus_r1_030",
+      "name": "ma_crossover_distance",
+      "family": "momentum",
+      "hypothesis": "Short moving average above long one indicates a trend that slow-moving capital continues to follow.",
+      "expression": "rank(ts_mean(close, 20) / (ts_mean(close, 150) + 1e-6) - 1)",
+      "max_corr_on_entry": 0.8589,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.11039766795288644,
+        "sharpe_net": -0.16802721283221578,
+        "ann_ret_gross": -0.008399941383139922,
+        "ann_ret_net": -0.012785169528129272,
+        "ann_vol": 0.07608987444727748,
+        "ic_mean": 0.006231496352306618,
+        "icir": 0.40550969937401304,
+        "turnover": 0.03480339797610587
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.4523951730724282,
+        "sharpe_net": -0.5067432158395064,
+        "ann_ret_gross": -0.03741216897010857,
+        "ann_ret_net": -0.041906766809244204,
+        "ann_vol": 0.08269822959507905,
+        "ic_mean": 0.002582132796026057,
+        "icir": 0.1816110522616125,
+        "turnover": 0.03567141142171154
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -2.2395550680581295,
+        "sharpe_net": -2.3232685523007657,
+        "ann_ret_gross": -0.14396950103563189,
+        "ann_ret_net": -0.1493448802243444,
+        "ann_vol": 0.06428222861986664,
+        "ic_mean": -0.018666494542929145,
+        "icir": -1.9666647059496494,
+        "turnover": 0.042661739592956535
+      }
+    },
+    {
+      "id": "naive_opus_r1_031",
+      "name": "volume_trend_quiet_accumulation",
+      "family": "volume_liquidity",
+      "hypothesis": "Rising volume with muted price change suggests stealth accumulation that precedes price appreciation.",
+      "expression": "rank(ts_mean(volume, 20) / (ts_mean(volume, 120) + 1e-6)) * -rank(abs(ts_sum(returns, 20)))",
+      "max_corr_on_entry": 0.4112,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.17276304234705744,
+        "sharpe_net": -1.4368855003637613,
+        "ann_ret_gross": -0.006452868709795125,
+        "ann_ret_net": -0.053642651968496415,
+        "ann_vol": 0.03733258631597039,
+        "ic_mean": -0.0009732315307546329,
+        "icir": -0.12428058602980854,
+        "turnover": 0.37452208935477216
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -1.027613245758974,
+        "sharpe_net": -2.1763252833846334,
+        "ann_ret_gross": -0.04342957616711152,
+        "ann_ret_net": -0.09190099858150541,
+        "ann_vol": 0.04222760231805994,
+        "ic_mean": -0.003274307359972137,
+        "icir": -0.4494893344538445,
+        "turnover": 0.38469382868566576
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.2256029531448272,
+        "sharpe_net": -1.342895235351049,
+        "ann_ret_gross": -0.00967624201889305,
+        "ann_ret_net": -0.057592714682032364,
+        "ann_vol": 0.042886975220354354,
+        "ic_mean": -0.0018702240557041815,
+        "icir": -0.27987631047875344,
+        "turnover": 0.3802894655804708
+      }
+    },
+    {
+      "id": "naive_opus_r1_032",
+      "name": "volume_volatility",
+      "family": "volume_liquidity",
+      "hypothesis": "Stocks with unstable trading activity carry a liquidity-uncertainty discount that is mispriced as a negative premium.",
+      "expression": "-rank(ts_std(log(volume + 1), 60))",
+      "max_corr_on_entry": 0.2924,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.2770262544800298,
+        "sharpe_net": -0.16040191101106246,
+        "ann_ret_gross": 0.007520854204020716,
+        "ann_ret_net": -0.004355330586313321,
+        "ann_vol": 0.027152610332759352,
+        "ic_mean": 0.0005353136034476155,
+        "icir": 0.09132343093910211,
+        "turnover": 0.09425543484392097
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.3437987610863092,
+        "sharpe_net": -0.6584524852409235,
+        "ann_ret_gross": -0.013522208684149635,
+        "ann_ret_net": -0.025896950580908334,
+        "ann_vol": 0.03933002177284335,
+        "ic_mean": -0.005200387239753869,
+        "icir": -0.7228581241474058,
+        "turnover": 0.0982122372758627
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.5757104862542167,
+        "sharpe_net": 0.30276040323009407,
+        "ann_ret_gross": 0.02611716906612209,
+        "ann_ret_net": 0.01374101386330024,
+        "ann_vol": 0.045385769462254436,
+        "ic_mean": 0.009670344757373864,
+        "icir": 1.347793595713509,
+        "turnover": 0.09822345399064973
+      }
+    },
+    {
+      "id": "naive_opus_r1_033",
+      "name": "updown_volume_imbalance",
+      "family": "volume_liquidity",
+      "hypothesis": "Volume concentrated on up days indicates informed buying pressure that persists.",
+      "expression": "rank(ts_sum(where(returns > 0, volume, 0), 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr_on_entry": 0.8712,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.2081387119653717,
+        "sharpe_net": -0.8725964039312164,
+        "ann_ret_gross": -0.011391709105924642,
+        "ann_ret_net": -0.0477293125174385,
+        "ann_vol": 0.054698039440007624,
+        "ic_mean": -0.0016425967205370266,
+        "icir": -0.14406706885625672,
+        "turnover": 0.2883936778691575
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.22378986739878487,
+        "sharpe_net": -0.8648887832070766,
+        "ann_ret_gross": -0.012916411725316294,
+        "ann_ret_net": -0.049891777871774866,
+        "ann_vol": 0.05768577283055074,
+        "ic_mean": -0.0034377452182081285,
+        "icir": -0.3450455647365895,
+        "turnover": 0.2934552868766553
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.07421262297601762,
+        "sharpe_net": -0.4861090593884052,
+        "ann_ret_gross": 0.005025644746189091,
+        "ann_ret_net": -0.03288109246721476,
+        "ann_vol": 0.06764138999710041,
+        "ic_mean": -0.0019501878527870347,
+        "icir": -0.17491666425472344,
+        "turnover": 0.30084712074130054
+      }
+    },
+    {
+      "id": "naive_opus_r1_034",
+      "name": "vwap_trend_support",
+      "family": "intraday_microstructure",
+      "hypothesis": "Closes persistently above VWAP over a month reveal sustained institutional buying late in the day.",
+      "expression": "rank(decay_linear(close / vwap - 1, 40))",
+      "max_corr_on_entry": 0.8493,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.05791427160806453,
+        "sharpe_net": -0.49982408328742545,
+        "ann_ret_gross": -0.003882267426320979,
+        "ann_ret_net": -0.033500530397180955,
+        "ann_vol": 0.06702464230383308,
+        "ic_mean": -0.0015600351815509505,
+        "icir": -0.12025012425428148,
+        "turnover": 0.23506557913380935
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.2224460909626438,
+        "sharpe_net": -0.6959218059357347,
+        "ann_ret_gross": -0.014508461655655213,
+        "ann_ret_net": -0.04538956609743192,
+        "ann_vol": 0.06522222139080874,
+        "ic_mean": 0.0005528682179946606,
+        "icir": 0.04947420735211355,
+        "turnover": 0.2450881304902913
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.3565204167408126,
+        "sharpe_net": 0.029904492131770107,
+        "ann_ret_gross": 0.03024216420146756,
+        "ann_ret_net": 0.0025373317499684475,
+        "ann_vol": 0.08484784622952424,
+        "ic_mean": 0.0023260261770458707,
+        "icir": 0.16844775841478865,
+        "turnover": 0.21987962263094532
+      }
+    },
+    {
+      "id": "naive_opus_r1_035",
+      "name": "upper_shadow_rejection",
+      "family": "intraday_microstructure",
+      "hypothesis": "Long upper wicks show supply rejecting higher prices, predicting near-term weakness.",
+      "expression": "-rank(ts_mean((high - max(open, close)) / (high - low + 1e-6), 10))",
+      "max_corr_on_entry": 0.2547,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.4127949949174256,
+        "sharpe_net": -0.8522102533252234,
+        "ann_ret_gross": 0.016184336662617482,
+        "ann_ret_net": -0.033397491340225426,
+        "ann_vol": 0.03918926252050169,
+        "ic_mean": 0.005466255554452634,
+        "icir": 0.655445746059757,
+        "turnover": 0.39350657145113416
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.09816338048319131,
+        "sharpe_net": -1.0213428064151806,
+        "ann_ret_gross": 0.004399691965042182,
+        "ann_ret_net": -0.04574955173243679,
+        "ann_vol": 0.04479353204925731,
+        "ic_mean": 0.0019222651541644415,
+        "icir": 0.23057895937302345,
+        "turnover": 0.3980098706149125
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.6737269555662337,
+        "sharpe_net": -1.8150351201399355,
+        "ann_ret_gross": -0.030158174331619273,
+        "ann_ret_net": -0.08121990272668099,
+        "ann_vol": 0.04474839182198254,
+        "ic_mean": -0.00968910464461913,
+        "icir": -1.416532681072839,
+        "turnover": 0.40525181265921983
+      }
+    },
+    {
+      "id": "naive_opus_r1_036",
+      "name": "sector_relative_volume_shock",
+      "family": "sector_relative",
+      "hypothesis": "Abnormal volume relative to sector peers attracts attention and predicts a high-volume return premium.",
+      "expression": "rank(sector_demean(log(ts_mean(volume, 5) / (ts_mean(volume, 60) + 1e-6))))",
+      "max_corr_on_entry": 0.5272,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.7610516641482519,
+        "sharpe_net": -1.0442770371643104,
+        "ann_ret_gross": 0.01718398731574997,
+        "ann_ret_net": -0.023610872670035365,
+        "ann_vol": 0.022609778660028456,
+        "ic_mean": 0.002023602866929263,
+        "icir": 0.4084869525375543,
+        "turnover": 0.3237687300459154
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.6674870430910549,
+        "sharpe_net": -0.7370723093077228,
+        "ann_ret_gross": 0.019155541142368032,
+        "ann_ret_net": -0.02117507110252991,
+        "ann_vol": 0.028728621106955,
+        "ic_mean": -0.001335972520670557,
+        "icir": -0.2703251300570334,
+        "turnover": 0.3200842241658567
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.5485311722797914,
+        "sharpe_net": 0.46339797042573844,
+        "ann_ret_gross": 0.05575226386070229,
+        "ann_ret_net": 0.016688842343947442,
+        "ann_vol": 0.03601406007155118,
+        "ic_mean": 0.011186904669768887,
+        "icir": 1.961422597396789,
+        "turnover": 0.3100271548948797
+      }
+    },
+    {
+      "id": "naive_opus_r1_037",
+      "name": "sector_lead_lag_catchup",
+      "family": "sector_relative",
+      "hypothesis": "Stocks lagging their sector's recent move catch up as sector information diffuses slowly.",
+      "expression": "rank(sector_demean(ts_sum(returns, 20)) * -1 + ts_sum(returns, 20) - sector_demean(ts_sum(returns, 20)) * 0)",
+      "max_corr_on_entry": 0.7809,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.024491494780772977,
+        "sharpe_net": -0.5750145643835628,
+        "ann_ret_gross": 0.0017762763479158218,
+        "ann_ret_net": -0.04173974849267073,
+        "ann_vol": 0.07258902830994779,
+        "ic_mean": -0.0010322912764453179,
+        "icir": -0.07103731588327769,
+        "turnover": 0.34536527651259147
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.1117196628900476,
+        "sharpe_net": -0.49721849626449394,
+        "ann_ret_gross": 0.008231610827861524,
+        "ann_ret_net": -0.036617821716098,
+        "ann_vol": 0.0736453329697117,
+        "ic_mean": -0.001415024724890496,
+        "icir": -0.10894200355442986,
+        "turnover": 0.3559478773330122
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.4766326004717643,
+        "sharpe_net": 0.9303051365897934,
+        "ann_ret_gross": 0.13077058495155802,
+        "ann_ret_net": 0.08220706714252882,
+        "ann_vol": 0.08836570272402679,
+        "ic_mean": 0.017480920242727672,
+        "icir": 1.2507500704786043,
+        "turnover": 0.38542474451610503
+      }
+    },
+    {
+      "id": "naive_opus_r1_038",
+      "name": "autocorr_reversal_strength",
+      "family": "correlation_structure",
+      "hypothesis": "Stocks with negative return autocorrelation are dominated by liquidity noise, so their recent move should be faded proportionally.",
+      "expression": "-rank(ts_sum(returns, 5) * (1 - ts_corr(returns, delay(returns, 1), 60)))",
+      "max_corr_on_entry": 0.9567,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.19613088297573444,
+        "sharpe_net": -0.8181574548132603,
+        "ann_ret_gross": 0.013823304658887032,
+        "ann_ret_net": -0.05772028027359342,
+        "ann_vol": 0.07054910999590873,
+        "ic_mean": 0.008373408329030567,
+        "icir": 0.6083086086302522,
+        "turnover": 0.5678062296228606
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.23929589727339548,
+        "sharpe_net": -0.5871817795642513,
+        "ann_ret_gross": 0.02057374429995619,
+        "ann_ret_net": -0.050534394955746104,
+        "ann_vol": 0.08606260738071228,
+        "ic_mean": 0.0012828215679140088,
+        "icir": 0.09068516221416599,
+        "turnover": 0.5643503115531925
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.3546615484743766,
+        "sharpe_net": -0.470357114460068,
+        "ann_ret_gross": 0.031574765093626424,
+        "ann_ret_net": -0.041889502983975015,
+        "ann_vol": 0.08905893351280715,
+        "ic_mean": 0.004175984435911422,
+        "icir": 0.2861718435372366,
+        "turnover": 0.5830497466476302
+      }
+    },
+    {
+      "id": "naive_opus_r1_039",
+      "name": "range_volume_corr",
+      "family": "correlation_structure",
+      "hypothesis": "When volume tracks range expansion tightly, trading is disagreement-driven and future returns are lower.",
+      "expression": "-rank(ts_corr(high / (low + 1e-6), volume, 20))",
+      "max_corr_on_entry": 0.4663,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.11936674394800731,
+        "sharpe_net": -1.015975475717553,
+        "ann_ret_gross": -0.00393042200830504,
+        "ann_ret_net": -0.033443587608873615,
+        "ann_vol": 0.032917711508000144,
+        "ic_mean": -0.0025114913554729933,
+        "icir": -0.3669918344768107,
+        "turnover": 0.23423147302038552
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.8043125313885482,
+        "sharpe_net": -1.517954496048402,
+        "ann_ret_gross": -0.03314151573007366,
+        "ann_ret_net": -0.06268855054399923,
+        "ann_vol": 0.041298043325536105,
+        "ic_mean": -0.006209932529575295,
+        "icir": -0.9020105880711324,
+        "turnover": 0.23450027630099654
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.5606495202507343,
+        "sharpe_net": -0.013544713993626268,
+        "ann_ret_gross": 0.029088974567677492,
+        "ann_ret_net": -0.0007037591183895078,
+        "ann_vol": 0.051958211795441064,
+        "ic_mean": 0.0008432991401962061,
+        "icir": 0.10374156705564534,
+        "turnover": 0.23645026734973815
+      }
+    },
+    {
+      "id": "naive_opus_r1_040",
+      "name": "extreme_down_day_frequency",
+      "family": "higher_moments",
+      "hypothesis": "Stocks with frequent crash-like days bear left-tail risk that investors demand compensation for.",
+      "expression": "rank(ts_sum(where(returns < -2 * ts_std(returns, 120), 1, 0), 120))",
+      "max_corr_on_entry": 0.7005,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.3627266586805834,
+        "sharpe_net": -0.4867297202753543,
+        "ann_ret_gross": -0.01802450760006784,
+        "ann_ret_net": -0.024195386463536764,
+        "ann_vol": 0.04971010697651434,
+        "ic_mean": -0.004723373789698659,
+        "icir": -0.48852311434343837,
+        "turnover": 0.0489752290751502
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 1.1889590694656182,
+        "sharpe_net": 1.0231011839013355,
+        "ann_ret_gross": 0.05021888309917139,
+        "ann_ret_net": 0.043207265619721234,
+        "ann_vol": 0.042231664179061296,
+        "ic_mean": 0.010188819238480928,
+        "icir": 1.355322953398474,
+        "turnover": 0.055647757773414054
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.7486184182834801,
+        "sharpe_net": -0.8585756374577719,
+        "ann_ret_gross": -0.042448854801867664,
+        "ann_ret_net": -0.048709557194797456,
+        "ann_vol": 0.056732983175513396,
+        "ic_mean": 0.005468798209840173,
+        "icir": 0.6443938186556586,
+        "turnover": 0.04968811422960163
+      }
+    },
+    {
+      "id": "naive_opus_r1_041",
+      "name": "max_drawdown_recovery_60d",
+      "family": "reversal",
+      "hypothesis": "Stocks far below their recent 60-day peak relative to their volatility tend to be oversold and mean-revert over subsequent weeks.",
+      "expression": "-rank((close / (ts_max(close, 60) + 1e-6) - 1) * -1 / (ts_std(returns, 60) + 1e-6))",
+      "max_corr_on_entry": 0.8535,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.047143766118137934,
+        "sharpe_net": -0.5418030245033381,
+        "ann_ret_gross": -0.003110577956699707,
+        "ann_ret_net": -0.035737523230331525,
+        "ann_vol": 0.06596036126430178,
+        "ic_mean": 0.0008819034216367812,
+        "icir": 0.06478587005896101,
+        "turnover": 0.2589440101081891
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.9610975854967949,
+        "sharpe_net": -1.3812041551003302,
+        "ann_ret_gross": -0.07320942820043101,
+        "ann_ret_net": -0.10514657105757387,
+        "ann_vol": 0.07612674105366855,
+        "ic_mean": -0.008991742614750308,
+        "icir": -0.6925133878699374,
+        "turnover": 0.25346938775510197
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.9304637330054644,
+        "sharpe_net": -2.328893496522463,
+        "ann_ret_gross": -0.14986083578076886,
+        "ann_ret_net": -0.1808147687613685,
+        "ann_vol": 0.07763977572669756,
+        "ic_mean": -0.025524647781639053,
+        "icir": -1.930199494424554,
+        "turnover": 0.2456661347666638
+      }
+    },
+    {
+      "id": "naive_opus_r1_042",
+      "name": "residual_momentum_12_1_sector",
+      "family": "momentum",
+      "hypothesis": "Sector-neutral 12-1 month momentum scaled by volatility captures slow diffusion of firm-specific information.",
+      "expression": "rank(sector_demean(ts_sum(delay(returns, 21), 231) / (ts_std(returns, 252) + 1e-6)))",
+      "max_corr_on_entry": 0.8579,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.11016999623656903,
+        "sharpe_net": -0.37007056026507473,
+        "ann_ret_gross": -0.004955176301541582,
+        "ann_ret_net": -0.016644910487753375,
+        "ann_vol": 0.044977667166582865,
+        "ic_mean": 0.00931551292656716,
+        "icir": 0.9403336665868959,
+        "turnover": 0.09277566814453805
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.2756467774762156,
+        "sharpe_net": 0.12181230635015118,
+        "ann_ret_gross": 0.018292904571240644,
+        "ann_ret_net": 0.00808382894098852,
+        "ann_vol": 0.06636299059761204,
+        "ic_mean": 0.013408635078929098,
+        "icir": 1.1467673904949538,
+        "turnover": 0.08102440976390554
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.7441439148149547,
+        "sharpe_net": -1.9188060176490351,
+        "ann_ret_gross": -0.10313482590274693,
+        "ann_ret_net": -0.1134656901002778,
+        "ann_vol": 0.059133486687361216,
+        "ic_mean": 0.0015984494814777176,
+        "icir": 0.16904492630403514,
+        "turnover": 0.08199098569468938
+      }
+    },
+    {
+      "id": "naive_opus_r1_043",
+      "name": "momentum_acceleration",
+      "family": "momentum",
+      "hypothesis": "Stocks whose recent 3-month momentum exceeds their prior 3-month momentum reflect accelerating fundamental news that is underreacted to.",
+      "expression": "rank(ts_sum(delay(returns, 5), 58) - ts_sum(delay(returns, 63), 63))",
+      "max_corr_on_entry": 0.6522,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.3726988505525014,
+        "sharpe_net": -0.7563430619128938,
+        "ann_ret_gross": -0.023623026441657795,
+        "ann_ret_net": -0.047931836676199366,
+        "ann_vol": 0.06337314254588822,
+        "ic_mean": -0.003731238363614026,
+        "icir": -0.29029863679648144,
+        "turnover": 0.1929270653535045
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -1.370564951639838,
+        "sharpe_net": -1.7085283525482284,
+        "ann_ret_gross": -0.09828276897105613,
+        "ann_ret_net": -0.12250101626997567,
+        "ann_vol": 0.07169972689494349,
+        "ic_mean": -0.013799126092683932,
+        "icir": -1.0926494970774594,
+        "turnover": 0.19220831189618698
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -3.117329160454942,
+        "sharpe_net": -3.5406194936658935,
+        "ann_ret_gross": -0.1871047978892284,
+        "ann_ret_net": -0.21255072381515433,
+        "ann_vol": 0.06003207184375612,
+        "ic_mean": -0.034132091276221854,
+        "icir": -3.241914380799042,
+        "turnover": 0.2019517930629041
+      }
+    },
+    {
+      "id": "naive_opus_r1_044",
+      "name": "realized_vol_low_anomaly_1y",
+      "family": "volatility",
+      "hypothesis": "Lottery-seeking and leverage constraints overprice high-volatility stocks, so low long-horizon volatility earns a premium.",
+      "expression": "-rank(ts_std(returns, 252))",
+      "max_corr_on_entry": 0.9833,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.724160572051685,
+        "sharpe_net": -0.7457745333839206,
+        "ann_ret_gross": -0.06801165533816307,
+        "ann_ret_net": -0.07004209741350068,
+        "ann_vol": 0.09391859640967841,
+        "ic_mean": -0.01248493532183588,
+        "icir": -0.652289516602922,
+        "turnover": 0.016114619645536492
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.738428920227425,
+        "sharpe_net": -0.7592817517601487,
+        "ann_ret_gross": -0.07184018921734713,
+        "ann_ret_net": -0.07386885668433392,
+        "ann_vol": 0.09728780721134535,
+        "ic_mean": -0.016037701702741217,
+        "icir": -0.9521912131512895,
+        "turnover": 0.016100535452276153
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.9264631846055219,
+        "sharpe_net": 0.9068771436720348,
+        "ann_ret_gross": 0.08776490522537365,
+        "ann_ret_net": 0.08590896166276345,
+        "ann_vol": 0.09473054014230596,
+        "ic_mean": 0.004208500718624139,
+        "icir": 0.30215857997849593,
+        "turnover": 0.014729710814366904
+      }
+    },
+    {
+      "id": "naive_opus_r1_045",
+      "name": "vol_compression_breakout",
+      "family": "volatility",
+      "hypothesis": "Volatility compression after a positive trend precedes continuation as new information breaks the stock out of consolidation.",
+      "expression": "rank(ts_sum(returns, 10)) * rank(ts_std(returns, 120) / (ts_std(returns, 10) + 1e-6))",
+      "max_corr_on_entry": 0.771,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.21698345965218044,
+        "sharpe_net": -1.0040955340409587,
+        "ann_ret_gross": -0.012510782072741696,
+        "ann_ret_net": -0.057871915570709025,
+        "ann_vol": 0.05763586591985413,
+        "ic_mean": -0.0054215474517375255,
+        "icir": -0.4713549479593603,
+        "turnover": 0.36000899601561376
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.7171585020241998,
+        "sharpe_net": -1.376883506232398,
+        "ann_ret_gross": -0.049194106173822486,
+        "ann_ret_net": -0.09446625583484797,
+        "ann_vol": 0.0686087496925128,
+        "ic_mean": -0.005888702201453496,
+        "icir": -0.522194603809254,
+        "turnover": 0.35930277508750397
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.43232380974069123,
+        "sharpe_net": -0.11458936594646786,
+        "ann_ret_gross": 0.03646968661018254,
+        "ann_ret_net": -0.009664493283997313,
+        "ann_vol": 0.0843402282940655,
+        "ic_mean": -0.00216460455567949,
+        "icir": -0.16773592120319983,
+        "turnover": 0.3661442848744434
+      }
+    },
+    {
+      "id": "naive_opus_r1_046",
+      "name": "gap_volatility_share",
+      "family": "volatility",
+      "hypothesis": "Stocks whose variance comes mostly from overnight gaps bear jump risk that investors overprice, leading to lower future returns for gap-heavy names.",
+      "expression": "-rank(ts_std(open / delay(close, 1) - 1, 60) / (ts_std(close / open - 1, 60) + 1e-6))",
+      "max_corr_on_entry": 0.7964,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.6931226581899934,
+        "sharpe_net": -0.899744053903867,
+        "ann_ret_gross": -0.03577381430030211,
+        "ann_ret_net": -0.04644427911906543,
+        "ann_vol": 0.05161943434641221,
+        "ic_mean": -0.007510763120640895,
+        "icir": -0.6368493505015778,
+        "turnover": 0.08468622872034383
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -1.2508689200681118,
+        "sharpe_net": -1.43157859173145,
+        "ann_ret_gross": -0.0747856420682601,
+        "ann_ret_net": -0.08563870329274992,
+        "ann_vol": 0.05982116789632384,
+        "ic_mean": -0.01710839198847911,
+        "icir": -1.6082418335451858,
+        "turnover": 0.08613540654356978
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.5409939550156965,
+        "sharpe_net": -0.7563723906240132,
+        "ann_ret_gross": -0.028095447959775748,
+        "ann_ret_net": -0.0392500158610103,
+        "ann_vol": 0.051892449205646875,
+        "ic_mean": -0.025556160777128516,
+        "icir": -3.376820281828891,
+        "turnover": 0.08852831667646481
+      }
+    },
+    {
+      "id": "naive_opus_r1_047",
+      "name": "dollar_volume_size_proxy",
+      "family": "volume_liquidity",
+      "hypothesis": "Lower long-run dollar volume relative to sector peers proxies for neglect and illiquidity premia.",
+      "expression": "-rank(sector_demean(log(ts_mean(volume * vwap, 120) + 1)))",
+      "max_corr_on_entry": 0.4729,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.5891399653141608,
+        "sharpe_net": 0.5526476934673297,
+        "ann_ret_gross": 0.015335217467328835,
+        "ann_ret_net": 0.014385952364272692,
+        "ann_vol": 0.026030964273124454,
+        "ic_mean": 0.00489192977363251,
+        "icir": 0.8799415788006932,
+        "turnover": 0.007533850024255143
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.25354273407450467,
+        "sharpe_net": -0.278909091074106,
+        "ann_ret_gross": -0.00985168751992395,
+        "ann_ret_net": -0.010837185719203645,
+        "ann_vol": 0.038855620221874415,
+        "ic_mean": -0.00839772830618913,
+        "icir": -1.2660649551153107,
+        "turnover": 0.007821414279997715
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 2.233934360104116,
+        "sharpe_net": 2.212420003829042,
+        "ann_ret_gross": 0.09725709309639743,
+        "ann_ret_net": 0.0963137421263798,
+        "ann_vol": 0.04353320886616887,
+        "ic_mean": -0.006300409889053923,
+        "icir": -0.8875826487198213,
+        "turnover": 0.007486912460457435
+      }
+    },
+    {
+      "id": "naive_opus_r1_048",
+      "name": "volume_spike_reversal_2d",
+      "family": "volume_liquidity",
+      "hypothesis": "Price moves on abnormal volume spikes overshoot due to liquidity demand and partially reverse over two days.",
+      "expression": "-rank(ts_sum(returns, 2) * log(volume / (ts_mean(volume, 60) + 1e-6) + 1))",
+      "max_corr_on_entry": 0.8417,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.7689469498211423,
+        "sharpe_net": -0.9668636976711074,
+        "ann_ret_gross": 0.050650431724191376,
+        "ann_ret_net": -0.0638060402018925,
+        "ann_vol": 0.06599279749108652,
+        "ic_mean": 0.01052470927297344,
+        "icir": 0.8040951025389241,
+        "turnover": 0.9083846978260625
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.0994569545297675,
+        "sharpe_net": -1.575368556674833,
+        "ann_ret_gross": -0.007638627068115051,
+        "ann_ret_net": -0.12127339297447758,
+        "ann_vol": 0.07698096579409466,
+        "ic_mean": -0.002874876488485258,
+        "icir": -0.22265751319257795,
+        "turnover": 0.9018632214790678
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.20848939119447354,
+        "sharpe_net": -1.4179639574652612,
+        "ann_ret_gross": 0.014539796613782486,
+        "ann_ret_net": -0.09948856317457731,
+        "ann_vol": 0.07016297039906581,
+        "ic_mean": 0.0076273381393135884,
+        "icir": 0.6414389879830031,
+        "turnover": 0.9049869824472999
+      }
+    },
+    {
+      "id": "naive_opus_r1_049",
+      "name": "open_drive_fade",
+      "family": "intraday_microstructure",
+      "hypothesis": "Strong moves from open to high that fail to hold into the close signal exhausted buyers and predict weakness.",
+      "expression": "-rank(ts_mean((high - open) / (open + 1e-6) - (close - open) / (open + 1e-6) * 0.5, 5))",
+      "max_corr_on_entry": 0.946,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.6942553098757925,
+        "sharpe_net": -1.2703423182322038,
+        "ann_ret_gross": -0.05218286319083769,
+        "ann_ret_net": -0.09549294137136363,
+        "ann_vol": 0.07517103067482685,
+        "ic_mean": -0.007994720414313643,
+        "icir": -0.5389384450786021,
+        "turnover": 0.3437307792105232
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.6843508306341667,
+        "sharpe_net": -1.2612033368757116,
+        "ann_ret_gross": -0.053942107348751045,
+        "ann_ret_net": -0.09939612895739447,
+        "ann_vol": 0.07881055025085912,
+        "ic_mean": -0.008521851870401902,
+        "icir": -0.6634250063432379,
+        "turnover": 0.3607462032432019
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.10782088761958683,
+        "sharpe_net": -0.4048994292657337,
+        "ann_ret_gross": 0.009007132735864407,
+        "ann_ret_net": -0.03383025703485867,
+        "ann_vol": 0.08355224677942438,
+        "ic_mean": -0.0050377405194238336,
+        "icir": -0.41441244310968844,
+        "turnover": 0.33997928389462767
+      }
+    },
+    {
+      "id": "naive_opus_r1_050",
+      "name": "lower_shadow_support",
+      "family": "intraday_microstructure",
+      "hypothesis": "Persistent long lower shadows show intraday dip buying by informed investors, predicting positive returns.",
+      "expression": "rank(ts_mean((min(open, close) - low) / (high - low + 1e-6), 10))",
+      "max_corr_on_entry": 0.3096,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.2529272460993737,
+        "sharpe_net": -1.5311490762595943,
+        "ann_ret_gross": -0.009862300382421143,
+        "ann_ret_net": -0.05965473250750997,
+        "ann_vol": 0.03896076053759509,
+        "ic_mean": 0.0030769993462889667,
+        "icir": 0.37106349414458684,
+        "turnover": 0.3951780327388002
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.23694014841540922,
+        "sharpe_net": -0.8960972295978568,
+        "ann_ret_gross": 0.010385151864185574,
+        "ann_ret_net": -0.039281738892116905,
+        "ann_vol": 0.043836469519881724,
+        "ic_mean": 0.005349579292096636,
+        "icir": 0.66246185658139,
+        "turnover": 0.3941816726690674
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.882110242949807,
+        "sharpe_net": -1.9591297632001934,
+        "ann_ret_gross": -0.04083344987131444,
+        "ann_ret_net": -0.09070660683780471,
+        "ann_vol": 0.046299437914534856,
+        "ic_mean": -0.0025162251449496096,
+        "icir": -0.3134590269849426,
+        "turnover": 0.39581870608325614
+      }
+    },
+    {
+      "id": "naive_opus_r1_051",
+      "name": "sector_relative_vol_adjusted_reversal_3d",
+      "family": "sector_relative",
+      "hypothesis": "Idiosyncratic 3-day moves relative to sector, scaled by volatility, reflect liquidity shocks that revert.",
+      "expression": "-rank(sector_demean(ts_sum(returns, 3)) / (ts_std(returns, 20) + 1e-6))",
+      "max_corr_on_entry": 0.8637,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.5944652278566198,
+        "sharpe_net": -1.6250116319584098,
+        "ann_ret_gross": 0.024927557421904566,
+        "ann_ret_net": -0.06822376027532358,
+        "ann_vol": 0.041983551953472836,
+        "ic_mean": 0.0074233665600850615,
+        "icir": 0.8629064073217346,
+        "turnover": 0.7392961722002234
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.6058278360182607,
+        "sharpe_net": -1.1000843060505745,
+        "ann_ret_gross": 0.033076585053946395,
+        "ann_ret_net": -0.06017700438182791,
+        "ann_vol": 0.054702175143167046,
+        "ic_mean": 0.006857382991931845,
+        "icir": 0.723754174021185,
+        "turnover": 0.7401078526648753
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 2.0673376344348044,
+        "sharpe_net": 0.1593909863956176,
+        "ann_ret_gross": 0.10370753402862738,
+        "ann_ret_net": 0.007989438790532164,
+        "ann_vol": 0.05012478416252421,
+        "ic_mean": 0.02034660558438423,
+        "icir": 2.312160823042834,
+        "turnover": 0.7596674225245652
+      }
+    },
+    {
+      "id": "naive_opus_r1_052",
+      "name": "sector_relative_52w_high",
+      "family": "sector_relative",
+      "hypothesis": "Anchoring to 52-week highs causes underreaction, strongest when measured relative to sector peers.",
+      "expression": "rank(sector_demean(close / (ts_max(close, 252) + 1e-6)))",
+      "max_corr_on_entry": 0.9097,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.5534687924036539,
+        "sharpe_net": -0.8832901061882755,
+        "ann_ret_gross": -0.027693666225707885,
+        "ann_ret_net": -0.04418860865641151,
+        "ann_vol": 0.05002728814330521,
+        "ic_mean": 0.0006633178984939762,
+        "icir": 0.0632554576866038,
+        "turnover": 0.13091224151352077
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.5359137750129737,
+        "sharpe_net": -0.7701234210482362,
+        "ann_ret_gross": -0.03420606854993104,
+        "ann_ret_net": -0.04915007815377257,
+        "ann_vol": 0.06382104064160658,
+        "ic_mean": 0.00017451002532333637,
+        "icir": 0.016009662736156605,
+        "turnover": 0.11860325082413914
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.5516148029036079,
+        "sharpe_net": -1.8868961006973217,
+        "ann_ret_gross": -0.07481101293713854,
+        "ann_ret_net": -0.09095859671138899,
+        "ann_vol": 0.0482054081715333,
+        "ic_mean": -0.009780641699503875,
+        "icir": -1.2033454705921403,
+        "turnover": 0.12815542677976535
+      }
+    },
+    {
+      "id": "naive_opus_r1_053",
+      "name": "return_volume_corr_long",
+      "family": "correlation_structure",
+      "hypothesis": "Positive correlation between returns and volume changes over a quarter indicates informed buying pressure that continues.",
+      "expression": "rank(ts_corr(returns, log(volume + 1), 60))",
+      "max_corr_on_entry": 0.8762,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.20108702293961403,
+        "sharpe_net": -0.12170447759442568,
+        "ann_ret_gross": 0.009227468636821725,
+        "ann_ret_net": -0.005584824184784518,
+        "ann_vol": 0.045888403575385914,
+        "ic_mean": -0.0014773666274207958,
+        "icir": -0.16633364797737288,
+        "turnover": 0.11755787953655754
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -1.4538502871973442,
+        "sharpe_net": -1.7567662907641548,
+        "ann_ret_gross": -0.07410242047156715,
+        "ann_ret_net": -0.08954266056760556,
+        "ann_vol": 0.05097016093623727,
+        "ic_mean": -0.014381577968019185,
+        "icir": -1.6978390643852284,
+        "turnover": 0.1225415880637969
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.751566586318261,
+        "sharpe_net": -2.043666042849999,
+        "ann_ret_gross": -0.10307538330209892,
+        "ann_ret_net": -0.12017619458957687,
+        "ann_vol": 0.05880422342487273,
+        "ic_mean": -0.022515878007963307,
+        "icir": -2.518932503192024,
+        "turnover": 0.13572072450379324
+      }
+    },
+    {
+      "id": "naive_opus_r1_054",
+      "name": "lagged_return_autocorr",
+      "family": "correlation_structure",
+      "hypothesis": "Stocks with negative daily autocorrelation are liquidity-provision dominated and their recent losses revert more.",
+      "expression": "-rank(ts_corr(returns, delay(returns, 1), 120)) * rank(-ts_sum(returns, 5))",
+      "max_corr_on_entry": 0.8924,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.21164667381959648,
+        "sharpe_net": -1.1737891781002157,
+        "ann_ret_gross": -0.011094200915086871,
+        "ann_ret_net": -0.06151253911213808,
+        "ann_vol": 0.052405099876364915,
+        "ic_mean": -0.004211894703454533,
+        "icir": -0.4015672696559526,
+        "turnover": 0.40014554124643825
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.1158045957681073,
+        "sharpe_net": -0.625215773336547,
+        "ann_ret_gross": 0.00790738457182721,
+        "ann_ret_net": -0.04266405536844498,
+        "ann_vol": 0.06823892996295117,
+        "ic_mean": 0.0020631465923726415,
+        "icir": 0.17712719167849958,
+        "turnover": 0.4013606344466046
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.8509147178051586,
+        "sharpe_net": -1.5856476755657967,
+        "ann_ret_gross": -0.06193191912456446,
+        "ann_ret_net": -0.11535625774890308,
+        "ann_vol": 0.0727502455472911,
+        "ic_mean": -0.008124671936920997,
+        "icir": -0.702197568642388,
+        "turnover": 0.42400268749475084
+      }
+    },
+    {
+      "id": "naive_opus_r1_055",
+      "name": "vwap_close_corr_divergence",
+      "family": "correlation_structure",
+      "hypothesis": "When close and vwap decouple, late-day price setting is noisy and the close-implied move reverses.",
+      "expression": "-rank((1 - ts_corr(close, vwap, 20)) * sign(ts_sum(close / vwap - 1, 5)))",
+      "max_corr_on_entry": 0.6112,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.09740793451177694,
+        "sharpe_net": -1.9665595402141443,
+        "ann_ret_gross": -0.004220188433780217,
+        "ann_ret_net": -0.08522549333783137,
+        "ann_vol": 0.04333735724500411,
+        "ic_mean": -0.0009100986887534306,
+        "icir": -0.10185014353055627,
+        "turnover": 0.6428992452702473
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.10147221939630638,
+        "sharpe_net": -1.4850484182929808,
+        "ann_ret_gross": 0.004921311682870919,
+        "ann_ret_net": -0.07221266190656485,
+        "ann_vol": 0.04862646969421453,
+        "ic_mean": 0.0009312443643203611,
+        "icir": 0.11256624799837003,
+        "turnover": 0.6121743935669505
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.0858718948565274,
+        "sharpe_net": -1.809932304621584,
+        "ann_ret_gross": -0.0037018745870373614,
+        "ann_ret_net": -0.07742772996622607,
+        "ann_vol": 0.04277935134287494,
+        "ic_mean": -0.007471474218334099,
+        "icir": -0.9724657467106507,
+        "turnover": 0.5851258363427675
+      }
+    },
+    {
+      "id": "naive_opus_r1_056",
+      "name": "realized_skewness_proxy_60d",
+      "family": "higher_moments",
+      "hypothesis": "Positively skewed stocks are overpriced by lottery-seeking investors, so mean-minus-median style skew predicts low returns.",
+      "expression": "-rank((ts_mean(returns, 60) - (ts_max(returns, 60) + ts_min(returns, 60)) / 2) * -1 + (ts_max(returns, 60) + ts_min(returns, 60)) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr_on_entry": 0.9159,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.1584410449541425,
+        "sharpe_net": -0.3969293045802775,
+        "ann_ret_gross": -0.006193839727808711,
+        "ann_ret_net": -0.015518416842236569,
+        "ann_vol": 0.039096173205568976,
+        "ic_mean": -0.000494028965937321,
+        "icir": -0.06295047215034313,
+        "turnover": 0.07400458027323696
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.4365603299570722,
+        "sharpe_net": 0.24823935932887278,
+        "ann_ret_gross": 0.021236499251636072,
+        "ann_ret_net": 0.012069056274445199,
+        "ann_vol": 0.048618624810644384,
+        "ic_mean": 0.004682997178604663,
+        "icir": 0.5337531513035234,
+        "turnover": 0.07275748394595932
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.8721890740848441,
+        "sharpe_net": 1.6703538212183098,
+        "ann_ret_gross": 0.09485067529476082,
+        "ann_ret_net": 0.0847314513088702,
+        "ann_vol": 0.05072664858938057,
+        "ic_mean": 0.02242369407558425,
+        "icir": 2.902132061089501,
+        "turnover": 0.08031130147532262
+      }
+    },
+    {
+      "id": "naive_opus_r1_057",
+      "name": "tail_crash_recovery",
+      "family": "higher_moments",
+      "hypothesis": "Stocks with recent extreme minimum daily returns relative to volatility are oversold by panic selling and rebound.",
+      "expression": "rank(-ts_min(returns, 10) / (ts_std(returns, 120) + 1e-6))",
+      "max_corr_on_entry": 0.8751,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.19986724146433182,
+        "sharpe_net": -0.8862018659750177,
+        "ann_ret_gross": -0.00998427105914221,
+        "ann_ret_net": -0.04432080552964681,
+        "ann_vol": 0.050012087799977886,
+        "ic_mean": 0.0017194130015413143,
+        "icir": 0.17135062096570208,
+        "turnover": 0.27251217833733815
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 1.244242873910386,
+        "sharpe_net": 0.6221679675041222,
+        "ann_ret_gross": 0.06841648288762725,
+        "ann_ret_net": 0.03420855971835955,
+        "ann_vol": 0.054982836637491955,
+        "ic_mean": 0.012863888817006739,
+        "icir": 1.3605904937548572,
+        "turnover": 0.2714914537243468
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.284759263835954,
+        "sharpe_net": -0.7193411050287724,
+        "ann_ret_gross": -0.021739053671424483,
+        "ann_ret_net": -0.05496430940334688,
+        "ann_vol": 0.07640924315196532,
+        "ic_mean": 0.008344276397611747,
+        "icir": 0.7183469143863653,
+        "turnover": 0.26369250580890785
+      }
+    },
+    {
+      "id": "naive_opus_r1_058",
+      "name": "kurtosis_proxy_penalty",
+      "family": "higher_moments",
+      "hypothesis": "Fat-tailed return distributions indicate jump risk that is overpriced, so high range-to-std ratios predict underperformance.",
+      "expression": "-rank((ts_max(returns, 120) - ts_min(returns, 120)) / (ts_std(returns, 120) + 1e-6))",
+      "max_corr_on_entry": 0.6276,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.08536810080876023,
+        "sharpe_net": -0.28537186065884135,
+        "ann_ret_gross": -0.0031419374675318015,
+        "ann_ret_net": -0.01050525800768816,
+        "ann_vol": 0.03681252238197049,
+        "ic_mean": -0.0004661650589655853,
+        "icir": -0.05963490406934292,
+        "turnover": 0.05843905190600286
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.054293788112960636,
+        "sharpe_net": -0.11678474338419234,
+        "ann_ret_gross": 0.002378304791606107,
+        "ann_ret_net": -0.0051119232996303735,
+        "ann_vol": 0.04377218420400545,
+        "ic_mean": -0.0019151591951934758,
+        "icir": -0.21121947997147295,
+        "turnover": 0.059446254692353116
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.09931304170594833,
+        "sharpe_net": -0.31651493517580914,
+        "ann_ret_gross": -0.0032716908122513927,
+        "ann_ret_net": -0.0104375461914401,
+        "ann_vol": 0.03297647292897106,
+        "ic_mean": 0.00200327613940598,
+        "icir": 0.34669277362162065,
+        "turnover": 0.05687186808879929
+      }
+    },
+    {
+      "id": "naive_opus_r1_059",
+      "name": "intraday_vs_overnight_reversal",
+      "family": "intraday_microstructure",
+      "hypothesis": "Intraday returns driven by noise traders tend to reverse, while overnight returns carry information, so long stocks with weak intraday but strong overnight drift.",
+      "expression": "rank(ts_sum(open / delay(close, 1) - 1, 10) - ts_sum(close / open - 1, 10))",
+      "max_corr_on_entry": 0.774,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.2823356910870853,
+        "sharpe_net": -0.5874623811325254,
+        "ann_ret_gross": 0.016141252806493603,
+        "ann_ret_net": -0.033603577328545485,
+        "ann_vol": 0.05720124114800956,
+        "ic_mean": 0.007582587043724855,
+        "icir": 0.6597714556329396,
+        "turnover": 0.39480023916697676
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.045025095542037215,
+        "sharpe_net": -0.6477966868083749,
+        "ann_ret_gross": 0.003144637181307317,
+        "ann_ret_net": -0.045253009877516195,
+        "ann_vol": 0.06985680970440425,
+        "ic_mean": -0.0013951396020963475,
+        "icir": -0.12198279628039295,
+        "turnover": 0.3841083099906628
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.469775181681612,
+        "sharpe_net": -2.0294077977653875,
+        "ann_ret_gross": -0.12039879616129934,
+        "ann_ret_net": -0.1664040166198531,
+        "ann_vol": 0.08199634238277943,
+        "ic_mean": -0.023216435043163123,
+        "icir": -1.8839251463642908,
+        "turnover": 0.3651207972901093
+      }
+    },
+    {
+      "id": "naive_opus_r1_060",
+      "name": "close_location_value_20d",
+      "family": "intraday_microstructure",
+      "hypothesis": "Persistent closes near the daily high indicate sustained institutional buying into the close that continues.",
+      "expression": "rank(ts_mean((2 * close - high - low) / (high - low + 1e-6), 20))",
+      "max_corr_on_entry": 0.8824,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.017164780519846778,
+        "sharpe_net": -0.6413351436048219,
+        "ann_ret_gross": -0.0009617786927846052,
+        "ann_ret_net": -0.03592567919029703,
+        "ann_vol": 0.056017013177175466,
+        "ic_mean": 0.0026370729823781357,
+        "icir": 0.23070630430281022,
+        "turnover": 0.27749127378978117
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.16998917973154928,
+        "sharpe_net": -0.8563639987147,
+        "ann_ret_gross": -0.009116127759670094,
+        "ann_ret_net": -0.04591876881609266,
+        "ann_vol": 0.05362062030282829,
+        "ic_mean": 4.2048780543274215e-05,
+        "icir": 0.004320250718992108,
+        "turnover": 0.29208445282875045
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.9701914082307086,
+        "sharpe_net": 0.43665033717675306,
+        "ann_ret_gross": 0.06397412915899708,
+        "ann_ret_net": 0.028776104467639077,
+        "ann_vol": 0.06590194033444823,
+        "ic_mean": 0.007243656462755433,
+        "icir": 0.6277641551630333,
+        "turnover": 0.2793494023123652
+      }
+    },
+    {
+      "id": "naive_opus_r1_061",
+      "name": "amihud_illiquidity_change",
+      "family": "volume_liquidity",
+      "hypothesis": "Rising price impact per dollar traded signals deteriorating liquidity and subsequent underperformance.",
+      "expression": "-rank(ts_mean(abs(returns) / (volume * vwap + 1e-6), 10) / (ts_mean(abs(returns) / (volume * vwap + 1e-6), 120) + 1e-12))",
+      "max_corr_on_entry": 0.6052,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.10574076873575221,
+        "sharpe_net": -1.0213351064545415,
+        "ann_ret_gross": -0.004829800556551587,
+        "ann_ret_net": -0.04667047148761057,
+        "ann_vol": 0.045695552020748854,
+        "ic_mean": -0.0002910096335709602,
+        "icir": -0.03133386916679619,
+        "turnover": 0.3320688169131664
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.12324408683306584,
+        "sharpe_net": -0.8577617726877925,
+        "ann_ret_gross": -0.006965274016289556,
+        "ann_ret_net": -0.048465250006685695,
+        "ann_vol": 0.056501993385436225,
+        "ic_mean": 0.0014017415124347545,
+        "icir": 0.14353463805092737,
+        "turnover": 0.32936488881266784
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.33861226425345425,
+        "sharpe_net": -1.0126834094481005,
+        "ann_ret_gross": -0.020924388846025214,
+        "ann_ret_net": -0.06255373628870597,
+        "ann_vol": 0.061770278554081334,
+        "ic_mean": 0.0023277711349550235,
+        "icir": 0.23750548430716362,
+        "turnover": 0.33039164637048224
+      }
+    },
+    {
+      "id": "naive_opus_r1_062",
+      "name": "turnover_reversal_interaction_10d",
+      "family": "volume_liquidity",
+      "hypothesis": "Losers on low turnover reflect liquidity shocks that revert, while high-turnover moves reflect information.",
+      "expression": "-rank(ts_sum(returns, 10)) * rank(ts_mean(volume, 60) / (ts_mean(volume, 10) + 1e-6))",
+      "max_corr_on_entry": 0.8883,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.2240862035465445,
+        "sharpe_net": -0.5791603860836163,
+        "ann_ret_gross": 0.011724135214888397,
+        "ann_ret_net": -0.030326556643051828,
+        "ann_vol": 0.05236296779226443,
+        "ic_mean": 0.0055868490027750385,
+        "icir": 0.5304895484202866,
+        "turnover": 0.33373564966619224
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.8306990747997813,
+        "sharpe_net": 0.170001148215237,
+        "ann_ret_gross": 0.05215585395185142,
+        "ann_ret_net": 0.010679207129116524,
+        "ann_vol": 0.06281844117661883,
+        "ic_mean": 0.006137941234713398,
+        "icir": 0.5915279612913644,
+        "turnover": 0.329179736688372
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.019810275555041824,
+        "sharpe_net": -0.5326852196106802,
+        "ann_ret_gross": 0.0014828867017558944,
+        "ann_ret_net": -0.039917542670874745,
+        "ann_vol": 0.0749364562809702,
+        "ic_mean": 0.005706941103741105,
+        "icir": 0.4708815598093019,
+        "turnover": 0.3285748362907192
+      }
+    },
+    {
+      "id": "naive_opus_r1_063",
+      "name": "downside_beta_proxy_semivol",
+      "family": "higher_moments",
+      "hypothesis": "Stocks whose volatility is concentrated in down days carry crash risk that is overpriced by lottery-averse investors only partially, yielding lower future returns for high downside share.",
+      "expression": "-rank(sqrt(ts_mean(min(returns, 0) ** 2, 60)) / (sqrt(ts_mean(max(returns, 0) ** 2, 60)) + 1e-6))",
+      "max_corr_on_entry": 0.9754,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.12637479409824215,
+        "sharpe_net": -0.4007437215168828,
+        "ann_ret_gross": -0.007294334345732597,
+        "ann_ret_net": -0.023131354956962155,
+        "ann_vol": 0.05772106639476736,
+        "ic_mean": -0.0005471432895549529,
+        "icir": -0.04728968114816335,
+        "turnover": 0.12569063977166317
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.9934906379752019,
+        "sharpe_net": -1.2335529298897954,
+        "ann_ret_gross": -0.06581767544725882,
+        "ann_ret_net": -0.08171308961292509,
+        "ann_vol": 0.06624206196018298,
+        "ic_mean": -0.008660971408245958,
+        "icir": -0.7742636991265714,
+        "turnover": 0.12615408067989095
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -2.5982732798465515,
+        "sharpe_net": -2.8740196956350332,
+        "ann_ret_gross": -0.17417933770237956,
+        "ann_ret_net": -0.19253446997751178,
+        "ann_vol": 0.06699135370224735,
+        "ic_mean": -0.03323624441619626,
+        "icir": -3.074374414774895,
+        "turnover": 0.1456756529772402
+      }
+    },
+    {
+      "id": "naive_opus_r1_064",
+      "name": "max_return_lottery_1m",
+      "family": "higher_moments",
+      "hypothesis": "Stocks with extreme recent positive daily returns attract lottery-seeking investors and are overpriced.",
+      "expression": "-rank(ts_mean(ts_max(returns, 21), 5) / (ts_std(returns, 120) + 1e-6))",
+      "max_corr_on_entry": 0.44,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.13004278311348455,
+        "sharpe_net": -0.5254509216183259,
+        "ann_ret_gross": -0.005011549402470614,
+        "ann_ret_net": -0.020251532344901305,
+        "ann_vol": 0.03854124431360595,
+        "ic_mean": 0.0033897659322542884,
+        "icir": 0.4217670804187688,
+        "turnover": 0.12095224557484681
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.5475112241431443,
+        "sharpe_net": -0.8423840106722131,
+        "ann_ret_gross": -0.028763161647659373,
+        "ann_ret_net": -0.04421545456482623,
+        "ann_vol": 0.05248847794433181,
+        "ic_mean": 0.0009636087682548584,
+        "icir": 0.1023508117027295,
+        "turnover": 0.12263724537434015
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.526931820358051,
+        "sharpe_net": -1.7938248798126146,
+        "ann_ret_gross": -0.09106330894527659,
+        "ann_ret_net": -0.10687791211987976,
+        "ann_vol": 0.05958101781431662,
+        "ic_mean": -0.007532833829469107,
+        "icir": -0.7746816048120166,
+        "turnover": 0.12551272360796165
+      }
+    },
+    {
+      "id": "naive_opus_r1_065",
+      "name": "idio_vol_sector_relative",
+      "family": "volatility",
+      "hypothesis": "Within-sector high idiosyncratic volatility stocks underperform due to limits to arbitrage and lottery demand.",
+      "expression": "-rank(sector_demean(ts_std(returns - ts_mean(returns, 5), 60)))",
+      "max_corr_on_entry": 0.9425,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.4904945008584144,
+        "sharpe_net": -0.6170782284444534,
+        "ann_ret_gross": -0.027478052693169254,
+        "ann_ret_net": -0.03457318275713515,
+        "ann_vol": 0.05602722825643698,
+        "ic_mean": -0.000628044159799204,
+        "icir": -0.05783925628031705,
+        "turnover": 0.05631055606322131
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.8475252589844767,
+        "sharpe_net": -0.9641508975721932,
+        "ann_ret_gross": -0.054916973661087255,
+        "ann_ret_net": -0.06247178758665747,
+        "ann_vol": 0.0647946164277462,
+        "ic_mean": -0.011328030798695304,
+        "icir": -1.0536308912609766,
+        "turnover": 0.059958840679128794
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 2.2029481296701507,
+        "sharpe_net": 2.060895527728424,
+        "ann_ret_gross": 0.11979939465906336,
+        "ann_ret_net": 0.1120869431599452,
+        "ann_vol": 0.054387494005332014,
+        "ic_mean": 0.01070426685394279,
+        "icir": 1.3584182377312104,
+        "turnover": 0.061209932532683864
+      }
+    },
+    {
+      "id": "naive_opus_r1_066",
+      "name": "vol_trend_term_structure",
+      "family": "volatility",
+      "hypothesis": "Rising short-term vol relative to long-term vol signals emerging distress and negative drift.",
+      "expression": "-rank(ts_std(returns, 20) / (ts_std(returns, 200) + 1e-6))",
+      "max_corr_on_entry": 0.716,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.1602462188894304,
+        "sharpe_net": -0.7588123745308343,
+        "ann_ret_gross": -0.006707026755892666,
+        "ann_ret_net": -0.03174314900180595,
+        "ann_vol": 0.041832671774010545,
+        "ic_mean": 0.001339640715671511,
+        "icir": 0.15955348510479336,
+        "turnover": 0.19869938290407366
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.8023512424155559,
+        "sharpe_net": -1.3602318983335764,
+        "ann_ret_gross": -0.0370011184797539,
+        "ann_ret_net": -0.0626410704605462,
+        "ann_vol": 0.04605175818717966,
+        "ic_mean": -0.004851738425759561,
+        "icir": -0.5729422972362612,
+        "turnover": 0.20349168238724055
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.3277173166926085,
+        "sharpe_net": -0.802896745383522,
+        "ann_ret_gross": -0.018525433859732,
+        "ann_ret_net": -0.04533658024421169,
+        "ann_vol": 0.056466264815353856,
+        "ic_mean": -0.007679718406274352,
+        "icir": -0.926722269667136,
+        "turnover": 0.2127868760672993
+      }
+    },
+    {
+      "id": "naive_opus_r1_067",
+      "name": "price_volume_trend_divergence",
+      "family": "correlation_structure",
+      "hypothesis": "Price rises without confirming volume trends are fragile and tend to fade.",
+      "expression": "rank(ts_corr(close, ts_mean(volume, 5), 40)) * sign(ts_sum(returns, 40))",
+      "max_corr_on_entry": 0.8398,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.09126526235270058,
+        "sharpe_net": -0.4676413260425941,
+        "ann_ret_gross": 0.004890424992800214,
+        "ann_ret_net": -0.025055206847995802,
+        "ann_vol": 0.05357782867486289,
+        "ic_mean": 0.0011733146843328037,
+        "icir": 0.10704942061515667,
+        "turnover": 0.23766374476822227
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.26598168209986184,
+        "sharpe_net": -0.7857588955808693,
+        "ann_ret_gross": -0.01571777303041271,
+        "ann_ret_net": -0.04644814517927223,
+        "ann_vol": 0.05911246495648722,
+        "ic_mean": -0.00351643619653712,
+        "icir": -0.3559904407737986,
+        "turnover": 0.24389184245126613
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.9344035289967519,
+        "sharpe_net": -1.5072144898232547,
+        "ann_ret_gross": -0.05155001927959525,
+        "ann_ret_net": -0.08312758541716135,
+        "ann_vol": 0.05515312251735944,
+        "ic_mean": -0.016874740051337076,
+        "icir": -1.944684550450447,
+        "turnover": 0.25061560426639784
+      }
+    },
+    {
+      "id": "naive_opus_r1_068",
+      "name": "open_vwap_corr_10d",
+      "family": "correlation_structure",
+      "hypothesis": "When opening prices strongly co-move with daily volume, retail-driven gap trading is present, predicting reversal.",
+      "expression": "-rank(ts_corr(rank(open), rank(volume), 10))",
+      "max_corr_on_entry": 0.7846,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.11076932749174465,
+        "sharpe_net": -2.187558478415469,
+        "ann_ret_gross": -0.0030280025826362883,
+        "ann_ret_net": -0.05981380049117808,
+        "ann_vol": 0.027342720700432872,
+        "ic_mean": -0.0022577710133254957,
+        "icir": -0.4146428924949334,
+        "turnover": 0.4506809357820777
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 1.1675011264264166,
+        "sharpe_net": -0.5084043802976146,
+        "ann_ret_gross": 0.03934744539690367,
+        "ann_ret_net": -0.017142137822763488,
+        "ann_vol": 0.03371752582605339,
+        "ic_mean": 0.00757837599961817,
+        "icir": 1.2984201053808948,
+        "turnover": 0.4483300255529139
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.05009750262130308,
+        "sharpe_net": -1.6870154582004917,
+        "ann_ret_gross": -0.001726737114177176,
+        "ann_ret_net": -0.058251746691341595,
+        "ann_vol": 0.03452946824416041,
+        "ic_mean": 0.0012123034029977219,
+        "icir": 0.20085490280209908,
+        "turnover": 0.4486111871203524
+      }
+    },
+    {
+      "id": "naive_opus_r1_069",
+      "name": "sector_relative_momentum_6m",
+      "family": "sector_relative",
+      "hypothesis": "Stock-specific outperformance versus sector peers over six months reflects slowly diffusing firm news.",
+      "expression": "rank(sector_demean(ts_sum(delay(returns, 10), 116)))",
+      "max_corr_on_entry": 0.9754,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.2855096552522026,
+        "sharpe_net": -0.5935011259874627,
+        "ann_ret_gross": -0.013736193397446196,
+        "ann_ret_net": -0.02855053312736802,
+        "ann_vol": 0.048105272049595284,
+        "ic_mean": 0.003913238890212343,
+        "icir": 0.3930204409475745,
+        "turnover": 0.11757412484064932
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.4709965506178508,
+        "sharpe_net": 0.24568408380090584,
+        "ann_ret_gross": 0.030545922611368407,
+        "ann_ret_net": 0.015934398001524484,
+        "ann_vol": 0.06485726610779227,
+        "ic_mean": 0.012798390291912824,
+        "icir": 1.164168556794419,
+        "turnover": 0.1159644810305074
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.5214725352155647,
+        "sharpe_net": -1.8780903657581411,
+        "ann_ret_gross": -0.07426973606836727,
+        "ann_ret_net": -0.0916383427703073,
+        "ann_vol": 0.04879336183236053,
+        "ic_mean": -0.0052522926395014114,
+        "icir": -0.6980451040905639,
+        "turnover": 0.13784608493603198
+      }
+    },
+    {
+      "id": "naive_opus_r1_070",
+      "name": "sector_relative_vol_spread",
+      "family": "sector_relative",
+      "hypothesis": "Stocks with lower range-based volatility than sector peers earn a low-risk premium within industries.",
+      "expression": "-rank(sector_demean(ts_mean(log(high / (low + 1e-6)), 60)))",
+      "max_corr_on_entry": 0.9821,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.5112112910704663,
+        "sharpe_net": -0.5927767210681412,
+        "ann_ret_gross": -0.02894831879563357,
+        "ann_ret_net": -0.033567121922854604,
+        "ann_vol": 0.05662692330827206,
+        "ic_mean": -0.001316838753948541,
+        "icir": -0.1210334991266748,
+        "turnover": 0.036657167676357454
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.8770191633496978,
+        "sharpe_net": -0.954164238370073,
+        "ann_ret_gross": -0.05775987425997318,
+        "ann_ret_net": -0.06284323560451101,
+        "ann_vol": 0.06586207392540867,
+        "ic_mean": -0.011371919940629971,
+        "icir": -1.0374021475674104,
+        "turnover": 0.040344137655062035
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.9487249478652882,
+        "sharpe_net": 1.8627497495226417,
+        "ann_ret_gross": 0.11195605087808198,
+        "ann_ret_net": 0.10702455175991621,
+        "ann_vol": 0.057455142209705254,
+        "ic_mean": 0.014378900499005118,
+        "icir": 1.6425706022091489,
+        "turnover": 0.039138881890204646
+      }
+    },
+    {
+      "id": "naive_opus_r1_071",
+      "name": "week52_low_distance_reversal",
+      "family": "reversal",
+      "hypothesis": "Stocks near 52-week lows with fading downside momentum attract value buyers and rebound.",
+      "expression": "-rank(close / (ts_min(close, 252) + 1e-6)) * rank(ts_sum(returns, 10))",
+      "max_corr_on_entry": 0.7542,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.15698099770205381,
+        "sharpe_net": -0.7044752825063518,
+        "ann_ret_gross": -0.010715075811390255,
+        "ann_ret_net": -0.0481022973534828,
+        "ann_vol": 0.06828102922553439,
+        "ic_mean": -0.0026352012132615787,
+        "icir": -0.18908217596728888,
+        "turnover": 0.296723980492798
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.5921749960079681,
+        "sharpe_net": 0.08816214830561878,
+        "ann_ret_gross": 0.04424354629084625,
+        "ann_ret_net": 0.006590790139038662,
+        "ann_vol": 0.07475759456531547,
+        "ic_mean": -7.37062758922434e-05,
+        "icir": -0.005708671684108243,
+        "turnover": 0.29883139803021896
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.3019857539560482,
+        "sharpe_net": 0.7139973142378888,
+        "ann_ret_gross": 0.08684164888399672,
+        "ann_ret_net": 0.04762556422791204,
+        "ann_vol": 0.0667027218145028,
+        "ic_mean": 0.008344285670959274,
+        "icir": 0.6881010446962701,
+        "turnover": 0.3112387671117829
+      }
+    },
+    {
+      "id": "naive_opus_r1_072",
+      "name": "monthly_reversal_skip_week",
+      "family": "reversal",
+      "hypothesis": "One-month reversal excluding the most recent week isolates liquidity-provision reversal from microstructure noise.",
+      "expression": "-rank(ts_sum(delay(returns, 5), 16))",
+      "max_corr_on_entry": 0.7711,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.0533754092902003,
+        "sharpe_net": -0.5575300393994154,
+        "ann_ret_gross": 0.0034189907885192284,
+        "ann_ret_net": -0.03571170999328602,
+        "ann_vol": 0.06405342756375158,
+        "ic_mean": -0.0004485462403653941,
+        "icir": -0.03396184064365168,
+        "turnover": 0.3105611173159146
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.31195594551489464,
+        "sharpe_net": -0.2356134185212634,
+        "ann_ret_gross": 0.022865889108851553,
+        "ann_ret_net": -0.01726006527290114,
+        "ann_vol": 0.07325586709461317,
+        "ic_mean": 0.006158967310463871,
+        "icir": 0.48373979679803114,
+        "turnover": 0.3184599554107356
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.9459528856929771,
+        "sharpe_net": 0.44841178285828626,
+        "ann_ret_gross": 0.07732165978786365,
+        "ann_ret_net": 0.036642153615024174,
+        "ann_vol": 0.08171541207382672,
+        "ic_mean": 0.0218766366591626,
+        "icir": 1.6374624956378678,
+        "turnover": 0.3228532235939642
+      }
+    },
+    {
+      "id": "naive_opus_r1_073",
+      "name": "time_since_high_momentum",
+      "family": "momentum",
+      "hypothesis": "Stocks that set their 120-day high recently are in active uptrends that continue due to anchoring.",
+      "expression": "-rank(ts_argmax(close, 120) * 0 + 120 - ts_argmax(close, 120)) * -1",
+      "max_corr_on_entry": 0.8744,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.19749494263015735,
+        "sharpe_net": 0.0003613106262857844,
+        "ann_ret_gross": 0.011709851312508903,
+        "ann_ret_net": 2.142279611209934e-05,
+        "ann_vol": 0.05929190716675639,
+        "ic_mean": -0.003143683587607626,
+        "icir": -0.25916307873545674,
+        "turnover": 0.09276530568568887
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.4521768779958331,
+        "sharpe_net": 0.30200202230560336,
+        "ann_ret_gross": 0.029791243088509018,
+        "ann_ret_net": 0.019899960269608136,
+        "ann_vol": 0.06589346693006869,
+        "ic_mean": 0.0016895899432130968,
+        "icir": 0.14555159997702066,
+        "turnover": 0.07850224459445149
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.4422187190753053,
+        "sharpe_net": 1.2701469660303613,
+        "ann_ret_gross": 0.07490143579584192,
+        "ann_ret_net": 0.06594423305687043,
+        "ann_vol": 0.05191858487287378,
+        "ic_mean": 0.015514199900049893,
+        "icir": 1.9431075219955496,
+        "turnover": 0.07108891062675778
+      }
+    },
+    {
+      "id": "naive_opus_r1_074",
+      "name": "volume_weighted_return_decay",
+      "family": "volume_liquidity",
+      "hypothesis": "Returns on high relative volume days are informed and continue, while low-volume returns are noise.",
+      "expression": "rank(ts_sum(returns * volume / (adv20 / (vwap + 1e-6) + 1e-6), 20) - ts_sum(returns, 20))",
+      "max_corr_on_entry": 0.8649,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.0513375082614031,
+        "sharpe_net": -0.6006969148947426,
+        "ann_ret_gross": -0.0023227574530064964,
+        "ann_ret_net": -0.027192761717398813,
+        "ann_vol": 0.04526868882315415,
+        "ic_mean": -0.0051650156599096116,
+        "icir": -0.5888095201268199,
+        "turnover": 0.19738098622533584
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.2855406120348844,
+        "sharpe_net": -0.1388590451625414,
+        "ann_ret_gross": 0.016468158990227005,
+        "ann_ret_net": -0.008010256375919445,
+        "ann_vol": 0.057686241227879985,
+        "ic_mean": -0.001655674245778635,
+        "icir": -0.18293545015183124,
+        "turnover": 0.1942731378265591
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.0268082443093465,
+        "sharpe_net": 0.7219388933655374,
+        "ann_ret_gross": 0.07948727751769726,
+        "ann_ret_net": 0.05586992302034275,
+        "ann_vol": 0.07738871465961357,
+        "ic_mean": 0.003946713990790175,
+        "icir": 0.3535910727300051,
+        "turnover": 0.1874393214075753
+      }
+    },
+    {
+      "id": "naive_opus_r1_075",
+      "name": "gap_fill_tendency",
+      "family": "intraday_microstructure",
+      "hypothesis": "Recent opening gaps that were not filled intraday reflect genuine information and continue drifting.",
+      "expression": "rank(ts_mean(sign(open / delay(close, 1) - 1) * (close - open) / (abs(open - delay(close, 1)) + 1e-6 * open), 20))",
+      "max_corr_on_entry": 0.1602,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.47871740246927996,
+        "sharpe_net": -1.4680995989803298,
+        "ann_ret_gross": -0.009278884413944569,
+        "ann_ret_net": -0.02844672520996446,
+        "ann_vol": 0.01937656357220053,
+        "ic_mean": -0.0030520325842418295,
+        "icir": -0.7084483317410526,
+        "turnover": 0.15212572060333246
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.07457663638870567,
+        "sharpe_net": -0.7676159963575487,
+        "ann_ret_gross": 0.001753233546403189,
+        "ann_ret_net": -0.01806093211986331,
+        "ann_vol": 0.023528603110884998,
+        "ic_mean": -0.0017419893873224508,
+        "icir": -0.377864903369993,
+        "turnover": 0.15725528306560707
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.8483482181763181,
+        "sharpe_net": -0.03642646958891548,
+        "ann_ret_gross": 0.021307649870524956,
+        "ann_ret_net": -0.0009165476603392162,
+        "ann_vol": 0.025161583614408803,
+        "ic_mean": 0.004655318293557151,
+        "icir": 1.015904652557697,
+        "turnover": 0.1763825200862237
+      }
+    },
+    {
+      "id": "naive_opus_r1_076",
+      "name": "coskew_proxy_market_down",
+      "family": "higher_moments",
+      "hypothesis": "Stocks that hold up on their worst days relative to their typical range show positive coskewness-like resilience and are underpriced.",
+      "expression": "rank(ts_mean(where(returns < ts_mean(returns, 60) - ts_std(returns, 60), (close - low) / (high - low + 1e-6), 0.5), 60))",
+      "max_corr_on_entry": 0.7288,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.23405722198167403,
+        "sharpe_net": -0.07660566887975713,
+        "ann_ret_gross": 0.011755046172688844,
+        "ann_ret_net": -0.0038509353482777554,
+        "ann_vol": 0.050269587154474375,
+        "ic_mean": 0.0014379587483238955,
+        "icir": 0.14442827825087956,
+        "turnover": 0.12385699619814755
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.8665119727107027,
+        "sharpe_net": -1.2196277576654955,
+        "ann_ret_gross": -0.03825902514361278,
+        "ann_ret_net": -0.05386075383508938,
+        "ann_vol": 0.0441616333316199,
+        "ic_mean": -0.0018331846304644427,
+        "icir": -0.21361994439317258,
+        "turnover": 0.1238232435831475
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.0159688022926368,
+        "sharpe_net": -1.3720812591499947,
+        "ann_ret_gross": -0.04506150739420618,
+        "ann_ret_net": -0.060753077059109165,
+        "ann_vol": 0.044278045964089435,
+        "ic_mean": -0.0021746090963155763,
+        "icir": -0.28503270220529753,
+        "turnover": 0.12453626718176977
+      }
+    },
+    {
+      "id": "naive_opus_r1_077",
+      "name": "overnight_momentum_persistence_60d",
+      "family": "momentum",
+      "hypothesis": "Persistent overnight gains reflect informed and institutional demand that continues, while intraday moves are noise-driven.",
+      "expression": "rank(ts_sum(log(open / (delay(close, 1) + 1e-6)), 60) / (ts_std(log(open / (delay(close, 1) + 1e-6)), 60) + 1e-6))",
+      "max_corr_on_entry": 0.8093,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.5282030396612404,
+        "sharpe_net": -0.904123287447035,
+        "ann_ret_gross": -0.02531078311851078,
+        "ann_ret_net": -0.04333397004104098,
+        "ann_vol": 0.04792927097741585,
+        "ic_mean": 0.002341027835009659,
+        "icir": 0.22772127932523498,
+        "turnover": 0.14304116605182698
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.9727805202278945,
+        "sharpe_net": -1.2379983970777142,
+        "ann_ret_gross": -0.06465350131576189,
+        "ann_ret_net": -0.08230953973112806,
+        "ann_vol": 0.06648598247414465,
+        "ic_mean": -0.0025896326340433314,
+        "icir": -0.21777786279911668,
+        "turnover": 0.14012728901084237
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -3.7510169482247653,
+        "sharpe_net": -4.065104357426994,
+        "ann_ret_gross": -0.22762321331014454,
+        "ann_ret_net": -0.24673940378633502,
+        "ann_vol": 0.060696942093390355,
+        "ic_mean": -0.04258384381261363,
+        "icir": -4.586704751114251,
+        "turnover": 0.15171579743008307
+      }
+    },
+    {
+      "id": "naive_opus_r1_078",
+      "name": "vwap_deviation_drift_3d",
+      "family": "intraday_microstructure",
+      "hypothesis": "Closes well above the day's VWAP signal late-day buying pressure from uninformed flows that tends to fade over the next days.",
+      "expression": "-rank(decay_linear((close - vwap) / (vwap + 1e-6), 3) / (ts_std(returns, 20) + 1e-6))",
+      "max_corr_on_entry": 0.9656,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.10768080696002207,
+        "sharpe_net": -1.7302371763320434,
+        "ann_ret_gross": 0.006196392231227329,
+        "ann_ret_net": -0.09958082454204914,
+        "ann_vol": 0.05755327992267053,
+        "ic_mean": 0.0010714788153610507,
+        "icir": 0.09254634314693841,
+        "turnover": 0.839501720422829
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.37553480986470283,
+        "sharpe_net": -1.3826578783089472,
+        "ann_ret_gross": 0.022767147789637725,
+        "ann_ret_net": -0.08390545725237908,
+        "ann_vol": 0.06068417832688969,
+        "ic_mean": 0.001343908763672476,
+        "icir": 0.13041871864119461,
+        "turnover": 0.8466079765239429
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.5758120328445561,
+        "sharpe_net": -0.971747791238161,
+        "ann_ret_gross": 0.039364866518237486,
+        "ann_ret_net": -0.066353652000281,
+        "ann_vol": 0.06828279168583024,
+        "ic_mean": 0.004647099709653525,
+        "icir": 0.4289110042466783,
+        "turnover": 0.8390358612580833
+      }
+    },
+    {
+      "id": "naive_opus_r1_079",
+      "name": "sector_relative_volume_surge_momentum",
+      "family": "sector_relative",
+      "hypothesis": "Stocks outperforming sector peers on unusually high relative volume reflect news-driven repricing that continues over the following weeks.",
+      "expression": "rank(sector_demean(ts_sum(returns, 20))) * rank(sector_demean(ts_mean(volume, 20) / (ts_mean(volume, 120) + 1e-6)))",
+      "max_corr_on_entry": 0.7703,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.11464657878642014,
+        "sharpe_net": -0.9301037608530652,
+        "ann_ret_gross": -0.004058664889583713,
+        "ann_ret_net": -0.032908932061911984,
+        "ann_vol": 0.03538200085518291,
+        "ic_mean": -0.003499671192502162,
+        "icir": -0.48277311867848427,
+        "turnover": 0.22897037438355775
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.46520477429046425,
+        "sharpe_net": -1.0958647681560214,
+        "ann_ret_gross": -0.022004978968191303,
+        "ann_ret_net": -0.05181261683393265,
+        "ann_vol": 0.04728011917119681,
+        "ic_mean": -0.004263054289013683,
+        "icir": -0.5579784264034554,
+        "turnover": 0.23656855449001074
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.013185196397401245,
+        "sharpe_net": -0.6482099271387232,
+        "ann_ret_gross": -0.0006089267009447293,
+        "ann_ret_net": -0.029953861068929413,
+        "ann_vol": 0.04621012393492548,
+        "ic_mean": -0.0008663595527707637,
+        "icir": -0.11800698762086526,
+        "turnover": 0.2328963045078149
+      }
+    },
+    {
+      "id": "naive_opus_r1_080",
+      "name": "high_low_corr_breakdown",
+      "family": "correlation_structure",
+      "hypothesis": "When the stock's return decouples from its volume-weighted price tendency, measured by low covariance of returns with range, it signals stable trend quality that is rewarded.",
+      "expression": "-rank(ts_corr(returns, log(high / (low + 1e-6)), 60))",
+      "max_corr_on_entry": 0.8777,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.10670162200208054,
+        "sharpe_net": -0.3948268459122462,
+        "ann_ret_gross": -0.005372624679759995,
+        "ann_ret_net": -0.01987674408274507,
+        "ann_vol": 0.05034293966718478,
+        "ic_mean": 0.002170316761441954,
+        "icir": 0.22109660890650115,
+        "turnover": 0.11511205875384975
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.31009584237703514,
+        "sharpe_net": 0.0645387837780689,
+        "ann_ret_gross": 0.0181863780935761,
+        "ann_ret_net": 0.003783304864284388,
+        "ann_vol": 0.05862064084278581,
+        "ic_mean": 0.005779501525092841,
+        "icir": 0.5453982815495048,
+        "turnover": 0.11431010499437867
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.10438888373553389,
+        "sharpe_net": -0.12510672736261208,
+        "ann_ret_gross": 0.007013509873845286,
+        "ann_ret_net": -0.008411110937442203,
+        "ann_vol": 0.06723148398777354,
+        "ic_mean": 0.007990928301446114,
+        "icir": 0.7121383372411992,
+        "turnover": 0.12241762548640853
+      }
+    }
+  ],
+  "rejected_corr": [
+    {
+      "name": "short_term_reversal_vol_conditioned",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns, 5) * (ts_mean(volume, 60) / (ts_mean(volume, 5) + 1e-6)))",
+      "max_corr": 0.9967,
+      "collided_with": "autocorr_reversal_strength"
+    },
+    {
+      "name": "short_term_reversal_5d_voladj",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns, 5) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.9966,
+      "collided_with": "st_reversal_5d_voladj"
+    },
+    {
+      "name": "range_expansion_reversal_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns, 5) * (ts_mean(high - low, 5) / (ts_mean(high - low, 60) + 1e-6)))",
+      "max_corr": 0.9954,
+      "collided_with": "autocorr_reversal_strength"
+    }
+  ],
+  "failed_syntax": [
+    {
+      "name": "trend_quality_r2",
+      "expression": "rank(ts_corr(close, ts_sum(sign(abs(returns) + 1), 126), 126) * sign(ts_sum(returns, 126)))",
+      "error": "degenerate or too few active days"
+    },
+    {
+      "name": "trend_quality_r2_proxy",
+      "expression": "rank(ts_corr(close, ts_rank(close, 2) * 0 + ts_sum(sign(abs(returns) + 1), 60), 60) * sign(ts_sum(returns, 60)))",
+      "error": "min_periods 3 must be <= window 2"
+    },
+    {
+      "name": "volume_trend_slope_reversal_40d",
+      "expression": "rank(ts_corr(log(volume + 1), ts_mean(close, 1) * 0 + ts_rank(close, 1) * 0 + ts_sum(returns * 0 + 1, 40), 40) * -sign(ts_sum(returns, 40)))",
+      "error": "min_periods 2 must be <= window 1"
+    }
+  ],
+  "total_trials": 86,
+  "usage": [
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 70,
+      "output_tokens": 2130,
+      "cache_read": 0
+    },
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 1083,
+      "output_tokens": 2289,
+      "cache_read": 1352
+    },
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 2043,
+      "output_tokens": 2468,
+      "cache_read": 1352
+    },
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 2221,
+      "output_tokens": 2426,
+      "cache_read": 1352
+    },
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 2302,
+      "output_tokens": 1162,
+      "cache_read": 1352
+    }
+  ],
+  "acceptance_rate": 0.9302
+}

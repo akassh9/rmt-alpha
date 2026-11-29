@@ -1,0 +1,4714 @@
+{
+  "pool": "harness_ortho_r1",
+  "base_pool": "harness_ortho",
+  "run_id": "r1",
+  "model": "claude-haiku-5-5",
+  "mode": "ortho",
+  "max_corr": 0.35,
+  "accepted": [
+    {
+      "id": "harness_ortho_r1_001",
+      "name": "vol_compression_ratio",
+      "family": "volatility",
+      "hypothesis": "Stocks whose short-term volatility is compressed relative to their long-run volatility tend to drift in the direction of a subsequent expansion, so low short-to-long vol ratios are favored.",
+      "expression": "-rank(ts_std(returns, 5) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr_on_entry": 0.0,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.4763040777339653,
+        "sharpe_net": -2.137857371431274,
+        "ann_ret_gross": -0.019271641277228503,
+        "ann_ret_net": -0.08669536835611973,
+        "ann_vol": 0.04055245663936788,
+        "ic_mean": -0.005578702684096145,
+        "icir": -0.6613531157541098,
+        "turnover": 0.5351089450705654
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.11785435143593215,
+        "sharpe_net": -1.5502275968179948,
+        "ann_ret_gross": -0.005485682356431968,
+        "ann_ret_net": -0.07205178079580771,
+        "ann_vol": 0.0464781951654722,
+        "ic_mean": -0.0003288411474237244,
+        "icir": -0.039376241277381666,
+        "turnover": 0.5283023685664741
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.2552930697348966,
+        "sharpe_net": -1.383451699961671,
+        "ann_ret_gross": -0.015493852963794035,
+        "ann_ret_net": -0.08361829740823845,
+        "ann_vol": 0.06044179020529241,
+        "ic_mean": -0.008274312692437679,
+        "icir": -0.9634921674850746,
+        "turnover": 0.5406701940035271
+      }
+    },
+    {
+      "id": "harness_ortho_r1_002",
+      "name": "amihud_illiquidity_premium",
+      "family": "volume_liquidity",
+      "hypothesis": "Less liquid stocks, measured by high price impact per dollar traded, earn a compensation premium for bearing liquidation risk.",
+      "expression": "rank(ts_mean(abs(returns) / (volume * close + 1e-6), 20))",
+      "max_corr_on_entry": 0.0109,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.31282949832311635,
+        "sharpe_net": 0.1809214411878466,
+        "ann_ret_gross": 0.01583015021528766,
+        "ann_ret_net": 0.009155523349616015,
+        "ann_vol": 0.05060496583215942,
+        "ic_mean": 0.0007415395221190411,
+        "icir": 0.06937726814115278,
+        "turnover": 0.052973229092632086
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.12032432367087247,
+        "sharpe_net": -0.00811003284024852,
+        "ann_ret_gross": 0.0067097692507943705,
+        "ann_ret_net": -0.00045224755592832743,
+        "ann_vol": 0.055763961112945265,
+        "ic_mean": -0.005146830208678237,
+        "icir": -0.5206619333847934,
+        "turnover": 0.05684140322795786
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.2604273195980822,
+        "sharpe_net": 1.1252781345972593,
+        "ann_ret_gross": 0.071619676023708,
+        "ann_ret_net": 0.06395237443640645,
+        "ann_vol": 0.05683250431174084,
+        "ic_mean": -0.009172661241828294,
+        "icir": -1.0510922248802705,
+        "turnover": 0.06085159989921894
+      }
+    },
+    {
+      "id": "harness_ortho_r1_003",
+      "name": "overnight_gap_reversal",
+      "family": "reversal",
+      "hypothesis": "Persistent overnight gaps partially revert during the trading session as liquidity providers fade informational-free opening moves.",
+      "expression": "-rank(ts_mean(open / (delay(close, 1) + 1e-6) - 1, 10))",
+      "max_corr_on_entry": 0.0479,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.2175597908298286,
+        "sharpe_net": -0.5619688137463301,
+        "ann_ret_gross": 0.013335911829745547,
+        "ann_ret_net": -0.034419573600247326,
+        "ann_vol": 0.061248191640371256,
+        "ic_mean": 0.003960322974928172,
+        "icir": 0.3182373409210939,
+        "turnover": 0.37901178912692757
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.4764728664058313,
+        "sharpe_net": -0.08542697962544288,
+        "ann_ret_gross": 0.039161293914786274,
+        "ann_ret_net": -0.007025308726270129,
+        "ann_vol": 0.08223758766929141,
+        "ic_mean": 0.009115171976166802,
+        "icir": 0.6799156216867673,
+        "turnover": 0.3665603384210826
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.795825979706766,
+        "sharpe_net": 1.1748521083358505,
+        "ann_ret_gross": 0.13797137819674793,
+        "ann_ret_net": 0.09001003780874088,
+        "ann_vol": 0.0766139305280202,
+        "ic_mean": 0.03212521420779118,
+        "icir": 2.5491474314187514,
+        "turnover": 0.38064555863497646
+      }
+    },
+    {
+      "id": "harness_ortho_r1_004",
+      "name": "intraday_body_momentum",
+      "family": "intraday_microstructure",
+      "hypothesis": "Stocks that close persistently near the top of their intraday range, with strong body relative to range, show continuation as buying pressure accumulates across sessions.",
+      "expression": "rank(ts_mean((close - open) / (high - low + 1e-6), 5))",
+      "max_corr_on_entry": 0.2235,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.1831215616338116,
+        "sharpe_net": -1.355469542620827,
+        "ann_ret_gross": -0.011489551409361759,
+        "ann_ret_net": -0.08497774472848044,
+        "ann_vol": 0.0626924781830024,
+        "ic_mean": -0.0036761745592994665,
+        "icir": -0.2963619160936692,
+        "turnover": 0.5832396295168149
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.1919467965524953,
+        "sharpe_net": -1.281082008318963,
+        "ann_ret_gross": -0.012893543048837972,
+        "ann_ret_net": -0.08604192240057866,
+        "ann_vol": 0.06716347731202858,
+        "ic_mean": 0.0008455297816485539,
+        "icir": 0.07222761130806235,
+        "turnover": 0.5805426932677832
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.1994252093224697,
+        "sharpe_net": -0.7073633459490931,
+        "ann_ret_gross": 0.0159316988148237,
+        "ann_ret_net": -0.0565302412204497,
+        "ann_vol": 0.07991683700347972,
+        "ic_mean": 0.0061047800713714484,
+        "icir": 0.4743274306672348,
+        "turnover": 0.5750947621847091
+      }
+    },
+    {
+      "id": "harness_ortho_r1_005",
+      "name": "sector_relative_semiannual_momentum",
+      "family": "sector_relative",
+      "hypothesis": "Stocks leading their sector over six months continue to outperform peers as investors slowly incorporate industry-specific information.",
+      "expression": "rank(sector_demean(ts_sum(returns, 120)))",
+      "max_corr_on_entry": 0.274,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.2724362467623686,
+        "sharpe_net": -0.5748955789579018,
+        "ann_ret_gross": -0.01316074687083689,
+        "ann_ret_net": -0.027765323985264743,
+        "ann_vol": 0.04829629066828836,
+        "ic_mean": 0.0025246800049762035,
+        "icir": 0.24880031774885955,
+        "turnover": 0.11590934217799886
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.13887982388361444,
+        "sharpe_net": -0.360613170710572,
+        "ann_ret_gross": -0.009079579158524505,
+        "ann_ret_net": -0.02357931505288226,
+        "ann_vol": 0.0653867272967881,
+        "ic_mean": 0.005851752128539719,
+        "icir": 0.528576293786752,
+        "turnover": 0.1150772690028392
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.7144445084003739,
+        "sharpe_net": -2.058964304225312,
+        "ann_ret_gross": -0.0863283493882267,
+        "ann_ret_net": -0.10369977795965529,
+        "ann_vol": 0.05036501980478601,
+        "ic_mean": -0.009598526154243819,
+        "icir": -1.2325961956159217,
+        "turnover": 0.13786848072562352
+      }
+    },
+    {
+      "id": "harness_ortho_r1_006",
+      "name": "vol_of_vol_penalty",
+      "family": "volatility",
+      "hypothesis": "Unstable volatility regimes signal elevated uncertainty, and stocks with high volatility-of-volatility underperform on a risk-adjusted basis.",
+      "expression": "-rank(ts_std(ts_std(returns, 10), 40))",
+      "max_corr_on_entry": 0.252,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.4607649313804729,
+        "sharpe_net": -0.6163762409255655,
+        "ann_ret_gross": -0.026253480691257144,
+        "ann_ret_net": -0.03512521345600483,
+        "ann_vol": 0.05698664407190641,
+        "ic_mean": -0.0033760035268581338,
+        "icir": -0.29360374962714975,
+        "turnover": 0.07041057749799752
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.9319373450288068,
+        "sharpe_net": -1.0506971650137986,
+        "ann_ret_gross": -0.06677531556295678,
+        "ann_ret_net": -0.07527759647532174,
+        "ann_vol": 0.07164537887977755,
+        "ic_mean": -0.014246850964901967,
+        "icir": -1.153629167036965,
+        "turnover": 0.06747841993940433
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.34873653937909327,
+        "sharpe_net": 0.23248277909627507,
+        "ann_ret_gross": 0.02577324585041891,
+        "ann_ret_net": 0.017181499818672875,
+        "ann_vol": 0.07390439793201942,
+        "ic_mean": -0.008108455802496988,
+        "icir": -0.7938825280502145,
+        "turnover": 0.06818846056941294
+      }
+    },
+    {
+      "id": "harness_ortho_r1_007",
+      "name": "volume_clock_abnormal",
+      "family": "volume_liquidity",
+      "hypothesis": "Abnormal volume relative to its own history reflects information arrival, and the sign of subsequent drift is captured by the volume-clock deviation.",
+      "expression": "-rank(volume / (ts_mean(volume, 60) + 1e-6))",
+      "max_corr_on_entry": 0.3245,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.9009806935365455,
+        "sharpe_net": -4.459213127762663,
+        "ann_ret_gross": -0.028388685374343716,
+        "ann_ret_net": -0.1405912838107332,
+        "ann_vol": 0.03152827186828645,
+        "ic_mean": -0.0060381599564706245,
+        "icir": -0.9564174733404835,
+        "turnover": 0.8904968129872181
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.9835844083837025,
+        "sharpe_net": -3.8199057127315,
+        "ann_ret_gross": -0.03855360964992736,
+        "ann_ret_net": -0.1497579313786188,
+        "ann_vol": 0.03920461462687032,
+        "ic_mean": -0.001892066624398313,
+        "icir": -0.2939746062034277,
+        "turnover": 0.8825739819737418
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.4540948865280399,
+        "sharpe_net": -3.8593150905851368,
+        "ann_ret_gross": -0.06539661837046701,
+        "ann_ret_net": -0.17401065717117245,
+        "ann_vol": 0.0450884815276354,
+        "ic_mean": -0.014502812167273912,
+        "icir": -2.2968690970967858,
+        "turnover": 0.8620161809579798
+      }
+    },
+    {
+      "id": "harness_ortho_r1_008",
+      "name": "beta_instability_penalty",
+      "family": "correlation_structure",
+      "hypothesis": "Unstable serial dependence in returns indicates shifting investor clienteles, and such instability predicts lower forward returns.",
+      "expression": "-rank(ts_std(ts_corr(returns, delay(returns, 5), 60), 20))",
+      "max_corr_on_entry": 0.204,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.27864563020587835,
+        "sharpe_net": -0.40282627560255335,
+        "ann_ret_gross": 0.008348400250445963,
+        "ann_ret_net": -0.01207565092226192,
+        "ann_vol": 0.029977316907143132,
+        "ic_mean": 0.0016500117096164056,
+        "icir": 0.2520745731167493,
+        "turnover": 0.16209564422784034
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.14872436584048154,
+        "sharpe_net": -0.7039574800987626,
+        "ann_ret_gross": -0.005456518411468118,
+        "ann_ret_net": -0.02582607423379705,
+        "ann_vol": 0.036686980341729944,
+        "ic_mean": -0.0009547359275340894,
+        "icir": -0.1370532418345378,
+        "turnover": 0.16166314144705493
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.24911288827228245,
+        "sharpe_net": -0.7365153434614811,
+        "ann_ret_gross": -0.010172918999667236,
+        "ann_ret_net": -0.030062866089614317,
+        "ann_vol": 0.04081770509806979,
+        "ic_mean": -0.0011070029427803615,
+        "icir": -0.16226156461689395,
+        "turnover": 0.15785672293608796
+      }
+    },
+    {
+      "id": "harness_ortho_r1_009",
+      "name": "regime_gated_momentum",
+      "family": "momentum",
+      "hypothesis": "Medium-term momentum is more persistent when recent volatility is below its longer-run level, so the momentum sign is gated by the volatility regime.",
+      "expression": "rank(ts_sum(returns, 20) * where(ts_std(returns, 20) < ts_std(returns, 120), 1, -1))",
+      "max_corr_on_entry": 0.0826,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.06848639428636531,
+        "sharpe_net": -0.9443062056173441,
+        "ann_ret_gross": 0.003034970582445798,
+        "ann_ret_net": -0.04182031868550017,
+        "ann_vol": 0.04428681971666168,
+        "ic_mean": 0.001585895455584178,
+        "icir": 0.17780556549322804,
+        "turnover": 0.3559943592694124
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.006414811204056333,
+        "sharpe_net": -0.8306521860341878,
+        "ann_ret_gross": -0.0003544390053920057,
+        "ann_ret_net": -0.04585734416745682,
+        "ann_vol": 0.055206432895090744,
+        "ic_mean": -0.00030877761712232084,
+        "icir": -0.032926439079112114,
+        "turnover": 0.36113416795289527
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.16448946544577134,
+        "sharpe_net": -0.519539583020713,
+        "ann_ret_gross": 0.010781076925672166,
+        "ann_ret_net": -0.03400735340942482,
+        "ann_vol": 0.06545671306062739,
+        "ic_mean": -0.002952309254651117,
+        "icir": -0.28598182970232816,
+        "turnover": 0.35546373281822996
+      }
+    },
+    {
+      "id": "harness_ortho_r1_010",
+      "name": "log_volume_dispersion_penalty",
+      "family": "volume_liquidity",
+      "hypothesis": "Unstable trading interest, measured as dispersion of log volume, marks uncertain investor attention and predicts underperformance.",
+      "expression": "-rank(ts_std(log(volume + 1), 20))",
+      "max_corr_on_entry": 0.247,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.11354116515655945,
+        "sharpe_net": -0.7903445089487049,
+        "ann_ret_gross": 0.0032059860915427964,
+        "ann_ret_net": -0.02233215179047567,
+        "ann_vol": 0.028256224390274188,
+        "ic_mean": 0.0016301313902606514,
+        "icir": 0.28182412318761507,
+        "turnover": 0.20268363398427358
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.5650426129484704,
+        "sharpe_net": -1.2547797337551074,
+        "ann_ret_gross": -0.021696802805200404,
+        "ann_ret_net": -0.04824273317734924,
+        "ann_vol": 0.03844717274240315,
+        "ic_mean": -0.002186246560324629,
+        "icir": -0.3289171661933132,
+        "turnover": 0.21068198708054642
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.40358608396788404,
+        "sharpe_net": -0.2247471233500655,
+        "ann_ret_gross": 0.017241686212661974,
+        "ann_ret_net": -0.0096019116709359,
+        "ann_vol": 0.042723179401855965,
+        "ic_mean": 0.005111298388084667,
+        "icir": 0.7586931231402173,
+        "turnover": 0.21304442764760215
+      }
+    },
+    {
+      "id": "harness_ortho_r1_011",
+      "name": "high_low_correlation_regime",
+      "family": "correlation_structure",
+      "hypothesis": "The degree to which daily highs and lows move together reflects the consistency of intraday price discovery, and consistent discovery is rewarded.",
+      "expression": "rank(ts_corr(high, low, 15))",
+      "max_corr_on_entry": 0.3139,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.5756599289569649,
+        "sharpe_net": -0.29561524175670295,
+        "ann_ret_gross": 0.023590910831922534,
+        "ann_ret_net": -0.012109831172341852,
+        "ann_vol": 0.04096484031195008,
+        "ic_mean": 0.005240756595134618,
+        "icir": 0.5902530775927561,
+        "turnover": 0.2833392222560665
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.5580756590291451,
+        "sharpe_net": -0.18006102881747593,
+        "ann_ret_gross": 0.02711053501007277,
+        "ann_ret_net": -0.008743486598570667,
+        "ann_vol": 0.048558461850363825,
+        "ic_mean": 0.0033551158394054424,
+        "icir": 0.4043804392531473,
+        "turnover": 0.2845557270527257
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 2.160380894668696,
+        "sharpe_net": 1.3436587024547912,
+        "ann_ret_gross": 0.09080853313626291,
+        "ann_ret_net": 0.05654285412391725,
+        "ann_vol": 0.04208126216919262,
+        "ic_mean": 0.01738596460445959,
+        "icir": 2.2399371328875777,
+        "turnover": 0.27194983343131485
+      }
+    },
+    {
+      "id": "harness_ortho_r1_012",
+      "name": "sector_demeaned_volatility_of_range",
+      "family": "sector_relative",
+      "hypothesis": "Intraday range volatility in excess of sector peers reflects firm-specific information flow, and this excess volatility is negatively priced.",
+      "expression": "-rank(sector_demean(ts_std(high - low, 20)))",
+      "max_corr_on_entry": 0.1393,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.7686043065618042,
+        "sharpe_net": 0.4110654785737351,
+        "ann_ret_gross": 0.019792533417666992,
+        "ann_ret_net": 0.01058690441979919,
+        "ann_vol": 0.02575478840143021,
+        "ic_mean": 0.0001481096040724931,
+        "icir": 0.026016888312269382,
+        "turnover": 0.07306054760212541
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.6019960699436468,
+        "sharpe_net": 0.3368236320382605,
+        "ann_ret_gross": 0.021390496622298073,
+        "ann_ret_net": 0.01196811967151777,
+        "ann_vol": 0.03553230395116186,
+        "ic_mean": 0.001409415557934804,
+        "icir": 0.22863874443890359,
+        "turnover": 0.07478076945063739
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.38304028952821073,
+        "sharpe_net": 0.11675094642713837,
+        "ann_ret_gross": 0.014033404727442836,
+        "ann_ret_net": 0.004277355344726787,
+        "ann_vol": 0.036636579622043475,
+        "ic_mean": -0.008702684903381254,
+        "icir": -1.4075072852013053,
+        "turnover": 0.07742896335488926
+      }
+    },
+    {
+      "id": "harness_ortho_r1_013",
+      "name": "volume_shock_fade_1d",
+      "family": "volume_liquidity",
+      "hypothesis": "Single-day volume spikes without fundamental news cause liquidity-driven price dislocations that fade the next day.",
+      "expression": "-rank(delta(volume, 1) / (ts_mean(volume, 20) + 1e-6) * sign(returns))",
+      "max_corr_on_entry": 0.2599,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.4612660058513327,
+        "sharpe_net": -4.306896977735565,
+        "ann_ret_gross": 0.01555696685449089,
+        "ann_ret_net": -0.1452520348496156,
+        "ann_vol": 0.03372544911115675,
+        "ic_mean": 0.007334561325541503,
+        "icir": 1.091100302993212,
+        "turnover": 1.2762619182865593
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.5233462114221716,
+        "sharpe_net": -4.6873847837880245,
+        "ann_ret_gross": -0.02020692115405485,
+        "ann_ret_net": -0.18106117951995565,
+        "ann_vol": 0.038627334403222253,
+        "ic_mean": -0.0024340223737809147,
+        "icir": -0.3626125516246282,
+        "turnover": 1.2766210981420698
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.9285879713756013,
+        "sharpe_net": -4.871339124065811,
+        "ann_ret_gross": -0.03825717266853555,
+        "ann_ret_net": -0.2007196770777066,
+        "ann_vol": 0.041204209348943484,
+        "ic_mean": 0.000818141488069412,
+        "icir": 0.12110504468880272,
+        "turnover": 1.2893849556283419
+      }
+    },
+    {
+      "id": "harness_ortho_r1_014",
+      "name": "autocorr_sign_regime",
+      "family": "correlation_structure",
+      "hypothesis": "Stocks whose daily returns show persistent positive lag-1 autocorrelation are in trending microstructure regimes where recent direction continues.",
+      "expression": "rank(ts_corr(returns, delay(returns, 1), 40))",
+      "max_corr_on_entry": 0.1781,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.07824973507690736,
+        "sharpe_net": -0.5431521596075597,
+        "ann_ret_gross": 0.003131913850045897,
+        "ann_ret_net": -0.0217474152188951,
+        "ann_vol": 0.040039268617854944,
+        "ic_mean": 0.0014438863593936317,
+        "icir": 0.16780513719895512,
+        "turnover": 0.19745499261064287
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.8297099754766576,
+        "sharpe_net": -1.382706216154754,
+        "ann_ret_gross": -0.03688250024604313,
+        "ann_ret_net": -0.06151227215480662,
+        "ann_vol": 0.04448687033885592,
+        "ic_mean": 0.00033539441352718665,
+        "icir": 0.040496194659532296,
+        "turnover": 0.19547438022828173
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.03297284928647078,
+        "sharpe_net": -0.4406110880521458,
+        "ann_ret_gross": 0.0017815108126855153,
+        "ann_ret_net": -0.023830905413064044,
+        "ann_vol": 0.054086032011622195,
+        "ic_mean": 0.011827914629807701,
+        "icir": 1.377685029908823,
+        "turnover": 0.20327314464880591
+      }
+    },
+    {
+      "id": "harness_ortho_r1_015",
+      "name": "closing_location_instability_30d",
+      "family": "intraday_microstructure",
+      "hypothesis": "Erratic positioning of closes within the daily range signals unstable order imbalance, which mean-reverts in price.",
+      "expression": "-rank(ts_std((close - low) / (high - low + 1e-6), 30))",
+      "max_corr_on_entry": 0.2874,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.13463349072649533,
+        "sharpe_net": -0.49873871952583804,
+        "ann_ret_gross": 0.00625197025712046,
+        "ann_ret_net": -0.023171063147286064,
+        "ann_vol": 0.04645932276787195,
+        "ic_mean": 0.0027297700159135078,
+        "icir": 0.31159067301055043,
+        "turnover": 0.23351613813021058
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.17688172056403867,
+        "sharpe_net": -1.024768494217955,
+        "ann_ret_gross": -0.006374178362242329,
+        "ann_ret_net": -0.0369152587944152,
+        "ann_vol": 0.036023022763386994,
+        "ic_mean": 0.0016838013195315312,
+        "icir": 0.2516472803257401,
+        "turnover": 0.24238952723946713
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.4706568897316497,
+        "sharpe_net": -2.1987788742506984,
+        "ann_ret_gross": -0.061583414609975566,
+        "ann_ret_net": -0.09204747104736535,
+        "ann_vol": 0.04186299592255878,
+        "ic_mean": -0.009846285060132541,
+        "icir": -1.486775740862575,
+        "turnover": 0.24177822569356955
+      }
+    },
+    {
+      "id": "harness_ortho_r1_016",
+      "name": "lagged_autocorr_20d_regime",
+      "family": "correlation_structure",
+      "hypothesis": "Stable correlation between current returns and returns twenty days earlier reflects a cyclical pattern that predicts continuation.",
+      "expression": "rank(ts_corr(returns, delay(returns, 20), 120))",
+      "max_corr_on_entry": 0.1569,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.3701531181951624,
+        "sharpe_net": 0.05923001893091442,
+        "ann_ret_gross": 0.01575784983800385,
+        "ann_ret_net": 0.002521153320590925,
+        "ann_vol": 0.04256546538557728,
+        "ic_mean": 1.1483498562943305e-05,
+        "icir": 0.0012919616378770378,
+        "turnover": 0.10505314696359468
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.7458816016877492,
+        "sharpe_net": 0.4593835804560343,
+        "ann_ret_gross": 0.03389147505328355,
+        "ann_ret_net": 0.020868041679934217,
+        "ann_vol": 0.045426181012430455,
+        "ic_mean": 0.0037366150262588753,
+        "icir": 0.4190283085861912,
+        "turnover": 0.10336058232816932
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.9693267718028574,
+        "sharpe_net": 0.6579273058777475,
+        "ann_ret_gross": 0.04161681134395164,
+        "ann_ret_net": 0.028251590885397845,
+        "ann_vol": 0.042940292389456486,
+        "ic_mean": 0.0017369145865654388,
+        "icir": 0.2620980357938408,
+        "turnover": 0.10607317824249038
+      }
+    },
+    {
+      "id": "harness_ortho_r1_017",
+      "name": "high_volume_correlation_breakdown",
+      "family": "correlation_structure",
+      "hypothesis": "Breakdown of the open-to-close return correlation with volume signals decoupling of price discovery from flow, which precedes reversal.",
+      "expression": "-rank(ts_corr(close / (open + 1e-6) - 1, volume, 40))",
+      "max_corr_on_entry": 0.2788,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.3259997710164308,
+        "sharpe_net": -0.810975600815463,
+        "ann_ret_gross": -0.013223892360693233,
+        "ann_ret_net": -0.03289654623418291,
+        "ann_vol": 0.04056416272093062,
+        "ic_mean": 0.0026612390648533208,
+        "icir": 0.34062883902204527,
+        "turnover": 0.15613217359912449
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.6191713465840625,
+        "sharpe_net": 0.19622354122826266,
+        "ann_ret_gross": 0.029044799425557127,
+        "ann_ret_net": 0.009196203987381864,
+        "ann_vol": 0.046865956703350475,
+        "ic_mean": 0.008889171308463149,
+        "icir": 1.0974772979972502,
+        "turnover": 0.15752853522361315
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.7429500161699713,
+        "sharpe_net": -1.1321352746316806,
+        "ann_ret_gross": -0.03893891518502505,
+        "ann_ret_net": -0.05935514093458412,
+        "ann_vol": 0.05242760495550696,
+        "ic_mean": -0.0015908935927997317,
+        "icir": -0.20659467730853293,
+        "turnover": 0.1620335376949133
+      }
+    },
+    {
+      "id": "harness_ortho_r1_018",
+      "name": "amihud_zscore_shock_10d",
+      "family": "volume_liquidity",
+      "hypothesis": "A sudden spike in price impact per dollar traded indicates liquidity withdrawal, which tends to reverse as liquidity providers return.",
+      "expression": "-rank(zscore(abs(returns) / (volume * close + 1e-6)) - ts_mean(zscore(abs(returns) / (volume * close + 1e-6)), 60))",
+      "max_corr_on_entry": 0.3211,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.7596297466328058,
+        "sharpe_net": -4.640915608685127,
+        "ann_ret_gross": -0.02996738299090097,
+        "ann_ret_net": -0.18314879024036795,
+        "ann_vol": 0.039463934637729396,
+        "ic_mean": -0.00700028283264509,
+        "icir": -0.860329652227632,
+        "turnover": 1.2157254543608487
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.36931716025421246,
+        "sharpe_net": -4.102867021942291,
+        "ann_ret_gross": -0.015178615954754891,
+        "ann_ret_net": -0.16860545869184979,
+        "ann_vol": 0.0410945462746273,
+        "ic_mean": -0.005892466660786673,
+        "icir": -0.7578368084171487,
+        "turnover": 1.2176733550563081
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 3.41689742307595,
+        "sharpe_net": 0.23883064155875358,
+        "ann_ret_gross": 0.16403760876860132,
+        "ann_ret_net": 0.011490730461722993,
+        "ann_vol": 0.04811246323640685,
+        "ic_mean": 0.023814635871663367,
+        "icir": 2.9268523884210693,
+        "turnover": 1.21068951037205
+      }
+    },
+    {
+      "id": "harness_ortho_r1_019",
+      "name": "open_close_correlation_regime_40d",
+      "family": "correlation_structure",
+      "hypothesis": "When overnight and intraday returns are negatively correlated over time, overnight moves are reversed intraday, a regime that predicts short-horizon reversals.",
+      "expression": "-rank(ts_corr(open / (delay(close, 1) + 1e-6) - 1, close / (open + 1e-6) - 1, 40))",
+      "max_corr_on_entry": 0.2734,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.5603602899440214,
+        "sharpe_net": -1.1750918354797812,
+        "ann_ret_gross": -0.01878246273858128,
+        "ann_ret_net": -0.03939580744362747,
+        "ann_vol": 0.033525726461662,
+        "ic_mean": -0.0025514234762828414,
+        "icir": -0.3571317459532047,
+        "turnover": 0.16359797384957295
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.6891545108224149,
+        "sharpe_net": 0.17843179883248203,
+        "ann_ret_gross": 0.027181448581422657,
+        "ann_ret_net": 0.007039743899549906,
+        "ann_vol": 0.03945341551008552,
+        "ic_mean": 0.006381079579421762,
+        "icir": 0.9007293791071457,
+        "turnover": 0.1598547990624821
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.2228182726943155,
+        "sharpe_net": 0.7666506633943104,
+        "ann_ret_gross": 0.05181210913212123,
+        "ann_ret_net": 0.032479481266160036,
+        "ann_vol": 0.04236542511077814,
+        "ic_mean": 0.003924967964581152,
+        "icir": 0.5615009952896739,
+        "turnover": 0.1534335544917555
+      }
+    },
+    {
+      "id": "harness_ortho_r1_020",
+      "name": "sector_neutral_vwap_position_20d",
+      "family": "sector_relative",
+      "hypothesis": "Stocks trading persistently above their intraday VWAP within a sector show accumulation pressure that is rewarded relative to peers.",
+      "expression": "-rank(sector_demean(ts_rank(vwap / (close + 1e-6), 20)))",
+      "max_corr_on_entry": 0.3426,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.20680844966825473,
+        "sharpe_net": -5.561764725136643,
+        "ann_ret_gross": -0.006471411046802319,
+        "ann_ret_net": -0.17414531227549593,
+        "ann_vol": 0.03131116127376594,
+        "ic_mean": -0.003061496460435992,
+        "icir": -0.45278313714658025,
+        "turnover": 1.3307452478467745
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.18128398595412093,
+        "sharpe_net": -3.8200941714476384,
+        "ann_ret_gross": -0.00834544713188105,
+        "ann_ret_net": -0.1755819205236934,
+        "ann_vol": 0.04596272045753155,
+        "ic_mean": -0.0012702061252612893,
+        "icir": -0.1698723335002498,
+        "turnover": 1.3272735983477169
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -2.693608487764319,
+        "sharpe_net": -6.42235993443782,
+        "ann_ret_gross": -0.1208035173813348,
+        "ann_ret_net": -0.2873805509485288,
+        "ann_vol": 0.04474687714208355,
+        "ic_mean": -0.023481215073604997,
+        "icir": -3.3274870616955057,
+        "turnover": 1.3220399489459844
+      }
+    },
+    {
+      "id": "harness_ortho_r1_021",
+      "name": "return_kurtosis_60d_penalty",
+      "family": "higher_moments",
+      "hypothesis": "Fat-tailed return distributions signal jump risk and attention-driven mispricing that reverts, so high excess kurtosis is shorted.",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 60)) / (ts_std(returns, 60) + 1e-6)) ** 4, 60))",
+      "max_corr_on_entry": 0.2796,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.1881654316549594,
+        "sharpe_net": -0.10264087606250426,
+        "ann_ret_gross": 0.007492969984499105,
+        "ann_ret_net": -0.0040883008044134755,
+        "ann_vol": 0.03983111759416259,
+        "ic_mean": 0.0010424209803963575,
+        "icir": 0.1257951813065974,
+        "turnover": 0.0919148475310522
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.7736028503995421,
+        "sharpe_net": -1.0435630068092332,
+        "ann_ret_gross": -0.03411872299974996,
+        "ann_ret_net": -0.045990079542367,
+        "ann_vol": 0.04407024706920658,
+        "ic_mean": -0.0069225439371925004,
+        "icir": -0.8330478680187742,
+        "turnover": 0.09421711541759559
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.9130988004573646,
+        "sharpe_net": 0.6098585665025317,
+        "ann_ret_gross": 0.03894616049223177,
+        "ann_ret_net": 0.02596499647106775,
+        "ann_vol": 0.04257543944979572,
+        "ic_mean": 0.0016814557127712182,
+        "icir": 0.24397185024592277,
+        "turnover": 0.10302511127907951
+      }
+    },
+    {
+      "id": "harness_ortho_r1_022",
+      "name": "adv20_liquidity_trend_20d",
+      "family": "volume_liquidity",
+      "hypothesis": "Rising dollar liquidity reflects growing investor attention and index inclusion flows that lift prices.",
+      "expression": "rank(delta(log(adv20 + 1), 20))",
+      "max_corr_on_entry": 0.3109,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.12687464827203368,
+        "sharpe_net": -0.5152257455943151,
+        "ann_ret_gross": 0.004351256641194578,
+        "ann_ret_net": -0.017665493891854452,
+        "ann_vol": 0.03428690053420609,
+        "ic_mean": 0.0017777078526213868,
+        "icir": 0.26085941122604533,
+        "turnover": 0.174736115341659
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.07937644220449357,
+        "sharpe_net": -0.4637156520476455,
+        "ann_ret_gross": 0.003225585540474911,
+        "ann_ret_net": -0.018848652154603115,
+        "ann_vol": 0.04064700441180379,
+        "ic_mean": -0.002905241141735797,
+        "icir": -0.4487284292098246,
+        "turnover": 0.1751923626593494
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.32265060713565386,
+        "sharpe_net": -0.19206241315113215,
+        "ann_ret_gross": 0.013181596320671726,
+        "ann_ret_net": -0.007850643538234794,
+        "ann_vol": 0.040875481097163956,
+        "ic_mean": 0.002020028409373769,
+        "icir": 0.28772633106172363,
+        "turnover": 0.16692253856275013
+      }
+    },
+    {
+      "id": "harness_ortho_r1_023",
+      "name": "volatility_clustering_abs_return_20d",
+      "family": "volatility",
+      "hypothesis": "Volatility clustering measured by autocorrelation of absolute returns signals regime persistence that favors the trend-following side.",
+      "expression": "rank(ts_corr(abs(returns), delay(abs(returns), 1), 20))",
+      "max_corr_on_entry": 0.2254,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.8242597946103002,
+        "sharpe_net": -2.0246389971464973,
+        "ann_ret_gross": -0.025281155109149,
+        "ann_ret_net": -0.062082587944969875,
+        "ann_vol": 0.03066353460170844,
+        "ic_mean": -0.0063080186270172995,
+        "icir": -0.9975861867347385,
+        "turnover": 0.2920748637763562
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.5470641431395283,
+        "sharpe_net": -0.5250185710441173,
+        "ann_ret_gross": 0.01858233653000097,
+        "ann_ret_net": -0.017809548223900573,
+        "ann_vol": 0.03392174906971822,
+        "ic_mean": 0.003808669624403425,
+        "icir": 0.6354376081294233,
+        "turnover": 0.2888244821738218
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.9925509455559867,
+        "sharpe_net": -0.16454534171557844,
+        "ann_ret_gross": 0.031411169637398706,
+        "ann_ret_net": -0.005207101967539541,
+        "ann_vol": 0.031645392772894014,
+        "ic_mean": 0.003757539002008207,
+        "icir": 0.6616868494079191,
+        "turnover": 0.2906212032137957
+      }
+    },
+    {
+      "id": "harness_ortho_r1_024",
+      "name": "volatility_gated_short_reversal",
+      "family": "reversal",
+      "hypothesis": "Short-term reversal is strongest when long-run volatility is elevated, since liquidity provision earns more in turbulent regimes.",
+      "expression": "-rank(ts_sum(returns, 5) * where(ts_std(returns, 60) > ts_std(returns, 250), 1, -1))",
+      "max_corr_on_entry": 0.3246,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.031949934018587325,
+        "sharpe_net": -1.297139398249301,
+        "ann_ret_gross": 0.001767365927653863,
+        "ann_ret_net": -0.07169599157056929,
+        "ann_vol": 0.05527238758404426,
+        "ic_mean": -0.005079618864275029,
+        "icir": -0.4700910222471111,
+        "turnover": 0.5830425198271679
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.1850175243100993,
+        "sharpe_net": -1.063542489535099,
+        "ann_ret_gross": 0.011002422513580237,
+        "ann_ret_net": -0.06333793763047739,
+        "ann_vol": 0.05955374444716731,
+        "ic_mean": -0.003586833173330252,
+        "icir": -0.35819274864659106,
+        "turnover": 0.5900028582861715
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.40561071842863294,
+        "sharpe_net": -1.35201342405827,
+        "ann_ret_gross": 0.01752953506365115,
+        "ann_ret_net": -0.05852690232611956,
+        "ann_vol": 0.04328869912433438,
+        "ic_mean": -0.0015225729092506297,
+        "icir": -0.21228147142867657,
+        "turnover": 0.603622518966434
+      }
+    },
+    {
+      "id": "harness_ortho_r1_025",
+      "name": "overnight_gap_persistence_60d",
+      "family": "correlation_structure",
+      "hypothesis": "Persistent positive autocorrelation of overnight gaps reflects sustained after-hours information flow that is only partly priced.",
+      "expression": "rank(ts_corr(open / (delay(close, 1) + 1e-6) - 1, delay(open / (delay(close, 1) + 1e-6) - 1, 1), 60))",
+      "max_corr_on_entry": 0.2853,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.31914647656377343,
+        "sharpe_net": -0.7758452286758648,
+        "ann_ret_gross": -0.0127196133181161,
+        "ann_ret_net": -0.03092674906793842,
+        "ann_vol": 0.03986200845846679,
+        "ic_mean": -0.0007549138364505285,
+        "icir": -0.08796823022064026,
+        "turnover": 0.14450107737954213
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.576056077152885,
+        "sharpe_net": 0.23944883688929539,
+        "ann_ret_gross": 0.030334513837153576,
+        "ann_ret_net": 0.012609759935592955,
+        "ann_vol": 0.05266160445549727,
+        "ic_mean": 0.007806737120504836,
+        "icir": 0.761959961054998,
+        "turnover": 0.14067265001238585
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.011802046065445047,
+        "sharpe_net": -0.45739289865758415,
+        "ann_ret_gross": -0.0005304465911241242,
+        "ann_ret_net": -0.020573903381247576,
+        "ann_vol": 0.04498081068077474,
+        "ic_mean": 0.0018139844323997168,
+        "icir": 0.23777256280740525,
+        "turnover": 0.15907505388986867
+      }
+    },
+    {
+      "id": "harness_ortho_r1_026",
+      "name": "range_expansion_5d",
+      "family": "volatility",
+      "hypothesis": "A sudden expansion in the daily high-low range relative to its trend signals new information and short-term continuation of volatility regime.",
+      "expression": "rank(delta(high - low, 5) / (ts_mean(high - low, 20) + 1e-6))",
+      "max_corr_on_entry": 0.3052,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.9487205484556197,
+        "sharpe_net": -3.0451979366779858,
+        "ann_ret_gross": 0.03774772291254308,
+        "ann_ret_net": -0.12127455995881445,
+        "ann_vol": 0.03982485292601806,
+        "ic_mean": 0.007997936068334517,
+        "icir": 0.9753015237159857,
+        "turnover": 1.262081610090139
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.6918404882509497,
+        "sharpe_net": -4.262465644221315,
+        "ann_ret_gross": -0.030749299081074325,
+        "ann_ret_net": -0.18943179607987382,
+        "ann_vol": 0.04444183528767891,
+        "ic_mean": -0.004304271220902448,
+        "icir": -0.5392757732036547,
+        "turnover": 1.2593848968158694
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.1320017769533332,
+        "sharpe_net": -3.246268720426899,
+        "ann_ret_gross": 0.006221971420166894,
+        "ann_ret_net": -0.15299185574032695,
+        "ann_vol": 0.0471285247513976,
+        "ic_mean": -0.004506160782808063,
+        "icir": -0.5392662196760454,
+        "turnover": 1.263601802861062
+      }
+    },
+    {
+      "id": "harness_ortho_r1_027",
+      "name": "range_vol_change_10d",
+      "family": "volatility",
+      "hypothesis": "Rising intraday range volatility signals deteriorating price discovery, which predicts underperformance over the next two weeks.",
+      "expression": "-rank(delta(ts_std(high / (low + 1e-6) - 1, 20), 10))",
+      "max_corr_on_entry": 0.3165,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.06837522369146158,
+        "sharpe_net": -1.2758611903517039,
+        "ann_ret_gross": -0.0023512458349329904,
+        "ann_ret_net": -0.043921565664357294,
+        "ann_vol": 0.034425034632685925,
+        "ic_mean": -0.0016205387074662552,
+        "icir": -0.23293449035788327,
+        "turnover": 0.3299231732493991
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.14131604056660246,
+        "sharpe_net": -0.8417688888032004,
+        "ann_ret_gross": -0.008183246211540618,
+        "ann_ret_net": -0.04863553912870747,
+        "ann_vol": 0.057777781735145736,
+        "ic_mean": -0.003637571630314381,
+        "icir": -0.372301589569155,
+        "turnover": 0.3210499437870385
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.1015172035851593,
+        "sharpe_net": 0.42324704243066313,
+        "ann_ret_gross": 0.06269984341427624,
+        "ann_ret_net": 0.024065628246727783,
+        "ann_vol": 0.0568595308038573,
+        "ic_mean": 0.0013840025435758704,
+        "icir": 0.1656652727977053,
+        "turnover": 0.3066207552980038
+      }
+    },
+    {
+      "id": "harness_ortho_r1_028",
+      "name": "argmax_return_timing_60d",
+      "family": "momentum",
+      "hypothesis": "When the best return day is more recent than the worst, the return distribution is shifting upward and continuation follows.",
+      "expression": "rank(ts_argmax(returns, 60) - ts_argmin(returns, 60))",
+      "max_corr_on_entry": 0.3025,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.4519800870936371,
+        "sharpe_net": -0.08062183407510379,
+        "ann_ret_gross": 0.01572220742755867,
+        "ann_ret_net": -0.0028057387352954694,
+        "ann_vol": 0.034801226832445485,
+        "ic_mean": 0.0013173906234016746,
+        "icir": 0.18555512267810803,
+        "turnover": 0.1470471917686836
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.7920800314990442,
+        "sharpe_net": 0.390047110825811,
+        "ann_ret_gross": 0.034814329113653106,
+        "ann_ret_net": 0.017179875417283757,
+        "ann_vol": 0.04404564202747299,
+        "ic_mean": 0.0010449086366471811,
+        "icir": 0.1344902918532353,
+        "turnover": 0.13995598171721713
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 2.48578816303946,
+        "sharpe_net": 2.128064297840886,
+        "ann_ret_gross": 0.12541872170724894,
+        "ann_ret_net": 0.10750536827617789,
+        "ann_vol": 0.050517913573030586,
+        "ic_mean": 0.016876541272460778,
+        "icir": 2.0351501142632364,
+        "turnover": 0.142169471675167
+      }
+    },
+    {
+      "id": "harness_ortho_r1_029",
+      "name": "gap_sign_reversal_3d",
+      "family": "reversal",
+      "hypothesis": "Opening gaps combined with the sign of the subsequent three-day move reveal overreaction that reverses as overnight traders fade it.",
+      "expression": "-rank(sign(open / (delay(close, 1) + 1e-6) - 1) * ts_sum(returns, 3))",
+      "max_corr_on_entry": 0.2194,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.24000439396089168,
+        "sharpe_net": -3.3874676724627557,
+        "ann_ret_gross": -0.012151224694970762,
+        "ann_ret_net": -0.17141993258409657,
+        "ann_vol": 0.05060415306029206,
+        "ic_mean": -0.004552044518686738,
+        "icir": -0.46523105796971026,
+        "turnover": 1.2640373641994114
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.8606728407027799,
+        "sharpe_net": -3.946854705780983,
+        "ann_ret_gross": -0.04418118999288463,
+        "ann_ret_net": -0.20246157414654614,
+        "ann_vol": 0.051296941296065296,
+        "ic_mean": -0.004442969410082274,
+        "icir": -0.5105274951683578,
+        "turnover": 1.2561935250290592
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 1.425954668260739,
+        "sharpe_net": -2.0602881319777486,
+        "ann_ret_gross": 0.06600894837081518,
+        "ann_ret_net": -0.09530181000660988,
+        "ann_vol": 0.04625654466840329,
+        "ic_mean": 0.0065698238882341935,
+        "icir": 0.7785046949148399,
+        "turnover": 1.280244114106548
+      }
+    },
+    {
+      "id": "harness_ortho_r1_030",
+      "name": "vwap_close_correlation_regime_60d",
+      "family": "correlation_structure",
+      "hypothesis": "When VWAP and close move tightly together, execution prices are anchored to fair value, and loosening of this link signals stress that predicts reversal.",
+      "expression": "-rank(ts_corr(vwap, close, 60))",
+      "max_corr_on_entry": 0.3278,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.24256019016955827,
+        "sharpe_net": -0.4626976896520806,
+        "ann_ret_gross": -0.010728371360035713,
+        "ann_ret_net": -0.020464035894506214,
+        "ann_vol": 0.044227659554327746,
+        "ic_mean": -0.0032430791138623894,
+        "icir": -0.3437412268935692,
+        "turnover": 0.07726717884500399
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -1.7506104492468624,
+        "sharpe_net": -1.9644803927853902,
+        "ann_ret_gross": -0.08188065264294958,
+        "ann_ret_net": -0.09189947617236134,
+        "ann_vol": 0.046780551493343876,
+        "ic_mean": -0.01621352589220604,
+        "icir": -1.8817363109971352,
+        "turnover": 0.07951447245564891
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -4.280095258077942,
+        "sharpe_net": -4.601271888119867,
+        "ann_ret_gross": -0.1427405595015108,
+        "ann_ret_net": -0.15343488048916512,
+        "ann_vol": 0.03334618866694713,
+        "ic_mean": -0.02548780725769241,
+        "icir": -3.7488682735158787,
+        "turnover": 0.0848755633940819
+      }
+    },
+    {
+      "id": "harness_ortho_r1_031",
+      "name": "lower_wick_support_10d",
+      "family": "intraday_microstructure",
+      "hypothesis": "Repeated lower wicks show buyers stepping in at lows, which predicts short-term upside.",
+      "expression": "rank(ts_mean((min(open, close) - low) / (high - low + 1e-6), 10))",
+      "max_corr_on_entry": 0.2812,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.2529272460993737,
+        "sharpe_net": -1.5311490762595943,
+        "ann_ret_gross": -0.009862300382421143,
+        "ann_ret_net": -0.05965473250750997,
+        "ann_vol": 0.03896076053759509,
+        "ic_mean": 0.0030769993462889667,
+        "icir": 0.37106349414458684,
+        "turnover": 0.3951780327388002
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.23694014841540922,
+        "sharpe_net": -0.8960972295978568,
+        "ann_ret_gross": 0.010385151864185574,
+        "ann_ret_net": -0.039281738892116905,
+        "ann_vol": 0.043836469519881724,
+        "ic_mean": 0.005349579292096636,
+        "icir": 0.66246185658139,
+        "turnover": 0.3941816726690674
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.882110242949807,
+        "sharpe_net": -1.9591297632001934,
+        "ann_ret_gross": -0.04083344987131444,
+        "ann_ret_net": -0.09070660683780471,
+        "ann_vol": 0.046299437914534856,
+        "ic_mean": -0.0025162251449496096,
+        "icir": -0.3134590269849426,
+        "turnover": 0.39581870608325614
+      }
+    },
+    {
+      "id": "harness_ortho_r1_032",
+      "name": "sector_relative_volume_share_20_120",
+      "family": "sector_relative",
+      "hypothesis": "A stock whose recent volume is elevated relative to its own long-run norm, measured against peers, signals attention that is not yet priced.",
+      "expression": "rank(sector_demean(ts_mean(volume, 20) / (ts_mean(volume, 120) + 1e-6)))",
+      "max_corr_on_entry": 0.331,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.014449356229398705,
+        "sharpe_net": -0.6956060631534391,
+        "ann_ret_gross": 0.00032278240845865457,
+        "ann_ret_net": -0.015533706575194501,
+        "ann_vol": 0.02233118340684737,
+        "ic_mean": -0.0018220030968957828,
+        "icir": -0.3764002733514937,
+        "turnover": 0.12584515066391394
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.001937236420537473,
+        "sharpe_net": -0.49442855838240035,
+        "ann_ret_gross": -6.143811375333994e-05,
+        "ann_ret_net": -0.015680309662372768,
+        "ann_vol": 0.03171400477689504,
+        "ic_mean": -0.002990155772980709,
+        "icir": -0.5439151342694908,
+        "turnover": 0.1239592980049162
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.32665522391955343,
+        "sharpe_net": -0.06827979316878235,
+        "ann_ret_gross": 0.012763889482879726,
+        "ann_ret_net": -0.0026680681890779525,
+        "ann_vol": 0.03907551656582636,
+        "ic_mean": 0.004856016721372821,
+        "icir": 0.8456999977639873,
+        "turnover": 0.12247585453934659
+      }
+    },
+    {
+      "id": "harness_ortho_r1_033",
+      "name": "sector_relative_vol_change_20d",
+      "family": "sector_relative",
+      "hypothesis": "Stocks whose volatility is rising faster than their sector peers face a risk-premium repricing that predicts underperformance.",
+      "expression": "-rank(sector_demean(delta(ts_std(returns, 20), 20)))",
+      "max_corr_on_entry": 0.2875,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.004350193402836142,
+        "sharpe_net": -1.302217159326604,
+        "ann_ret_gross": -0.0001100087404915715,
+        "ann_ret_net": -0.032953084788821335,
+        "ann_vol": 0.025305368273492782,
+        "ic_mean": 0.001716910357394641,
+        "icir": 0.32022034809679645,
+        "turnover": 0.26065933371690286
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.17848587381621892,
+        "sharpe_net": -0.5678057851040542,
+        "ann_ret_gross": 0.007815228935196025,
+        "ann_ret_net": -0.02478697994835738,
+        "ann_vol": 0.04365397570546943,
+        "ic_mean": 0.003516228251414713,
+        "icir": 0.4896453260330743,
+        "turnover": 0.25874768955201116
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 0.6106061760783575,
+        "sharpe_net": 0.0260367922599203,
+        "ann_ret_gross": 0.033804920844121684,
+        "ann_ret_net": 0.0014428749887425043,
+        "ann_vol": 0.05541677232504528,
+        "ic_mean": 0.00331789465889878,
+        "icir": 0.4395358714272537,
+        "turnover": 0.2568416337728506
+      }
+    },
+    {
+      "id": "harness_ortho_r1_034",
+      "name": "intraday_gap_vs_body_vol_20d",
+      "family": "intraday_microstructure",
+      "hypothesis": "When overnight gap volatility dominates intraday body volatility, price discovery occurs off-hours, and the resulting imbalance tends to persist in the cross-section.",
+      "expression": "rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 20) - ts_std(close / (open + 1e-6) - 1, 20))",
+      "max_corr_on_entry": 0.3313,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.065523478587639,
+        "sharpe_net": -0.6869095721622593,
+        "ann_ret_gross": -0.0027487905270964456,
+        "ann_ret_net": -0.028813552431858347,
+        "ann_vol": 0.04194664567150931,
+        "ic_mean": 0.0016227653960665135,
+        "icir": 0.19480738889807625,
+        "turnover": 0.2068631897203325
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.823821885382505,
+        "sharpe_net": 0.310900582221833,
+        "ann_ret_gross": 0.0412761317832003,
+        "ann_ret_net": 0.015527128181759737,
+        "ann_vol": 0.04994242233577054,
+        "ic_mean": 0.009728071945534099,
+        "icir": 1.0308917469191836,
+        "turnover": 0.20435717144000448
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": 2.2658882682128922,
+        "sharpe_net": 1.6453246707488378,
+        "ann_ret_gross": 0.08743846525594849,
+        "ann_ret_net": 0.0634785358026857,
+        "ann_vol": 0.03858116086826479,
+        "ic_mean": 0.026081614342283815,
+        "icir": 3.6176533676312883,
+        "turnover": 0.19015817026399032
+      }
+    },
+    {
+      "id": "harness_ortho_r1_035",
+      "name": "volatility_gated_range_drift_20d",
+      "family": "volatility",
+      "hypothesis": "When intraday range expands in low-volatility regimes, the move signals a breakout that persists, while the same expansion in high-volatility regimes reverts.",
+      "expression": "rank(delta(ts_mean(high - low, 20), 20) * where(ts_std(returns, 20) < ts_std(returns, 120), 1, -1))",
+      "max_corr_on_entry": 0.2771,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.018366852356925478,
+        "sharpe_net": -1.2481450410431867,
+        "ann_ret_gross": -0.0005926447779178726,
+        "ann_ret_net": -0.04031228656896264,
+        "ann_vol": 0.03229775806766019,
+        "ic_mean": -0.0015343089987825906,
+        "icir": -0.22746625241114352,
+        "turnover": 0.31523525230987903
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.458525699912792,
+        "sharpe_net": -1.3389451122618061,
+        "ann_ret_gross": -0.0200404655259373,
+        "ann_ret_net": -0.05856430706255192,
+        "ann_vol": 0.04373913951082168,
+        "ic_mean": -0.001774852797643501,
+        "icir": -0.23156331551674048,
+        "turnover": 0.305744774100116
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -1.7526391180094807,
+        "sharpe_net": -2.378739435296404,
+        "ann_ret_gross": -0.10042616305914512,
+        "ann_ret_net": -0.1362613658810146,
+        "ann_vol": 0.05728301463335167,
+        "ic_mean": -0.015559503118730956,
+        "icir": -1.756979183485889,
+        "turnover": 0.28440637160213866
+      }
+    },
+    {
+      "id": "harness_ortho_r1_036",
+      "name": "vwap_return_correlation_10d",
+      "family": "correlation_structure",
+      "hypothesis": "When VWAP deviations from close align with returns, price discovery is efficient and short-horizon drift is weakened.",
+      "expression": "-rank(ts_corr(vwap / (close + 1e-6) - 1, returns, 10))",
+      "max_corr_on_entry": 0.3341,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.2784707115181886,
+        "sharpe_net": -1.485118979246591,
+        "ann_ret_gross": -0.011016744305856663,
+        "ann_ret_net": -0.058803274511968935,
+        "ann_vol": 0.03959499227583783,
+        "ic_mean": -0.002423089110430651,
+        "icir": -0.2875048762500694,
+        "turnover": 0.37925817623898633
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.6469312966423788,
+        "sharpe_net": -1.6594974731306382,
+        "ann_ret_gross": -0.030309405668437525,
+        "ann_ret_net": -0.07795118237912177,
+        "ann_vol": 0.04697276352706163,
+        "ic_mean": -0.007982682557062486,
+        "icir": -0.8998119488691007,
+        "turnover": 0.37810933897368454
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -2.192109849710813,
+        "sharpe_net": -3.305039072150685,
+        "ann_ret_gross": -0.09248743142258636,
+        "ann_ret_net": -0.1399470434155317,
+        "ann_vol": 0.042343536751129576,
+        "ic_mean": -0.024506986747320846,
+        "icir": -3.1201422263595573,
+        "turnover": 0.3766635872455976
+      }
+    },
+    {
+      "id": "harness_ortho_r1_037",
+      "name": "momentum_vol_gated_120d",
+      "family": "momentum",
+      "hypothesis": "Medium-term trends are more reliable when short-term volatility is calm, and fade when volatility is spiking.",
+      "expression": "rank(ts_sum(returns, 120) * where(ts_std(returns, 20) > ts_std(returns, 120), -1, 1))",
+      "max_corr_on_entry": 0.3314,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": 0.19525931838243904,
+        "sharpe_net": -0.39792063243131154,
+        "ann_ret_gross": 0.009346594554478654,
+        "ann_ret_net": -0.019037996774590282,
+        "ann_vol": 0.04784370355029679,
+        "ic_mean": 0.00020194982559513166,
+        "icir": 0.021169777915317618,
+        "turnover": 0.2252745343576899
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": -0.28972645654568546,
+        "sharpe_net": -0.8819450449624215,
+        "ann_ret_gross": -0.014191791937002984,
+        "ann_ret_net": -0.04323049541839552,
+        "ann_vol": 0.04901722127169218,
+        "ic_mean": -0.001956393961139762,
+        "icir": -0.22648381842379728,
+        "turnover": 0.23046590064597255
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.04005387798255125,
+        "sharpe_net": -0.6552978138163226,
+        "ann_ret_gross": -0.0019689416278264285,
+        "ann_ret_net": -0.03220978818867298,
+        "ann_vol": 0.049152900421091994,
+        "ic_mean": 8.278736052100174e-05,
+        "icir": 0.010789975186187474,
+        "turnover": 0.24000671873687734
+      }
+    },
+    {
+      "id": "harness_ortho_r1_038",
+      "name": "higher_moment_range_dispersion_40d",
+      "family": "higher_moments",
+      "hypothesis": "Dispersion of daily ranges relative to their mean signals uneven information arrival, which is priced as a risk premium.",
+      "expression": "rank(ts_std(high - low, 40) / (ts_mean(high - low, 40) + 1e-6))",
+      "max_corr_on_entry": 0.3159,
+      "is": {
+        "days": 1005,
+        "sharpe_gross": -0.9670152509318422,
+        "sharpe_net": -1.5170386891790857,
+        "ann_ret_gross": -0.03208198072821141,
+        "ann_ret_net": -0.05037520034441609,
+        "ann_vol": 0.03320627265720929,
+        "ic_mean": -0.005123154687828202,
+        "icir": -0.7417676513116043,
+        "turnover": 0.14518428266829111
+      },
+      "held_out": {
+        "days": 476,
+        "sharpe_gross": 0.3123426058621809,
+        "sharpe_net": -0.1096976933071866,
+        "ann_ret_gross": 0.013600638090399018,
+        "ann_ret_net": -0.004786876915603366,
+        "ann_vol": 0.043636987900909356,
+        "ic_mean": 0.00222030361099703,
+        "icir": 0.2582994918956498,
+        "turnover": 0.14593265877779676
+      },
+      "post_cutoff": {
+        "days": 81,
+        "sharpe_gross": -0.10115655829329338,
+        "sharpe_net": -0.6661959829455897,
+        "ann_ret_gross": -0.0033019522443627496,
+        "ann_ret_net": -0.021731017500094672,
+        "ann_vol": 0.03261955649148595,
+        "ic_mean": -0.004418385961682082,
+        "icir": -0.6672294653862819,
+        "turnover": 0.146262422664539
+      }
+    }
+  ],
+  "rejected_corr": [
+    {
+      "name": "upside_capture_ratio",
+      "family": "higher_moments",
+      "expression": "rank(ts_sum(where(returns > 0, returns, 0), 20) / (ts_sum(abs(returns), 20) + 1e-6))",
+      "max_corr": 0.6344,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_short_reversal",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_sum(returns, 5)))",
+      "max_corr": 0.7466,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_return_correlation_regime",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(returns, volume, 20))",
+      "max_corr": 0.3944,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "long_horizon_price_rank_reversal",
+      "family": "reversal",
+      "expression": "-rank(ts_rank(close, 120))",
+      "max_corr": 0.6586,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "range_expansion_acceleration",
+      "family": "volatility",
+      "expression": "rank(delta(ts_std(returns, 5), 5) / (ts_std(returns, 20) + 1e-6))",
+      "max_corr": 0.721,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "intrarange_close_location_skew",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean((2 * close - high - low) / (high - low + 1e-6), 10))",
+      "max_corr": 0.7154,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "vwap_deviation_reversion",
+      "family": "intraday_microstructure",
+      "expression": "-rank((close - vwap) / (vwap + 1e-6))",
+      "max_corr": 0.4604,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "adv20_turnover_shock",
+      "family": "volume_liquidity",
+      "expression": "-rank(delta(log(adv20 + 1), 10))",
+      "max_corr": 0.4203,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "annual_high_proximity",
+      "family": "momentum",
+      "expression": "rank(ts_argmax(close, 252))",
+      "max_corr": 0.7148,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "downside_semivolatility_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns < 0, returns, 0), 60))",
+      "max_corr": 0.9047,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "decay_weighted_sign_momentum",
+      "family": "momentum",
+      "expression": "rank(decay_linear(sign(returns), 15))",
+      "max_corr": 0.7872,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_residual_volatility_penalty",
+      "family": "volatility",
+      "expression": "-rank(sector_demean(ts_std(returns, 60)))",
+      "max_corr": 0.8688,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "tail_kurtosis_ratio",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(returns ** 4, 60) / (ts_std(returns, 60) ** 4 + 1e-6))",
+      "max_corr": 0.9336,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "realized_skew_normalized",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(returns ** 3, 40) / (ts_std(returns, 40) ** 3 + 1e-6))",
+      "max_corr": 0.4775,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "volume_absolute_return_coupling",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_corr(volume, abs(returns), 30))",
+      "max_corr": 0.5827,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "sector_relative_volume_shock_reversal",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(volume / (ts_mean(volume, 20) + 1e-6)))",
+      "max_corr": 0.562,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "vol_gated_short_reversal",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns, 3) * where(ts_std(returns, 20) > ts_std(returns, 120), 1, -1))",
+      "max_corr": 0.5018,
+      "collided_with": "regime_gated_momentum"
+    },
+    {
+      "name": "vwap_slope_normalized",
+      "family": "intraday_microstructure",
+      "expression": "rank(delta(vwap, 3) / (ts_std(vwap, 20) + 1e-6))",
+      "max_corr": 0.7442,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "range_compression_ratio",
+      "family": "volatility",
+      "expression": "-rank(ts_mean(high - low, 5) / (ts_mean(high - low, 60) + 1e-6))",
+      "max_corr": 0.4293,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_relative_idiosyncratic_reversal",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_sum(returns, 20)))",
+      "max_corr": 0.5718,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "signed_volume_flow_momentum",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(sign(delta(volume, 1)) * returns, 10))",
+      "max_corr": 0.5032,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "intraday_range_amihud",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(abs(returns) / (high - low + 1e-6), 20))",
+      "max_corr": 0.7062,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "volatility_scaled_decay_momentum",
+      "family": "momentum",
+      "expression": "rank(decay_linear(returns / (ts_std(returns, 20) + 1e-6), 10))",
+      "max_corr": 0.8574,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "upside_downside_volatility_ratio",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns > 0, returns, 0), 20) / (ts_std(where(returns < 0, returns, 0), 20) + 1e-6))",
+      "max_corr": 0.5409,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "gap_volatility_penalty",
+      "family": "volatility",
+      "expression": "-rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 20))",
+      "max_corr": 0.905,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "volume_peak_timing",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_argmax(volume, 10))",
+      "max_corr": 0.4084,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "price_volume_coupling_short",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(close, volume, 10))",
+      "max_corr": 0.4688,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "recent_low_recency_reversal",
+      "family": "reversal",
+      "expression": "rank(ts_argmin(low, 10))",
+      "max_corr": 0.6504,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "skew_proxy_downside_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(where(returns < 0, returns * returns, 0), 30) / (ts_mean(where(returns > 0, returns * returns, 0), 30) + 1e-6))",
+      "max_corr": 0.5063,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "overnight_share_of_variance",
+      "family": "volatility",
+      "expression": "rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 60) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.7022,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "close_location_persistence_120d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean((close - low) / (high - low + 1e-6), 120))",
+      "max_corr": 0.7001,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "volume_weighted_return_252d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns * volume, 252) / (ts_sum(volume, 252) + 1e-6))",
+      "max_corr": 0.6633,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_relative_monthly_reversal",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_sum(returns, 21)))",
+      "max_corr": 0.5631,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "range_expansion_breakout_gate",
+      "family": "volatility",
+      "expression": "rank(where(close > ts_mean(close, 20), 1, -1) * (ts_mean(high - low, 5) / (ts_mean(high - low, 120) + 1e-6)))",
+      "max_corr": 0.6752,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "vwap_close_gap_drift",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean((close - vwap) / (vwap + 1e-6), 15))",
+      "max_corr": 0.6216,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_gap_momentum",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 5)))",
+      "max_corr": 0.5671,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "lagged_return_decay_365",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 252) - ts_sum(returns, 126))",
+      "max_corr": 0.3759,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "amihud_regime_switch",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_mean(abs(returns) / (volume * close + 1e-6), 5) / (ts_mean(abs(returns) / (volume * close + 1e-6), 120) + 1e-6))",
+      "max_corr": 0.9719,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "correlation_to_lagged_volume",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(abs(returns), volume, 63) * ts_sum(returns, 10))",
+      "max_corr": 0.6848,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "low_price_drift_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(log(close + 1e-6) * ts_std(returns, 60))",
+      "max_corr": 0.8939,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "tail_clip_mean_reversion",
+      "family": "reversal",
+      "expression": "-rank(ts_mean(clip(returns, -0.03, 0.03), 5))",
+      "max_corr": 0.8813,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_vol_adjusted_momentum",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_sum(returns, 60)) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.7658,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "volume_ts_rank_gate",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_rank(volume, 60) * where(ts_rank(close, 20) < 0.3, 1, -1))",
+      "max_corr": 0.7348,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "downside_beta_proxy",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(where(returns < 0, returns, 0), where(returns < 0, sector_demean(returns), 0), 60))",
+      "max_corr": 0.7237,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "skew_penalty_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(returns ** 3, 60) / (ts_std(returns, 60) ** 3 + 1e-6))",
+      "max_corr": 0.583,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "kurtosis_fat_tail_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(returns ** 4, 60) / (ts_std(returns, 60) ** 4 + 1e-6))",
+      "max_corr": 0.9336,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upside_downside_vol_asymmetry",
+      "family": "higher_moments",
+      "expression": "rank(ts_std(where(returns > 0, returns, 0), 40) - ts_std(where(returns < 0, returns, 0), 40))",
+      "max_corr": 0.4863,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "time_since_20d_high",
+      "family": "momentum",
+      "expression": "-rank(ts_argmax(high, 20))",
+      "max_corr": 0.5639,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "time_since_60d_low",
+      "family": "reversal",
+      "expression": "rank(ts_argmin(close, 60))",
+      "max_corr": 0.6093,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "efficiency_ratio_trend",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 60) / (ts_sum(abs(returns), 60) + 1e-6))",
+      "max_corr": 0.6638,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "lottery_max_return_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(ts_max(returns, 20))",
+      "max_corr": 0.855,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "tail_min_return_support",
+      "family": "reversal",
+      "expression": "rank(ts_min(returns, 20))",
+      "max_corr": 0.8586,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "one_day_reversal_raw",
+      "family": "reversal",
+      "expression": "-rank(delta(close, 1) / (delay(close, 1) + 1e-6))",
+      "max_corr": 0.4843,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "decay_weighted_reversal_10d",
+      "family": "reversal",
+      "expression": "-rank(decay_linear(returns, 10))",
+      "max_corr": 0.8203,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "proximity_to_60d_high",
+      "family": "momentum",
+      "expression": "rank(close / (ts_max(close, 60) + 1e-6))",
+      "max_corr": 0.6315,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "bounce_from_20d_low",
+      "family": "reversal",
+      "expression": "-rank(close / (ts_min(close, 20) + 1e-6) - 1)",
+      "max_corr": 0.6337,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "price_volume_delta_divergence",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_corr(delta(close, 5), delta(volume, 5), 20))",
+      "max_corr": 0.4101,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "up_volume_share_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(where(returns > 0, volume, 0), 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.6138,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_weighted_return_10d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns * volume, 10) / (ts_sum(volume, 10) + 1e-6))",
+      "max_corr": 0.6746,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "dollar_volume_shock_dispersion",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(volume / (adv20 + 1e-6), 20))",
+      "max_corr": 0.7172,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "open_low_price_correlation",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(open, low, 20))",
+      "max_corr": 0.732,
+      "collided_with": "high_low_correlation_regime"
+    },
+    {
+      "name": "open_close_correlation_regime",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(open, close, 30))",
+      "max_corr": 0.4571,
+      "collided_with": "high_low_correlation_regime"
+    },
+    {
+      "name": "lottery_upside_volatility_ratio",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns > 0, returns, 0), 60) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.5711,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "signed_sqrt_cumulative_return",
+      "family": "momentum",
+      "expression": "rank(signed_power(ts_sum(returns, 40), 0.5))",
+      "max_corr": 0.5723,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "downside_skew_premium",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(returns ** 3, 60))",
+      "max_corr": 0.6054,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "excess_kurtosis_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(returns ** 4, 40) / (ts_std(returns, 40) ** 4 + 1e-6))",
+      "max_corr": 0.9425,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "sector_demeaned_return_skew",
+      "family": "higher_moments",
+      "expression": "rank(sector_demean(ts_mean(returns ** 3, 60)))",
+      "max_corr": 0.485,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "overnight_range_normalized_gap",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean((open - delay(close, 1)) / (delay(high, 1) - delay(low, 1) + 1e-6), 5))",
+      "max_corr": 0.6396,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "close_location_value_20d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean((2 * close - high - low) / (high - low + 1e-6), 20))",
+      "max_corr": 0.5847,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "intraday_return_volatility_penalty",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_std((close - open) / (open + 1e-6), 20))",
+      "max_corr": 0.8908,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "overnight_return_volatility_penalty",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 20))",
+      "max_corr": 0.905,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "amihud_shock_change",
+      "family": "volume_liquidity",
+      "expression": "-rank(delta(ts_mean(abs(returns) / (volume * close + 1e-6), 20), 20))",
+      "max_corr": 0.3602,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "vwap_deviation_fade_1d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(close / (vwap + 1e-6) - 1)",
+      "max_corr": 0.4604,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "vwap_deviation_5d_persistence",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(close / (vwap + 1e-6) - 1, 5))",
+      "max_corr": 0.8811,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "argmax_recency_high_120d",
+      "family": "momentum",
+      "expression": "rank(120 - ts_argmax(high, 120))",
+      "max_corr": 0.7691,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "argmin_recency_low_60d",
+      "family": "reversal",
+      "expression": "rank(ts_argmin(low, 60))",
+      "max_corr": 0.6247,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "price_level_autocorrelation_60d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(close, delay(close, 20), 60))",
+      "max_corr": 0.3882,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "price_volume_level_correlation",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(close, volume, 60))",
+      "max_corr": 0.491,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "abs_return_volume_coupling",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_corr(abs(returns), volume, 30))",
+      "max_corr": 0.5827,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "sector_relative_5d_reversal",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_sum(returns, 5)))",
+      "max_corr": 0.7466,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_vwap_gap",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(close / (vwap + 1e-6) - 1))",
+      "max_corr": 0.4295,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "downside_semivol_ratio_20d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns < 0, returns, 0), 20) / (ts_std(returns, 20) + 1e-6))",
+      "max_corr": 0.535,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "range_expansion_asymmetry",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean((high - close) - (close - low), 10) / (ts_mean(high - low, 10) + 1e-6))",
+      "max_corr": 0.7307,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "realized_skew_penalty_20d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(returns**3, 20) / (ts_std(returns, 20)**3 + 1e-6))",
+      "max_corr": 0.5382,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "realized_kurtosis_penalty_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(returns**4, 60) / (ts_std(returns, 60)**4 + 1e-6))",
+      "max_corr": 0.9336,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "up_day_hit_rate_20d",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(where(returns > 0, 1, 0), 20))",
+      "max_corr": 0.608,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_weighted_return_drift_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns * volume, 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.5906,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "liquidity_growth_trend",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_mean(adv20, 20) / (ts_mean(adv20, 120) + 1e-6))",
+      "max_corr": 0.5865,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "overnight_gap_volatility_penalty",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 20))",
+      "max_corr": 0.905,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "range_to_body_ratio_10d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(high - low, 10) / (ts_mean(abs(close - open), 10) + 1e-6))",
+      "max_corr": 0.4468,
+      "collided_with": "closing_location_instability_30d"
+    },
+    {
+      "name": "two_day_intraday_fade",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(close / (open + 1e-6) - 1, 2))",
+      "max_corr": 0.6756,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_demeaned_one_year_reversal",
+      "family": "reversal",
+      "expression": "-rank(sector_demean(ts_sum(returns, 250)))",
+      "max_corr": 0.7704,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "distance_from_252d_high",
+      "family": "reversal",
+      "expression": "rank(close / (ts_max(close, 252) + 1e-6) - 1)",
+      "max_corr": 0.5852,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "twelve_minus_one_momentum",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 252) - ts_sum(returns, 21))",
+      "max_corr": 0.5955,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "volatility_scaled_short_momentum",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 5) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.8968,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sign_persistence_sector_neutral_60d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean(sign(returns), 60)))",
+      "max_corr": 0.6296,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_relative_overnight_drift",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean(open / (delay(close, 1) + 1e-6) - 1, 20)))",
+      "max_corr": 0.5584,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "downside_vol_regime_sector_neutral",
+      "family": "volatility",
+      "expression": "-rank(sector_demean(ts_std(where(returns < 0, returns, 0), 40)))",
+      "max_corr": 0.8202,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "volatility_term_structure_slope",
+      "family": "volatility",
+      "expression": "-rank(ts_std(returns, 10) / (ts_std(returns, 120) + 1e-6))",
+      "max_corr": 0.6316,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "skew_proxy_downside_range_20d",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(returns, 20) / (ts_std(returns, 20) + 1e-6) - ts_mean(abs(returns), 20) / (ts_std(returns, 20) + 1e-6))",
+      "max_corr": 0.6305,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "upside_downside_vol_asymmetry_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns > 0, returns, 0), 60) / (ts_std(where(returns < 0, returns, 0), 60) + 1e-6))",
+      "max_corr": 0.6309,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "sector_demeaned_trough_recovery_60d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(close / (ts_min(close, 60) + 1e-6) - 1))",
+      "max_corr": 0.6223,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "lagged_volume_price_corr_reversal_40d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_corr(returns, volume, 40))",
+      "max_corr": 0.8909,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "intraday_range_expansion_gated_reversal",
+      "family": "intraday_microstructure",
+      "expression": "-rank(where(ts_mean(high - low, 5) > ts_mean(high - low, 60), (close - open) / (high - low + 1e-6), 0))",
+      "max_corr": 0.4504,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "close_vwap_gap_persistence_20d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(close / (vwap + 1e-6) - 1, 20))",
+      "max_corr": 0.5998,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "vwap_deviation_reversal_3d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(close / (vwap + 1e-6) - 1, 3))",
+      "max_corr": 0.727,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "multi_horizon_reversal_residual_5d",
+      "family": "reversal",
+      "expression": "-rank(sector_demean(ts_sum(returns, 5)))",
+      "max_corr": 0.7466,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "quarterly_momentum_acceleration_63d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 63) - delay(ts_sum(returns, 63), 63))",
+      "max_corr": 0.4539,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "price_path_efficiency_60d",
+      "family": "momentum",
+      "expression": "rank(abs(close - delay(close, 60)) / (ts_sum(abs(delta(close, 1)), 60) + 1e-6))",
+      "max_corr": 0.3855,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "sector_relative_drawdown_depth_120d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(close / (ts_max(close, 120) + 1e-6) - 1))",
+      "max_corr": 0.6029,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "volatility_regime_switch_20_250",
+      "family": "volatility",
+      "expression": "-rank(ts_std(returns, 20) / (ts_std(returns, 250) + 1e-6))",
+      "max_corr": 0.443,
+      "collided_with": "closing_location_instability_30d"
+    },
+    {
+      "name": "range_volatility_ratio_gated_20d",
+      "family": "volatility",
+      "expression": "-rank(ts_std(high / (low + 1e-6) - 1, 20) / (ts_std(returns, 20) + 1e-6))",
+      "max_corr": 0.5165,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "volume_surprise_momentum_gate_10d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns, 10) * ts_mean(volume, 10) / (ts_mean(volume, 120) + 1e-6))",
+      "max_corr": 0.7046,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "correlation_to_lagged_range_60d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(high - low, abs(returns), 60))",
+      "max_corr": 0.6171,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "ts_rank_close_position_60d",
+      "family": "reversal",
+      "expression": "-rank(ts_rank(close, 60) - 0.5 * ts_rank(volume, 60))",
+      "max_corr": 0.6203,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "argmax_recency_breakout_120d",
+      "family": "momentum",
+      "expression": "rank(-ts_argmax(close, 120))",
+      "max_corr": 0.7643,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "downside_semivariance_regime_sector_neutral_60d",
+      "family": "higher_moments",
+      "expression": "-rank(sector_demean(ts_mean(where(returns < 0, returns * returns, 0), 60)))",
+      "max_corr": 0.8025,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upside_downside_variance_asymmetry_20d",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(where(returns > 0, returns * returns, 0), 20) - ts_mean(where(returns < 0, returns * returns, 0), 20))",
+      "max_corr": 0.5409,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "realized_kurtosis_penalty_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 40)) / (ts_std(returns, 40) + 1e-6)) ** 4, 40))",
+      "max_corr": 0.3607,
+      "collided_with": "log_volume_dispersion_penalty"
+    },
+    {
+      "name": "return_skew_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 40)) / (ts_std(returns, 40) + 1e-6)) ** 3, 40))",
+      "max_corr": 0.6282,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "max_daily_return_lottery_20d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_max(returns, 20))",
+      "max_corr": 0.855,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "winsorized_trend_30d",
+      "family": "momentum",
+      "expression": "rank(ts_mean(clip(returns, -0.02, 0.02), 30))",
+      "max_corr": 0.5447,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_weighted_return_20d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns * volume, 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.5906,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "trend_consistency_sign_20d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(sign(returns), 20))",
+      "max_corr": 0.6074,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "twelve_minus_one_momentum",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 250) - ts_sum(returns, 20))",
+      "max_corr": 0.6039,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_neutral_overnight_reversal_60d",
+      "family": "reversal",
+      "expression": "-rank(sector_demean(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 60)))",
+      "max_corr": 0.6682,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "distance_above_recent_low_5d",
+      "family": "reversal",
+      "expression": "-rank(close / (ts_min(low, 5) + 1e-6) - 1)",
+      "max_corr": 0.5706,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "intraday_return_volatility_60d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_std(close / (open + 1e-6) - 1, 60))",
+      "max_corr": 0.9018,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "gap_volatility_20d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 20))",
+      "max_corr": 0.905,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "recent_low_recency_15d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_argmin(low, 15))",
+      "max_corr": 0.525,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_coefficient_of_variation_20d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(volume, 20) / (ts_mean(volume, 20) + 1e-6))",
+      "max_corr": 0.9543,
+      "collided_with": "log_volume_dispersion_penalty"
+    },
+    {
+      "name": "volume_absolute_return_correlation_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_corr(volume, abs(returns), 20))",
+      "max_corr": 0.51,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "sector_relative_volume_surge_5d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(delta(log(volume + 1), 5)))",
+      "max_corr": 0.4985,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "close_volume_correlation_60d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(close, volume, 60))",
+      "max_corr": 0.491,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "high_low_return_correlation_30d",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(high / (delay(high, 1) + 1e-6) - 1, low / (delay(low, 1) + 1e-6) - 1, 30))",
+      "max_corr": 0.6381,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "decay_weighted_momentum_15d",
+      "family": "momentum",
+      "expression": "rank(decay_linear(returns, 15))",
+      "max_corr": 0.7685,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "return_skew_20d_negative",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 20)) / (ts_std(returns, 20) + 1e-6)) ** 3, 20))",
+      "max_corr": 0.4725,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_skew_60d",
+      "family": "higher_moments",
+      "expression": "-rank(sector_demean(ts_mean(((returns - ts_mean(returns, 60)) / (ts_std(returns, 60) + 1e-6)) ** 3, 60)))",
+      "max_corr": 0.5189,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "upside_downside_vol_ratio_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(max(returns, 0), 60) / (ts_std(min(returns, 0), 60) + 1e-6))",
+      "max_corr": 0.6309,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "two_day_price_reversal",
+      "family": "reversal",
+      "expression": "-rank(close / (delay(close, 2) + 1e-6) - 1)",
+      "max_corr": 0.5978,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "range_normalized_one_day_reversal",
+      "family": "reversal",
+      "expression": "-rank(delta(close, 1) / (delay(high, 1) - delay(low, 1) + 1e-6))",
+      "max_corr": 0.5964,
+      "collided_with": "sector_neutral_vwap_position_20d"
+    },
+    {
+      "name": "risk_adjusted_momentum_60d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 60) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.6654,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "positive_return_sign_persistence_10d",
+      "family": "momentum",
+      "expression": "rank(ts_mean(sign(returns), 10))",
+      "max_corr": 0.7198,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_weighted_return_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns * volume, 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.5906,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "adv20_dispersion_shock_60d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(adv20, 60) / (ts_mean(adv20, 60) + 1e-6))",
+      "max_corr": 0.4874,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upside_volume_share_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(where(returns > 0, volume, 0), 20) / (ts_sum(volume, 20) + 1e-6) - 0.5)",
+      "max_corr": 0.6138,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "vwap_deviation_reversion_5d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(close / (vwap + 1e-6) - 1, 5))",
+      "max_corr": 0.8811,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "gap_magnitude_attention_5d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(abs(open / (delay(close, 1) + 1e-6) - 1), 5))",
+      "max_corr": 0.8392,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "daily_range_level_10d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(high / (low + 1e-6) - 1, 10))",
+      "max_corr": 0.8888,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "closing_auction_pressure_proxy_10d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean((close - low) / (high - low + 1e-6), 10))",
+      "max_corr": 0.7154,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "long_term_reversal_250d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns, 250))",
+      "max_corr": 0.6804,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_relative_monthly_reversal",
+      "family": "reversal",
+      "expression": "-rank(sector_demean(ts_sum(returns, 21)))",
+      "max_corr": 0.5631,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "negative_skew_premium_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 40)) / (ts_std(returns, 40) + 1e-6)) ** 3, 40))",
+      "max_corr": 0.6282,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "high_proximity_52w",
+      "family": "momentum",
+      "expression": "rank(close / (ts_max(close, 250) + 1e-6))",
+      "max_corr": 0.5865,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "argmax_argmin_trend_timing",
+      "family": "momentum",
+      "expression": "rank(ts_argmax(close, 20) - ts_argmin(close, 20))",
+      "max_corr": 0.587,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "decay_weighted_reversal_30d",
+      "family": "reversal",
+      "expression": "-rank(decay_linear(returns, 30))",
+      "max_corr": 0.6825,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "clipped_gap_drift_15d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(clip(open / (delay(close, 1) + 1e-6) - 1, -0.02, 0.02), 15))",
+      "max_corr": 0.792,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "overnight_vol_40d",
+      "family": "volatility",
+      "expression": "-rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 40))",
+      "max_corr": 0.9176,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "price_trough_proximity_20d",
+      "family": "reversal",
+      "expression": "-rank(close / (ts_min(close, 20) + 1e-6) - 1)",
+      "max_corr": 0.6337,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "signed_cube_momentum_20d",
+      "family": "higher_moments",
+      "expression": "rank(ts_sum(signed_power(returns, 3), 20))",
+      "max_corr": 0.5406,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "log_price_level_penalty",
+      "family": "reversal",
+      "expression": "-rank(log(close + 1e-6))",
+      "max_corr": 0.7308,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "short_term_vol_scaled_momentum",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 5) / (ts_std(returns, 250) + 1e-6))",
+      "max_corr": 0.8931,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_demeaned_skew_reversal",
+      "family": "higher_moments",
+      "expression": "-rank(sector_demean(ts_sum(signed_power(returns, 3), 60)))",
+      "max_corr": 0.485,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "close_to_vwap_drift_60d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_sum(close / (vwap + 1e-6) - 1, 60))",
+      "max_corr": 0.6182,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_relative_range_level_60d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_mean(high / (low + 1e-6) - 1, 60)))",
+      "max_corr": 0.8531,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upside_downside_vol_asymmetry_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns > 0, returns, 0), 60) / (ts_std(where(returns < 0, returns, 0), 60) + 1e-6))",
+      "max_corr": 0.6309,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "realized_skew_120d_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 120)) / (ts_std(returns, 120) + 1e-6)) ** 3, 120))",
+      "max_corr": 0.5739,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "overnight_return_120d_drift",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 120))",
+      "max_corr": 0.5986,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "intraday_return_120d_reversal",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_sum(close / (open + 1e-6) - 1, 120))",
+      "max_corr": 0.7721,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "open_range_position_1d",
+      "family": "intraday_microstructure",
+      "expression": "-rank((open - low) / (high - low + 1e-6))",
+      "max_corr": 0.5512,
+      "collided_with": "sector_neutral_vwap_position_20d"
+    },
+    {
+      "name": "sector_demeaned_close_location_10d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean((close - low) / (high - low + 1e-6), 10)))",
+      "max_corr": 0.6287,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_neutral_vwap_gap_5d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_mean(close / (vwap + 1e-6) - 1, 5)))",
+      "max_corr": 0.7833,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "kaufman_efficiency_20d",
+      "family": "momentum",
+      "expression": "rank(abs(delta(close, 20)) / (ts_sum(abs(delta(close, 1)), 20) + 1e-6))",
+      "max_corr": 0.3628,
+      "collided_with": "high_low_correlation_regime"
+    },
+    {
+      "name": "volume_weighted_return_20d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns * volume, 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.5906,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "signed_volume_flow_10d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(sign(returns) * volume, 10) / (ts_sum(volume, 10) + 1e-6))",
+      "max_corr": 0.7138,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_clock_directional_flow_10d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns * sign(volume - delay(volume, 1)), 10))",
+      "max_corr": 0.5032,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "vwap_adv20_correlation_120d",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(vwap, adv20, 120))",
+      "max_corr": 0.5167,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "range_to_move_ratio_20d",
+      "family": "volatility",
+      "expression": "-rank(ts_mean((high - low) / (abs(returns) + 1e-6), 20))",
+      "max_corr": 0.6231,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "vol_regime_ratio_20_252",
+      "family": "volatility",
+      "expression": "-rank(ts_std(returns, 20) / (ts_std(returns, 252) + 1e-6))",
+      "max_corr": 0.5433,
+      "collided_with": "return_kurtosis_60d_penalty"
+    },
+    {
+      "name": "return_ts_rank_120d_reversal",
+      "family": "reversal",
+      "expression": "-rank(ts_rank(returns, 120))",
+      "max_corr": 0.5977,
+      "collided_with": "sector_neutral_vwap_position_20d"
+    },
+    {
+      "name": "adv20_sector_residual_reversal",
+      "family": "reversal",
+      "expression": "-rank(sector_demean(log(adv20 + 1)))",
+      "max_corr": 0.4661,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "amihud_120d_level_sector_neutral",
+      "family": "volume_liquidity",
+      "expression": "rank(sector_demean(ts_mean(abs(returns) / (volume * close + 1e-6), 120)))",
+      "max_corr": 0.5188,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "downside_range_share_30d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_sum(where(returns < 0, high - low, 0), 30) / (ts_sum(high - low, 30) + 1e-6))",
+      "max_corr": 0.5547,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "close_open_gap_sign_persistence_20d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(sign(open / (delay(close, 1) + 1e-6) - 1), sign(close / (open + 1e-6) - 1), 20))",
+      "max_corr": 0.406,
+      "collided_with": "open_close_correlation_regime_40d"
+    },
+    {
+      "name": "volume_flow_efficiency_60d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns, 60) / (ts_mean(volume * close, 60) + 1e-6))",
+      "max_corr": 0.6206,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "return_skew_penalty_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(returns ** 3, 40) / (ts_std(returns, 40) ** 3 + 1e-6))",
+      "max_corr": 0.7142,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "upside_downside_vol_asymmetry_60d",
+      "family": "higher_moments",
+      "expression": "rank(ts_std(where(returns > 0, returns, 0), 60) - ts_std(where(returns < 0, returns, 0), 60))",
+      "max_corr": 0.6444,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "intraday_close_location_1d_reversal",
+      "family": "intraday_microstructure",
+      "expression": "-rank((2 * close - high - low) / (high - low + 1e-6))",
+      "max_corr": 0.7491,
+      "collided_with": "sector_neutral_vwap_position_20d"
+    },
+    {
+      "name": "vwap_close_deviation_5d_reversal",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(close / (vwap + 1e-6) - 1, 5))",
+      "max_corr": 0.8811,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "overnight_gap_5d_cumulative_reversal",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 5))",
+      "max_corr": 0.6947,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "return_vol_of_vol_60d",
+      "family": "volatility",
+      "expression": "-rank(ts_std(ts_std(returns, 10), 60))",
+      "max_corr": 0.9501,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "high_breakout_recency_30d",
+      "family": "momentum",
+      "expression": "-rank(ts_argmax(high, 30))",
+      "max_corr": 0.5089,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "decay_linear_return_reversal_10d",
+      "family": "reversal",
+      "expression": "-rank(decay_linear(returns, 10))",
+      "max_corr": 0.8203,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "range_volume_covariance_30d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_cov(high - low, volume, 30))",
+      "max_corr": 0.7418,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "long_horizon_log_range_level_252d",
+      "family": "volatility",
+      "expression": "-rank(ts_mean(log(high / (low + 1e-6)), 252))",
+      "max_corr": 0.8733,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "price_volume_change_corr_15d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(delta(close, 3), delta(volume, 3), 15))",
+      "max_corr": 0.5263,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "drawdown_from_60d_high",
+      "family": "momentum",
+      "expression": "rank(close / (ts_max(close, 60) + 1e-6) - 1)",
+      "max_corr": 0.6315,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "distance_from_120d_low",
+      "family": "momentum",
+      "expression": "rank(close / (ts_min(close, 120) + 1e-6) - 1)",
+      "max_corr": 0.7679,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_neutral_1d_return_reversal",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(returns))",
+      "max_corr": 0.6529,
+      "collided_with": "sector_neutral_vwap_position_20d"
+    },
+    {
+      "name": "extreme_down_day_frequency_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(where(returns < -0.02, 1, 0), 60))",
+      "max_corr": 0.8791,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "signed_up_day_count_10d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(sign(returns), 10))",
+      "max_corr": 0.7198,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "intraday_upper_wick_asymmetry_20d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean((high - close) / (high - low + 1e-6) - (close - low) / (high - low + 1e-6), 20))",
+      "max_corr": 0.5847,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "relative_volume_stability_60d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(volume / (ts_mean(volume, 60) + 1e-6), 60))",
+      "max_corr": 0.5651,
+      "collided_with": "return_kurtosis_60d_penalty"
+    },
+    {
+      "name": "volume_level_rank_persistence_120d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_rank(volume, 120))",
+      "max_corr": 0.9326,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "overnight_intraday_vol_ratio_20d",
+      "family": "volatility",
+      "expression": "rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 20) / (ts_std(close / (open + 1e-6) - 1, 20) + 1e-6))",
+      "max_corr": 0.7015,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "up_volume_share_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(where(returns > 0, volume, 0), 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.6138,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_argmin_close_timing_40d",
+      "family": "momentum",
+      "expression": "rank(sector_demean(ts_argmin(close, 40)))",
+      "max_corr": 0.5381,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "vwap_premium_persistence_10d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(close / (vwap + 1e-6) - 1, 10))",
+      "max_corr": 0.708,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "upside_downside_vol_asymmetry_60d",
+      "family": "higher_moments",
+      "expression": "rank(ts_std(max(returns, 0), 60) - ts_std(min(returns, 0), 60))",
+      "max_corr": 0.6444,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "volume_weighted_return_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns * volume, 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.5906,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_demeaned_range_midpoint_60d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean((close - (ts_min(low, 60) + ts_max(high, 60)) / 2) / (ts_max(high, 60) - ts_min(low, 60) + 1e-6)))",
+      "max_corr": 0.5806,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "log_volume_dispersion_60d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_std(log(volume + 1), 60))",
+      "max_corr": 0.4995,
+      "collided_with": "log_volume_dispersion_penalty"
+    },
+    {
+      "name": "efficiency_ratio_20d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 1e-6))",
+      "max_corr": 0.6344,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "intraday_sharpe_120d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(close / (open + 1e-6) - 1, 120) / (ts_std(close / (open + 1e-6) - 1, 120) + 1e-6))",
+      "max_corr": 0.7688,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "overnight_sign_consistency_30d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(sign(open / (delay(close, 1) + 1e-6) - 1), 30))",
+      "max_corr": 0.4575,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_abs_return_volume_corr_60d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_corr(abs(returns), volume, 60)))",
+      "max_corr": 0.5274,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "max_return_reversal_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_max(returns, 5))",
+      "max_corr": 0.5973,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "price_acceleration_5d",
+      "family": "momentum",
+      "expression": "-rank(delta(delta(close, 5), 5) / (close + 1e-6))",
+      "max_corr": 0.5527,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "vwap_volume_corr_20d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(vwap, volume, 20))",
+      "max_corr": 0.487,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "short_long_vol_ratio_5d",
+      "family": "volatility",
+      "expression": "rank(ts_std(returns, 5) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 1.0,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "signed_sharpe_60d",
+      "family": "momentum",
+      "expression": "rank(signed_power(ts_mean(returns, 60) / (ts_std(returns, 60) + 1e-6), 0.5))",
+      "max_corr": 0.6654,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "return_skew_penalty_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 40)) / (ts_std(returns, 40) + 1e-6)) ** 3, 40))",
+      "max_corr": 0.6282,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "volume_change_vol_10d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(volume / (delay(volume, 1) + 1e-6), 10))",
+      "max_corr": 0.494,
+      "collided_with": "log_volume_dispersion_penalty"
+    },
+    {
+      "name": "gap_vs_range_ratio_10d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(abs(open / (delay(close, 1) + 1e-6) - 1), 10) / (ts_mean(high / (low + 1e-6) - 1, 10) + 1e-6))",
+      "max_corr": 0.7287,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upside_share_asymmetry_60d",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(max(returns, 0), 60) / (ts_mean(abs(returns), 60) + 1e-6) - 0.5)",
+      "max_corr": 0.6639,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "downside_semivol_penalty_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(min(returns, 0), 40))",
+      "max_corr": 0.9013,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "intraday_body_cubed_skew_20d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((close - open) / (high - low + 1e-6)) ** 3, 20))",
+      "max_corr": 0.6395,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "momentum_12_1_sector_neutral",
+      "family": "momentum",
+      "expression": "rank(sector_demean(delay(close, 21) / (delay(close, 252) + 1e-6) - 1))",
+      "max_corr": 0.6429,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "skip_window_drift_120d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 120) - ts_sum(returns, 10))",
+      "max_corr": 0.8753,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "overnight_drift_reversal_10d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 10))",
+      "max_corr": 1.0,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "intraday_drift_reversal_10d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(close / (open + 1e-6) - 1, 10))",
+      "max_corr": 0.7593,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "range_weighted_reversal_10d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns, 10) * ts_std(high / (low + 1e-6) - 1, 10))",
+      "max_corr": 0.6741,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "money_flow_close_location_10d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(volume * ((close - low) - (high - close)) / (high - low + 1e-6), 10) / (ts_sum(volume, 10) + 1e-6))",
+      "max_corr": 0.7198,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_timing_spread_30d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_argmax(volume, 30) - ts_argmin(volume, 30))",
+      "max_corr": 0.5015,
+      "collided_with": "adv20_liquidity_trend_20d"
+    },
+    {
+      "name": "price_volume_change_divergence_20d",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(delta(close, 3), delta(volume, 3), 20))",
+      "max_corr": 0.564,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "sector_relative_reversal_5d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_sum(returns, 5)))",
+      "max_corr": 0.7466,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_illiquidity_20d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean(abs(returns) / (volume * close + 1e-6), 20)))",
+      "max_corr": 0.5109,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "sector_relative_volume_surprise_60d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(volume / (ts_mean(volume, 60) + 1e-6)))",
+      "max_corr": 0.6235,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "channel_position_40d",
+      "family": "momentum",
+      "expression": "rank((close - ts_min(low, 40)) / (ts_max(high, 40) - ts_min(low, 40) + 1e-6))",
+      "max_corr": 0.6856,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "regime_gated_trend_20d",
+      "family": "volatility",
+      "expression": "rank(where(ts_std(returns, 20) > ts_std(returns, 120), ts_mean(returns, 20), -ts_mean(returns, 20)))",
+      "max_corr": 1.0,
+      "collided_with": "regime_gated_momentum"
+    },
+    {
+      "name": "intraday_vol_share_120d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_std(close / (open + 1e-6) - 1, 120) / (ts_std(returns, 120) + 1e-6))",
+      "max_corr": 0.7622,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "overnight_vol_share_60d",
+      "family": "volatility",
+      "expression": "rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 60) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.7022,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "extreme_range_midpoint_60d",
+      "family": "higher_moments",
+      "expression": "rank(ts_max(returns, 60) + ts_min(returns, 60))",
+      "max_corr": 0.6003,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "range_volume_corr_60d",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(high / (low + 1e-6) - 1, volume, 60))",
+      "max_corr": 0.6136,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upside_share_40d",
+      "family": "higher_moments",
+      "expression": "rank(ts_sum(where(returns > 0, returns, 0), 40) / (ts_sum(abs(returns), 40) + 1e-6))",
+      "max_corr": 0.5322,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "downside_semivar_share_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns < 0, returns, 0), 60) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.6391,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "vwap_deviation_reversion_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_mean(close / (vwap + 1e-6) - 1, 5))",
+      "max_corr": 0.8811,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "overnight_drift_120d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 120))",
+      "max_corr": 0.5986,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_neutral_intraday_drift_120d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_sum(close / (open + 1e-6) - 1, 120)))",
+      "max_corr": 0.8701,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "volume_weighted_return_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns * volume, 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.5906,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_dispersion_ratio_10d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(log(volume + 1), 10) / (ts_mean(volume, 120) + 1e-6))",
+      "max_corr": 0.686,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "absret_volume_corr_120d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(abs(returns), volume, 120))",
+      "max_corr": 0.6266,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "close_vwap_side_persistence_120d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(sign(close - vwap), 120))",
+      "max_corr": 0.6803,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "idio_vol_120d_penalty",
+      "family": "volatility",
+      "expression": "-rank(ts_std(demean(returns), 120))",
+      "max_corr": 0.8889,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "drawdown_from_120d_high",
+      "family": "reversal",
+      "expression": "rank(close / (ts_max(close, 120) + 1e-6) - 1)",
+      "max_corr": 0.5605,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "overnight_vol_ratio_10d",
+      "family": "volatility",
+      "expression": "rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 10) / (ts_std(returns, 10) + 1e-6))",
+      "max_corr": 0.5348,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upper_wick_pressure_5d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_sum(high - close, 5) / (ts_sum(high - low, 5) + 1e-6))",
+      "max_corr": 0.9176,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "gap_to_range_ratio_20d",
+      "family": "volatility",
+      "expression": "rank(ts_mean(abs(open / (delay(close, 1) + 1e-6) - 1), 20) / (ts_mean(high / (low + 1e-6) - 1, 20) + 1e-6))",
+      "max_corr": 0.7889,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "range_rank_60d",
+      "family": "volatility",
+      "expression": "rank(ts_rank(high - low, 60))",
+      "max_corr": 0.6837,
+      "collided_with": "range_expansion_5d"
+    },
+    {
+      "name": "long_mean_reversion_250d",
+      "family": "reversal",
+      "expression": "-rank(ts_mean(close, 250) / (close + 1e-6) - 1)",
+      "max_corr": 0.8509,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "upper_shadow_vol_gated_5d",
+      "family": "volatility",
+      "expression": "-rank(ts_mean((high - max(open, close)) / (high - low + 1e-6), 5) * where(ts_std(returns, 20) > ts_std(returns, 120), 1, -1))",
+      "max_corr": 0.4204,
+      "collided_with": "return_kurtosis_60d_penalty"
+    },
+    {
+      "name": "sector_demean_drawdown_60d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(close / (ts_max(close, 60) + 1e-6) - 1))",
+      "max_corr": 0.5491,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "momentum_decay_weighted_120d",
+      "family": "momentum",
+      "expression": "rank(decay_linear(returns, 120))",
+      "max_corr": 0.8014,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "momentum_12m_ex_1m",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 250) - ts_sum(returns, 21))",
+      "max_corr": 0.6011,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "momentum_close_argmax_250d",
+      "family": "momentum",
+      "expression": "rank(ts_argmax(close, 250) - ts_argmin(close, 250))",
+      "max_corr": 0.6687,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "reversal_overnight_gap_sum_20d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 20))",
+      "max_corr": 0.7172,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "reversal_sector_neutral_10d",
+      "family": "reversal",
+      "expression": "-rank(sector_demean(ts_sum(returns, 10)))",
+      "max_corr": 0.6179,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "reversal_volume_weighted_return_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns * volume, 5) / (ts_sum(volume, 5) + 1e-6))",
+      "max_corr": 0.8261,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_gap_intensity_60d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_mean(abs(open / (delay(close, 1) + 1e-6) - 1), 60)))",
+      "max_corr": 0.8531,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "intraday_range_body_corr_20d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_corr(high - low, close - open, 20))",
+      "max_corr": 0.5523,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "intraday_open_position_reversal_10d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean((open - low) / (high - low + 1e-6), 10))",
+      "max_corr": 0.7564,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "higher_moments_skew_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 60)) / (ts_std(returns, 60) + 1e-6)) ** 3, 60))",
+      "max_corr": 0.627,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "higher_moments_downside_share_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns < 0, returns, 0), 60) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.6391,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "higher_moments_upside_capture_20d",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(where(returns > 0, returns, 0), 20) / (ts_mean(abs(returns), 20) + 1e-6))",
+      "max_corr": 0.6344,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volatility_range_log_dispersion_60d",
+      "family": "volatility",
+      "expression": "-rank(ts_std(log(high / (low + 1e-6)), 60))",
+      "max_corr": 0.9129,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "volume_liquidity_amihud_trend_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(delta(ts_mean(abs(returns) / (volume * close + 1e-6), 20), 20))",
+      "max_corr": 0.3602,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "volume_liquidity_signed_volume_imbalance_10d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(volume * sign(returns), 10) / (ts_sum(volume, 10) + 1e-6))",
+      "max_corr": 0.7138,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "correlation_range_return_corr_60d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(high / (low + 1e-6) - 1, abs(returns), 60))",
+      "max_corr": 0.5971,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "amihud_rank_reversal_5d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_mean(abs(returns) / (volume * close + 1e-6), 5) - ts_mean(abs(returns) / (volume * close + 1e-6), 120))",
+      "max_corr": 0.5717,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "sector_relative_ts_skew_120d",
+      "family": "higher_moments",
+      "expression": "-rank(sector_demean(ts_mean(((returns - ts_mean(returns, 120)) / (ts_std(returns, 120) + 1e-6)) ** 3, 120)))",
+      "max_corr": 0.6254,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "close_position_momentum_120d",
+      "family": "momentum",
+      "expression": "rank(ts_mean((close - low) / (high - low + 1e-6), 120))",
+      "max_corr": 0.7001,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "vol_regime_range_reversion_40d",
+      "family": "volatility",
+      "expression": "-rank(ts_mean(high - low, 40) / (ts_mean(high - low, 250) + 1e-6))",
+      "max_corr": 0.6515,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "overnight_return_share_60d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 60) / (ts_sum(abs(open / (delay(close, 1) + 1e-6) - 1), 60) + ts_sum(abs(close / (open + 1e-6) - 1), 60) + 1e-6))",
+      "max_corr": 0.6193,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_neutral_volume_clock_20d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_sum(returns * volume, 20) / (ts_sum(volume, 20) + 1e-6)))",
+      "max_corr": 0.5378,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "downside_vol_ratio_persistence_120d",
+      "family": "higher_moments",
+      "expression": "rank(ts_std(where(returns < 0, returns, 0), 120) / (ts_std(where(returns > 0, returns, 0), 120) + 1e-6))",
+      "max_corr": 0.7496,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "vwap_drift_gate_persistence_60d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(delta(vwap, 1) / (delay(vwap, 1) + 1e-6), 60))",
+      "max_corr": 0.7127,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "volume_surprise_reversal_3d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_mean(volume, 3) / (ts_mean(volume, 60) + 1e-6) - 1)",
+      "max_corr": 0.8153,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "range_location_cross_momentum_250d",
+      "family": "momentum",
+      "expression": "rank((close - ts_min(low, 250)) / (ts_max(high, 250) - ts_min(low, 250) + 1e-6))",
+      "max_corr": 0.7206,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "intraday_body_corr_volume_120d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(close / (open + 1e-6) - 1, volume, 120))",
+      "max_corr": 0.6757,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "sector_demean_open_gap_60d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 60)))",
+      "max_corr": 0.6682,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "tail_asymmetry_ts_rank_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_rank(ts_max(returns, 40) / (abs(ts_min(returns, 40)) + 1e-6), 40))",
+      "max_corr": 0.8244,
+      "collided_with": "argmax_return_timing_60d"
+    },
+    {
+      "name": "volume_price_divergence_60d",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(delta(log(volume + 1), 10), delta(close, 10), 60))",
+      "max_corr": 0.6371,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "close_open_skew_asymmetry_60d",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(((close / (open + 1e-6) - 1) - ts_mean(close / (open + 1e-6) - 1, 60)) ** 3, 60) - ts_mean(((open / (delay(close, 1) + 1e-6) - 1) - ts_mean(open / (delay(close, 1) + 1e-6) - 1, 60)) ** 3, 60))",
+      "max_corr": 0.5411,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "sector_relative_close_rank_250d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_rank(close, 250)))",
+      "max_corr": 0.756,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "amihud_regime_switch_60d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_mean(abs(returns) / (volume * close + 1e-6), 60) / (ts_mean(abs(returns) / (volume * close + 1e-6), 250) + 1e-6) - 1)",
+      "max_corr": 0.9888,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "midrange_drift_reversal_5d",
+      "family": "reversal",
+      "expression": "-rank((high + low) / 2 - ts_mean((high + low) / 2, 5))",
+      "max_corr": 0.7508,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "vol_of_vol_10_120_penalty",
+      "family": "volatility",
+      "expression": "-rank(ts_std(ts_std(returns, 10), 120))",
+      "max_corr": 0.9096,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "drawdown_from_60d_high",
+      "family": "reversal",
+      "expression": "-rank((close - ts_max(close, 60)) / (ts_max(close, 60) + 1e-6))",
+      "max_corr": 0.6322,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_timing_argmax_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_argmax(volume, 20))",
+      "max_corr": 0.4261,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "range_to_252d_normalized_short_vol",
+      "family": "volatility",
+      "expression": "rank(ts_mean((high - low) / (close + 1e-6), 250) / (ts_mean((high - low) / (close + 1e-6), 5) + 1e-6))",
+      "max_corr": 0.4909,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "close_location_value_3d_reversal",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean((2 * close - high - low) / (high - low + 1e-6), 3))",
+      "max_corr": 0.7462,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_5d_reversal",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_sum(returns, 5)))",
+      "max_corr": 0.7466,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_weighted_return_20d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns * volume, 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.5906,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "low_volume_correlation_20d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(low, volume, 20))",
+      "max_corr": 0.4733,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "volume_change_volatility_penalty_20d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(delta(log(volume + 1), 1), 20))",
+      "max_corr": 0.7212,
+      "collided_with": "log_volume_dispersion_penalty"
+    },
+    {
+      "name": "sign_persistence_10d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(sign(returns), 10))",
+      "max_corr": 0.7198,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "clipped_return_drift_5d",
+      "family": "momentum",
+      "expression": "rank(ts_mean(clip(returns, -0.03, 0.03), 5))",
+      "max_corr": 0.8813,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "price_range_trend_20d",
+      "family": "volatility",
+      "expression": "rank(ts_max(close, 20) / (ts_min(close, 20) + 1e-6) - 1)",
+      "max_corr": 0.8462,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "decayed_relative_volume_10d",
+      "family": "volume_liquidity",
+      "expression": "rank(decay_linear(volume / (adv20 + 1e-6), 10))",
+      "max_corr": 0.7217,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "intraday_return_autocorr_20d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_corr(close / (open + 1e-6) - 1, delay(close / (open + 1e-6) - 1, 1), 20))",
+      "max_corr": 0.5387,
+      "collided_with": "autocorr_sign_regime"
+    },
+    {
+      "name": "sector_demean_volume_surprise_60d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean(volume, 5) / (ts_mean(volume, 60) + 1e-6)))",
+      "max_corr": 0.5253,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "short_long_abs_return_ratio_5_60",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(abs(returns), 5) / (ts_mean(abs(returns), 60) + 1e-6))",
+      "max_corr": 0.8625,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "realized_skew_proxy_penalty_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(where(returns > ts_std(returns, 40), returns, 0), 40) - ts_mean(where(returns < -ts_std(returns, 40), -returns, 0), 40))",
+      "max_corr": 0.6531,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "weekly_range_position_reversal",
+      "family": "reversal",
+      "expression": "-rank((close - ts_min(low, 5)) / (ts_max(high, 5) - ts_min(low, 5) + 1e-6))",
+      "max_corr": 0.8195,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "adv_normalized_price_level_60d",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(close, adv20, 60))",
+      "max_corr": 0.4276,
+      "collided_with": "vwap_close_correlation_regime_60d"
+    },
+    {
+      "name": "momentum_12m_skip_1m",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 230) - ts_sum(returns, 21))",
+      "max_corr": 0.6362,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "momentum_sector_neutral_60d",
+      "family": "momentum",
+      "expression": "rank(sector_demean(ts_sum(returns, 60)))",
+      "max_corr": 0.7788,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "reversal_demeaned_20d",
+      "family": "reversal",
+      "expression": "-rank(returns - ts_mean(returns, 20))",
+      "max_corr": 0.5794,
+      "collided_with": "sector_neutral_vwap_position_20d"
+    },
+    {
+      "name": "reversal_distance_from_10d_high",
+      "family": "reversal",
+      "expression": "-rank(ts_max(close, 10) / (close + 1e-6) - 1)",
+      "max_corr": 0.79,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "reversal_60d_cumulative",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns, 60))",
+      "max_corr": 0.7108,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "higher_moment_skew_60d_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 60)) / (ts_std(returns, 60) + 1e-6)) ** 3, 60))",
+      "max_corr": 0.627,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "downside_semideviation_40d_penalty",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns < 0, returns, 0), 40))",
+      "max_corr": 0.9013,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "tail_asymmetry_max_min_60d",
+      "family": "higher_moments",
+      "expression": "rank(ts_max(returns, 60) + ts_min(returns, 60))",
+      "max_corr": 0.6003,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "close_location_value_15d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(((close - low) - (high - close)) / (high - low + 1e-6), 15))",
+      "max_corr": 0.6158,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "overnight_gap_drift_5d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(open / (delay(close, 1) + 1e-6) - 1, 5))",
+      "max_corr": 0.6947,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "intraday_range_argmax_10d",
+      "family": "volatility",
+      "expression": "rank(ts_argmax(high - low, 10) - ts_argmin(high - low, 10))",
+      "max_corr": 0.3566,
+      "collided_with": "range_expansion_5d"
+    },
+    {
+      "name": "range_ratio_vol_60d_penalty",
+      "family": "volatility",
+      "expression": "-rank(ts_std(high / (low + 1e-6) - 1, 60))",
+      "max_corr": 0.9127,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "log_adv20_volatility_penalty_60d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(log(adv20 + 1), 60))",
+      "max_corr": 0.4878,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "volume_rank_reversal_60d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_rank(volume, 60))",
+      "max_corr": 0.9784,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "range_volume_correlation_60d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(high - low, volume, 60))",
+      "max_corr": 0.5265,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "decay_weighted_momentum_20d",
+      "family": "momentum",
+      "expression": "rank(decay_linear(returns, 20))",
+      "max_corr": 0.7377,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_relative_price_trend_120d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean(close / (delay(close, 120) + 1e-6) - 1, 5)))",
+      "max_corr": 0.9871,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "volume_volatility_co_move_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_corr(volume, abs(returns), 20))",
+      "max_corr": 0.51,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "sector_demeaned_gap_reversal_10d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_mean(open / (delay(close, 1) + 1e-6) - 1, 10)))",
+      "max_corr": 0.8216,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "momentum_acceleration_10_60d",
+      "family": "momentum",
+      "expression": "rank(ts_mean(returns, 10) - ts_mean(returns, 60))",
+      "max_corr": 0.6115,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "price_path_efficiency_20d",
+      "family": "momentum",
+      "expression": "rank(delta(close, 20) / (ts_sum(abs(delta(close, 1)), 20) + 1e-6))",
+      "max_corr": 0.6367,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "time_series_rank_252d_momentum",
+      "family": "momentum",
+      "expression": "rank(ts_rank(close, 252))",
+      "max_corr": 0.7442,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "drawdown_from_60d_high_reversal",
+      "family": "reversal",
+      "expression": "-rank(close / (ts_max(close, 60) + 1e-6) - 1)",
+      "max_corr": 0.6315,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "return_skew_20d_rank",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 20)) / (ts_std(returns, 20) + 1e-6)) ** 3, 20))",
+      "max_corr": 0.4725,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "downside_vol_share_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns < 0, returns, 0), 60) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.6391,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "upside_minus_downside_mean_40d",
+      "family": "higher_moments",
+      "expression": "rank(ts_mean(where(returns > 0, returns, 0), 40) - ts_mean(where(returns < 0, -returns, 0), 40))",
+      "max_corr": 0.5727,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "signed_return_count_reversal_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(sign(returns), 5))",
+      "max_corr": 0.8865,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "distance_from_10d_low_reversal",
+      "family": "reversal",
+      "expression": "-rank(ts_min(low, 10) / (close + 1e-6) - 1)",
+      "max_corr": 0.6291,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "vwap_open_drift_15d_sector",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean(vwap / (open + 1e-6) - 1, 15)))",
+      "max_corr": 0.6216,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "short_long_vol_ratio_10_60d",
+      "family": "volatility",
+      "expression": "rank(ts_std(returns, 10) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.6856,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "dollar_volume_shock_5d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_mean(volume * close, 5) / (ts_mean(volume * close, 120) + 1e-6))",
+      "max_corr": 0.5941,
+      "collided_with": "adv20_liquidity_trend_20d"
+    },
+    {
+      "name": "volume_up_day_frequency_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(where(volume > delay(volume, 1), 1, 0) * sign(returns), 20))",
+      "max_corr": 0.5948,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "hl_ratio_co_correlation_30d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(high / (low + 1e-6), close / (open + 1e-6), 30))",
+      "max_corr": 0.681,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "return_autocorr_60d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(returns, delay(returns, 1), 60))",
+      "max_corr": 0.8134,
+      "collided_with": "autocorr_sign_regime"
+    },
+    {
+      "name": "volume_price_change_corr_120d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(delta(close, 1), delta(volume, 1), 120))",
+      "max_corr": 0.5934,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_argmax_close_40d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_argmax(close, 40)))",
+      "max_corr": 0.4823,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "range_to_gap_ratio_10d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(high - low, 10) / (ts_mean(abs(open / (delay(close, 1) + 1e-6) - 1), 10) + 1e-6))",
+      "max_corr": 0.6361,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "low_vol_250d_penalty",
+      "family": "volatility",
+      "expression": "-rank(ts_std(returns, 250))",
+      "max_corr": 0.8848,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "close_over_high_mean_20d_reversal",
+      "family": "reversal",
+      "expression": "-rank(ts_mean(close / (high + 1e-6), 20))",
+      "max_corr": 0.8814,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upside_downside_vol_asym_20d",
+      "family": "higher_moments",
+      "expression": "rank(ts_std(max(returns, 0), 20) - ts_std(min(returns, 0), 20))",
+      "max_corr": 0.5533,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "return_skew_proxy_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 60)) / (ts_std(returns, 60) + 1e-6)) ** 3, 60))",
+      "max_corr": 0.627,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "lottery_max_return_penalty_20d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_max(returns, 20) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.5273,
+      "collided_with": "argmax_return_timing_60d"
+    },
+    {
+      "name": "trend_consistency_60d",
+      "family": "momentum",
+      "expression": "rank(ts_mean(sign(returns), 60))",
+      "max_corr": 0.5881,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "price_breakout_proximity_120d",
+      "family": "momentum",
+      "expression": "rank(close / (ts_max(close, 120) + 1e-6))",
+      "max_corr": 0.5605,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "close_location_reversal_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_mean((2 * close - high - low) / (high - low + 1e-6), 5))",
+      "max_corr": 0.909,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "overnight_gap_fade_20d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 20))",
+      "max_corr": 0.7172,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "ts_rank_close_reversal_10d",
+      "family": "reversal",
+      "expression": "-rank(ts_rank(close, 10))",
+      "max_corr": 0.8504,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volatility_regime_persistence_60d",
+      "family": "volatility",
+      "expression": "rank(ts_mean(where(ts_std(returns, 20) > ts_std(returns, 120), 1, 0), 60))",
+      "max_corr": 0.4655,
+      "collided_with": "return_kurtosis_60d_penalty"
+    },
+    {
+      "name": "realized_to_range_ratio_20d",
+      "family": "volatility",
+      "expression": "rank(ts_std(returns, 20) / (ts_mean(high / (low + 1e-6) - 1, 20) + 1e-6))",
+      "max_corr": 0.6521,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "dollar_volume_dispersion_20d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_std(log(volume * close + 1), 20))",
+      "max_corr": 0.9347,
+      "collided_with": "log_volume_dispersion_penalty"
+    },
+    {
+      "name": "money_flow_imbalance_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(sign(returns) * volume * close, 20) / (ts_sum(volume * close, 20) + 1e-6))",
+      "max_corr": 0.6122,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "body_fraction_persistence_5d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(abs(close - open) / (high - low + 1e-6), 5))",
+      "max_corr": 0.4339,
+      "collided_with": "vol_compression_ratio"
+    },
+    {
+      "name": "trend_efficiency_10d",
+      "family": "momentum",
+      "expression": "rank(abs(delta(close, 10)) / (ts_sum(abs(delta(close, 1)), 10) + 1e-6))",
+      "max_corr": 0.4932,
+      "collided_with": "high_low_correlation_regime"
+    },
+    {
+      "name": "volume_range_corr_30d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(volume, high - low, 30))",
+      "max_corr": 0.4954,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "sector_close_location_10d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean((close - low) / (high - low + 1e-6), 10)))",
+      "max_corr": 0.6287,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "sector_gap_volatility_10d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_std(open / (delay(close, 1) + 1e-6) - 1, 10)))",
+      "max_corr": 0.778,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "upper_wick_persistence_10d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean((high - close) / (high - low + 1e-6), 10))",
+      "max_corr": 0.7154,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "recent_low_timing_20d",
+      "family": "reversal",
+      "expression": "-rank(ts_argmin(close, 20))",
+      "max_corr": 0.5437,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "gap_vol_to_return_vol_120d",
+      "family": "volatility",
+      "expression": "rank(ts_std(open / (delay(close, 1) + 1e-6) - 1, 20) / (ts_std(returns, 120) + 1e-6))",
+      "max_corr": 0.7166,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "momentum_12m_skip_1m",
+      "family": "momentum",
+      "expression": "rank(delay(close, 21) / (delay(close, 252) + 1e-6) - 1)",
+      "max_corr": 0.5723,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "momentum_6m_sharpe",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 126) / (ts_std(returns, 126) + 1e-6))",
+      "max_corr": 0.8769,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "proximity_52w_high",
+      "family": "momentum",
+      "expression": "rank(close / (ts_max(high, 252) + 1e-6))",
+      "max_corr": 0.5682,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "reversal_sector_20d",
+      "family": "reversal",
+      "expression": "-rank(sector_demean(ts_sum(returns, 20)))",
+      "max_corr": 0.5718,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "reversal_2d_volume_gated",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns, 2) * where(volume > ts_mean(volume, 20), 1, 0.5))",
+      "max_corr": 0.6067,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "reversal_argmax_close_sector_60d",
+      "family": "reversal",
+      "expression": "-rank(sector_demean(ts_argmax(close, 60)))",
+      "max_corr": 0.6082,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "higher_moment_skew_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(((returns - ts_mean(returns, 60)) / (ts_std(returns, 60) + 1e-6)) ** 3, 60))",
+      "max_corr": 0.627,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "downside_upside_vol_ratio_60d",
+      "family": "higher_moments",
+      "expression": "rank(ts_std(where(returns < 0, returns, 0), 60) / (ts_std(where(returns > 0, returns, 0), 60) + 1e-6))",
+      "max_corr": 0.6309,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "upside_energy_share_40d",
+      "family": "higher_moments",
+      "expression": "rank(ts_sum(where(returns > 0, returns ** 2, 0), 40) / (ts_sum(returns ** 2, 40) + 1e-6))",
+      "max_corr": 0.6547,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "tail_event_size_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_max(abs(returns), 60) / (ts_std(returns, 60) + 1e-6))",
+      "max_corr": 0.58,
+      "collided_with": "return_kurtosis_60d_penalty"
+    },
+    {
+      "name": "gap_to_range_ratio_15d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean(abs(open - delay(close, 1)) / (high - low + 1e-6), 15))",
+      "max_corr": 0.7763,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "close_vwap_deviation_5d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(close / (vwap + 1e-6) - 1, 5))",
+      "max_corr": 0.8811,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "signed_volume_pressure_10d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_mean(sign(returns) * volume, 10) / (ts_mean(volume, 60) + 1e-6))",
+      "max_corr": 0.715,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "dollar_volume_rank_60d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_rank(volume * close, 60))",
+      "max_corr": 0.8304,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "volume_absret_corr_120d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(volume, abs(returns), 120))",
+      "max_corr": 0.6266,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "high_low_change_corr_90d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(delta(high, 1), delta(low, 1), 90))",
+      "max_corr": 0.7405,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "range_return_corr_30d",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(high / (low + 1e-6) - 1, abs(returns), 30))",
+      "max_corr": 0.467,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "momentum_12m_skip_1m",
+      "family": "momentum",
+      "expression": "rank(delay(close, 21) / (delay(close, 252) + 1e-6) - 1)",
+      "max_corr": 0.5723,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "momentum_52w_high_proximity",
+      "family": "momentum",
+      "expression": "rank(close / (ts_max(high, 252) + 1e-6))",
+      "max_corr": 0.5682,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "reversal_overnight_gap_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 5))",
+      "max_corr": 0.6947,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "reversal_zscore_close_20d",
+      "family": "reversal",
+      "expression": "-rank((close - ts_mean(close, 20)) / (ts_std(close, 20) + 1e-6))",
+      "max_corr": 0.8084,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "reversal_volume_weighted_return_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(returns * volume, 5) / (ts_sum(volume, 5) + 1e-6))",
+      "max_corr": 0.8261,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "momentum_decay_linear_40d",
+      "family": "momentum",
+      "expression": "rank(decay_linear(returns, 40))",
+      "max_corr": 0.6313,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "momentum_clipped_10d",
+      "family": "momentum",
+      "expression": "rank(clip(ts_sum(returns, 10), -0.1, 0.1))",
+      "max_corr": 0.703,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "higher_moment_vol_ratio_20_250",
+      "family": "higher_moments",
+      "expression": "rank(ts_std(returns, 20) / (ts_std(returns, 250) + 1e-6))",
+      "max_corr": 0.5448,
+      "collided_with": "return_kurtosis_60d_penalty"
+    },
+    {
+      "name": "volume_clock_turnover_shock_5d",
+      "family": "volume_liquidity",
+      "expression": "-rank(ts_sum(volume, 5) / (ts_sum(volume, 60) + 1e-6))",
+      "max_corr": 0.7345,
+      "collided_with": "volume_clock_abnormal"
+    },
+    {
+      "name": "volume_peak_timing_30d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_argmax(volume, 30))",
+      "max_corr": 0.4283,
+      "collided_with": "adv20_liquidity_trend_20d"
+    },
+    {
+      "name": "liquidity_adjusted_momentum_60d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(returns, 60) * log(adv20 + 1))",
+      "max_corr": 0.7124,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sector_relative_amihud_20d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_mean(abs(returns) / (volume * close + 1e-6), 20)))",
+      "max_corr": 0.5109,
+      "collided_with": "amihud_illiquidity_premium"
+    },
+    {
+      "name": "sector_relative_momentum_20d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_sum(returns, 20)))",
+      "max_corr": 0.5718,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "intraday_upper_vs_gap_shadow_10d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_mean(high / (open + 1e-6) - 1, 10) - ts_mean(open / (low + 1e-6) - 1, 10))",
+      "max_corr": 0.7304,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "intraday_close_location_3d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_mean((close - low) / (high - low + 1e-6), 3))",
+      "max_corr": 0.7462,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "correlation_volume_change_return_30d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(delta(volume, 1) / (delay(volume, 1) + 1e-6), returns, 30))",
+      "max_corr": 0.7095,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "correlation_low_volume_30d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(low, volume, 30))",
+      "max_corr": 0.4796,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "reversal_tail_rank_126d",
+      "family": "reversal",
+      "expression": "-rank(ts_rank(abs(returns), 126))",
+      "max_corr": 0.8847,
+      "collided_with": "amihud_zscore_shock_10d"
+    },
+    {
+      "name": "skip_month_momentum_12_1",
+      "family": "momentum",
+      "expression": "rank(ts_sum(returns, 230) - ts_sum(returns, 20))",
+      "max_corr": 0.6394,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "sign_count_momentum_60d",
+      "family": "momentum",
+      "expression": "rank(ts_sum(sign(returns), 60))",
+      "max_corr": 0.5881,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "high_proximity_momentum_60d",
+      "family": "momentum",
+      "expression": "rank(close / (ts_max(close, 60) + 1e-6))",
+      "max_corr": 0.6315,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "overnight_gap_reversal_5d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(open / (delay(close, 1) + 1e-6) - 1, 5))",
+      "max_corr": 0.6947,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "shock_day_reversal_20d",
+      "family": "reversal",
+      "expression": "-rank(ts_sum(where(abs(returns) > 2 * ts_std(returns, 60), returns, 0), 20))",
+      "max_corr": 0.5818,
+      "collided_with": "argmax_return_timing_60d"
+    },
+    {
+      "name": "range_position_reversal_60d",
+      "family": "reversal",
+      "expression": "-rank((close - ts_min(low, 60)) / (ts_max(high, 60) - ts_min(low, 60) + 1e-6))",
+      "max_corr": 0.6233,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "downside_volatility_share_40d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_std(where(returns < 0, returns, 0), 40) / (ts_std(returns, 40) + 1e-6))",
+      "max_corr": 0.7149,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "upside_downside_mean_asymmetry_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_mean(where(returns > 0, returns, 0), 60) - ts_mean(where(returns < 0, -returns, 0), 60))",
+      "max_corr": 0.7108,
+      "collided_with": "sector_relative_semiannual_momentum"
+    },
+    {
+      "name": "extremal_return_asymmetry_60d",
+      "family": "higher_moments",
+      "expression": "-rank(ts_max(returns, 60) + ts_min(returns, 60))",
+      "max_corr": 0.6003,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "volatility_of_volatility_20_60",
+      "family": "volatility",
+      "expression": "-rank(ts_std(ts_std(returns, 20), 60))",
+      "max_corr": 0.8983,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "sector_relative_overnight_gap_20d",
+      "family": "sector_relative",
+      "expression": "rank(sector_demean(ts_mean(open / (delay(close, 1) + 1e-6) - 1, 20)))",
+      "max_corr": 0.5584,
+      "collided_with": "overnight_gap_reversal"
+    },
+    {
+      "name": "sector_relative_range_level_20d",
+      "family": "sector_relative",
+      "expression": "-rank(sector_demean(ts_mean(high - low, 20) / (close + 1e-6)))",
+      "max_corr": 0.8505,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "up_volume_share_20d",
+      "family": "volume_liquidity",
+      "expression": "rank(ts_sum(where(returns > 0, volume, 0), 20) / (ts_sum(volume, 20) + 1e-6))",
+      "max_corr": 0.6138,
+      "collided_with": "intraday_body_momentum"
+    },
+    {
+      "name": "volume_return_magnitude_corr_40d",
+      "family": "correlation_structure",
+      "expression": "-rank(ts_corr(volume, abs(returns), 40))",
+      "max_corr": 0.6434,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "range_volume_corr_20d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(high / (low + 1e-6) - 1, volume, 20))",
+      "max_corr": 0.4977,
+      "collided_with": "vol_of_vol_penalty"
+    },
+    {
+      "name": "price_volume_change_corr_40d",
+      "family": "correlation_structure",
+      "expression": "rank(ts_corr(delta(close, 1), delta(volume, 1), 40))",
+      "max_corr": 0.8117,
+      "collided_with": "high_volume_correlation_breakdown"
+    },
+    {
+      "name": "body_dispersion_intraday_20d",
+      "family": "intraday_microstructure",
+      "expression": "-rank(ts_std((close - open) / (high - low + 1e-6), 20))",
+      "max_corr": 0.6229,
+      "collided_with": "closing_location_instability_30d"
+    },
+    {
+      "name": "overnight_gap_sign_count_20d",
+      "family": "intraday_microstructure",
+      "expression": "rank(ts_sum(sign(open / (delay(close, 1) + 1e-6) - 1), 20))",
+      "max_corr": 0.5328,
+      "collided_with": "overnight_gap_reversal"
+    }
+  ],
+  "failed_syntax": [
+    {
+      "name": "intraday_reversal_vs_open",
+      "expression": "-rank(delay((close - open) / (open + 1e-6), 0) * 0 + ts_mean((close - open) / (open + 1e-6), 3))",
+      "error": "window 0.0 out of range [1, 252]"
+    }
+  ],
+  "total_trials": 468,
+  "usage": [
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 148,
+      "output_tokens": 3747,
+      "cache_read": 0
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 1412,
+      "output_tokens": 4131,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 1683,
+      "output_tokens": 2420,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 1891,
+      "output_tokens": 4076,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 1758,
+      "output_tokens": 3695,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 1758,
+      "output_tokens": 4010,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 1980,
+      "output_tokens": 2526,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2173,
+      "output_tokens": 5228,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2165,
+      "output_tokens": 3985,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2279,
+      "output_tokens": 5671,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2227,
+      "output_tokens": 4162,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2334,
+      "output_tokens": 3900,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2207,
+      "output_tokens": 5907,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2357,
+      "output_tokens": 4629,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2362,
+      "output_tokens": 4229,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2342,
+      "output_tokens": 6022,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2436,
+      "output_tokens": 2604,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2619,
+      "output_tokens": 3694,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2416,
+      "output_tokens": 3483,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2338,
+      "output_tokens": 4801,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2390,
+      "output_tokens": 6271,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2413,
+      "output_tokens": 3596,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2445,
+      "output_tokens": 4371,
+      "cache_read": 1471
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2371,
+      "output_tokens": 4233,
+      "cache_read": 1471
+    }
+  ],
+  "acceptance_rate": 0.0812
+}
