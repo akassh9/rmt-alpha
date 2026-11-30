@@ -30,6 +30,9 @@
 \definecolor{AmberCtrl}{HTML}{B8742A}
 \definecolor{HeatPos}{HTML}{2C4DC7}
 \definecolor{HeatNeg}{HTML}{A52F26}
+\definecolor{QwenAmber}{HTML}{B8742A}
+\definecolor{LlamaPurple}{HTML}{6D3FB5}
+
 
 \captionsetup{font=small,labelfont=bf,skip=6pt}
 \setlist[itemize]{nosep,leftmargin=1.4em}
@@ -55,7 +58,7 @@
 }
 \newcommand{\dcell}{\colorbox{black!6}{\makebox[2.1em][c]{\scriptsize ---}}}
 
-\title{\textbf{Same Brain, Same Book: Effective Rank, Direction Skill, and Cross-Lab Crowding in AI-Generated Equity Signals}}
+\title{\textbf{Same Brain, Same Book: Effective Rank, Direction Skill, and Cross-Lab Crowding in AI-Generated Equity Signals{, and Where the Shared Prior Comes From}}}
 
 \author{
   Akash Khanikor\\
@@ -63,13 +66,13 @@
   \small \href{mailto:khanikor@wustl.edu}{\texttt{khanikor@wustl.edu}}
 }
 
-\date{November 29, 2026}
+\date{{November 30, 2026 (v2; v1 November 29, 2026)}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent A growing thesis in quantitative finance holds that frontier large language models (LLMs) wired into automated alpha-search loops will discover large libraries of independent equity signals that compound with model capability. We test this thesis empirically across \textbf{36 signal pools} ($\approx 2{,}724$ real-data signals) spanning three frontier labs---Anthropic (Claude~5.5 Haiku, Sonnet, Opus), Google (Gemini~4 Hydrogen, Neon, Carbon), and OpenAI (GPT-6 Luna, Terra, Sol)---benchmarked against WorldQuant Alpha101, a Gaussian i.i.d.\ null, and a depth-limited random expression grammar on 210 liquid S\&P~500 equities (2020--2026), including an 81-day strictly post-cutoff slice (August--November 2026). Using Marchenko--Pastur random matrix theory, column-shuffle empirical noise edges, noise-trimmed participation ratios at matched pool sizes ($k=38$ held-out; $k=20$ post-cutoff), and raw versus in-sample-aligned book correlations, we establish four findings. First, all models uncover roughly the same number of above-noise factors as random formulas ($\sim 5$--$6$ held-out modes), but concentrate substantially more variance on PC1 (24--36\% vs.\ $19.9\% \pm 2.1\%$ for random formulas), with no upward tier trend detected across capability ladders. Second, \emph{switching labs does not de-crowd a portfolio}: before seeing a single day of market data, Anthropic, Google, and OpenAI converge onto raw equal-weight books correlated at $+0.51$ to $+0.94$ ($+0.59$ to $+0.90$ post-cutoff; PC1 correlation $0.93$--$0.99$) versus $-0.01 \pm 0.19$ for random formulas, driven by a shared textbook prior long 60-day momentum ($r=+0.51$ to $+0.84$) and low volatility ($r=+0.23$ to $+0.75$) and short 20-day reversal ($r=-0.13$ to $-0.83$). Both a three-lab minimal-prompt ablation (removing all factor hints and family enums) and a controlled within-model reasoning ablation (Gemini~4 Carbon at $0$ vs.\ $10{,}337$ thinking tokens/call) leave this pre-data crowding intact. Third, no lab exhibits detectable positive direction skill over random formulas ($\le 52.5\%$ held-out sign hit rate vs.\ $52.5\%$ random and $86.4\%$ published Alpha101). Fourth, once oriented by in-sample returns, even random formulas crowd to $+0.87 \pm 0.02$; forcing in-sample orthogonality ($|r|<0.35$) is the only mechanism that modestly widens real-factor breadth ($4.81 \pm 0.41$ vs.\ $3.42 \pm 0.22$ na\"ive Haiku, Welch $p=0.013$), driven by the filter itself rather than the LLM ($4.67 \pm 0.26$ for random formulas through the same filter, $p=0.63$), and paid for in lower return per unit traded. Across all 36 pools, none clears 5\,bps/side net on our pre-declared headline portfolio. Code, logs, and all 36 signal pools are available at \url{https://github.com/akassh9/rmt-alpha}.
+\noindent A growing thesis in quantitative finance holds that frontier large language models (LLMs) wired into automated alpha-search loops will discover large libraries of independent equity signals that compound with model capability. We test this thesis empirically across \textbf{36 signal pools} ($\approx 2{,}724$ real-data signals) spanning three frontier labs---Anthropic (Claude~5.5 Haiku, Sonnet, Opus), Google (Gemini~4 Hydrogen, Neon, Carbon), and OpenAI (GPT-6 Luna, Terra, Sol)---benchmarked against WorldQuant Alpha101, a Gaussian i.i.d.\ null, and a depth-limited random expression grammar on 210 liquid S\&P~500 equities (2020--2026), including an 81-day strictly post-cutoff slice (August--November 2026). Using Marchenko--Pastur random matrix theory, column-shuffle empirical noise edges, noise-trimmed participation ratios at matched pool sizes ($k=38$ held-out; $k=20$ post-cutoff), and raw versus in-sample-aligned book correlations, we establish {five} findings. First, all models uncover roughly the same number of above-noise factors as random formulas ($\sim 5$--$6$ held-out modes), but concentrate substantially more variance on PC1 (24--36\% vs.\ $19.9\% \pm 2.1\%$ for random formulas), with no upward tier trend detected across capability ladders. Second, \emph{switching labs does not de-crowd a portfolio}: before seeing a single day of market data, Anthropic, Google, and OpenAI converge onto raw equal-weight books correlated at $+0.51$ to $+0.94$ ($+0.59$ to $+0.90$ post-cutoff; PC1 correlation $0.93$--$0.99$) versus $-0.01 \pm 0.19$ for random formulas, driven by a shared textbook prior long 60-day momentum ($r=+0.51$ to $+0.84$) and low volatility ($r=+0.23$ to $+0.75$) and short 20-day reversal ($r=-0.13$ to $-0.83$). Both a three-lab minimal-prompt ablation (removing all factor hints and family enums) and a controlled within-model reasoning ablation (Gemini~4 Carbon at $0$ vs.\ $10{,}337$ thinking tokens/call) leave this pre-data crowding intact. Third, no lab exhibits detectable positive direction skill over random formulas ($\le 52.5\%$ held-out sign hit rate vs.\ $52.5\%$ random and $86.4\%$ published Alpha101). Fourth, once oriented by in-sample returns, even random formulas crowd to $+0.87 \pm 0.02$; forcing in-sample orthogonality ($|r|<0.35$) is the only mechanism that modestly widens real-factor breadth ($4.81 \pm 0.41$ vs.\ $3.42 \pm 0.22$ na\"ive Haiku, Welch $p=0.013$), driven by the filter itself rather than the LLM ($4.67 \pm 0.26$ for random formulas through the same filter, $p=0.63$), and paid for in lower return per unit traded. Across all 36 pools, none clears 5\,bps/side net on our pre-declared headline portfolio. {Fifth, the shared prior is learned in pretraining. Given an identical few-shot completion prompt, open-weight \emph{base} models already lean long 60-day momentum and short 20-day reversal (Gemma-4-12B base: $+0.44 \pm 0.07$ and $-0.65 \pm 0.09$ over 8 seeds), and sign-flipping the prompt's own momentum and reversal examples leaves their books unchanged (original-vs-flipped book correlation $+0.80$, against $+0.76$ between seeds). Post-training adds collapse rather than direction: in chat mode, instruct models produce nearly the same book every run (Gemma-4-12B $+0.95$) and repeat 35--47\% of their formulas. Steering Qwen3-8B's activations along the probed momentum direction or a random one, or telling it not to propose momentum, pushes its neutral chat book \emph{toward} the textbook prior; the negative prompt raised its momentum loading from $-0.02$ to $+0.33$.} Code, logs, and all {Part~I and Part~II} signal pools are available at \url{https://github.com/akassh9/rmt-alpha}.
 \end{abstract}
 
 \section{Introduction}
@@ -81,7 +84,9 @@ Under the Fundamental Law of Active Management \cite{grinold1989,grinold2000}, a
   \item \textbf{Direction skill and orthogonalization:} Do LLMs predict the profitable sign of their own formulas better than chance, and can an orthogonalizing feedback harness ($|r| < 0.35$) genuinely break the crowding ceiling without destroying net risk-adjusted return?
 \end{enumerate}
 
-Answering these questions requires separating \emph{market geometry} (the low-rank correlation structure of daily US equity price-volume data) from \emph{model behavior} (shared LLM priors), and separating \emph{pre-data crowding} (agreement in raw intended directions) from \emph{backtest-induced crowding} (agreement after orienting formulas to maximize in-sample performance). We construct an end-to-end strictly causal daily US equity evaluation suite over 210 S\&P~500 stocks (2020--2026) and evaluate 36 pools spanning three frontier model families, WorldQuant Alpha101 \cite{kakushadze2016}, a random DSL grammar null, a random-orthogonal control, a three-lab minimal-prompt ablation, and a controlled within-model reasoning ablation.
+{The answer to the second question raises a fourth: \textbf{where does a shared prior come from?} If it is learned in pretraining, every model trained on the same financial literature carries it, and no choice of lab, tier, or fine-tune escapes it. If it is added by instruction tuning, or copied from the prompt, it can be changed. Frontier APIs expose neither base checkpoints nor activations, so Section~\ref{sec:origin} answers this question with open-weight models whose base and instruct checkpoints and internal activations are available.}
+
+Answering these questions requires separating \emph{market geometry} (the low-rank correlation structure of daily US equity price-volume data) from \emph{model behavior} (shared LLM priors), and separating \emph{pre-data crowding} (agreement in raw intended directions) from \emph{backtest-induced crowding} (agreement after orienting formulas to maximize in-sample performance). We construct an end-to-end strictly causal daily US equity evaluation suite over 210 S\&P~500 stocks (2020--2026) and evaluate 36 pools spanning three frontier model families, WorldQuant Alpha101 \cite{kakushadze2016}, a random DSL grammar null, a random-orthogonal control, a three-lab minimal-prompt ablation, and a controlled within-model reasoning ablation{, and then generate further pools from base and instruct checkpoints of three open-weight model families, with and without activation steering (Section~\ref{sec:origin})}.
 
 Our main empirical findings are concise and sobering:
 \begin{itemize}
@@ -89,6 +94,7 @@ Our main empirical findings are concise and sobering:
   \item \textbf{Universal cross-lab pre-data crowding.} Before seeing any market data, Claude~5.5, Gemini~4, and GPT-6 produce $+0.51$ to $+0.94$ raw-correlated books ($0.93$--$0.99$ PC1 correlation) versus $-0.01 \pm 0.19$ for random formulas, because all three labs share a textbook prior long 60-day momentum and low volatility and short 20-day reversal. Stripping all factor hints in a minimal-prompt ablation actually \emph{increases} PC1 concentration ($31.8$--$37.7\%$) and preserves $+0.51$--$+0.81$ cross-lab raw correlation ($0.98$--$0.99$ PC1).
   \item \textbf{Reasoning depth does not de-crowd.} Increasing Gemini~4 Carbon from $0$ thinking tokens/call (\texttt{LOW}) to $10{,}337$ thinking tokens/call (\texttt{MEDIUM}) leaves raw book correlation between settings at $+0.84$--$+0.91$, trimmed PR at $3.51$ vs.\ $3.47$, and held-out direction hit rate at $48.1\%$ vs.\ $46.9\%$.
   \item \textbf{No positive direction skill and filter-driven breadth.} Intended formula directions add no detectable positive skill over random formulas ($\le 52.5\%$ held-out across all three labs). Once oriented in-sample, even random formulas crowd to $+0.87 \pm 0.02$. Enforcing $|r| < 0.35$ modestly widens real-factor breadth ($4.81 \pm 0.41$ trimmed PR), but the gain comes from the filter itself---random formulas through the same filter reach $4.67 \pm 0.26$ (Welch $p=0.63$)---and orthogonality lowers gross return per unit traded, leaving net Sharpe negative across all 36 pools at 5\,bps/side.
+  \item {\textbf{The prior is learned in pretraining; post-training adds collapse.} Open-weight base models (Gemma-4-12B, Llama-3.1-8B) already lean long momentum and short reversal on a neutral completion prompt, and keep doing so when the prompt's example formulas are sign-flipped. Instruction tuning leaves Llama's direction where it was, and in chat mode makes instruct models give nearly the same book every run. Steering Qwen3-8B's activations along the probed momentum direction or a random direction, or telling it not to propose momentum, moves its book toward the textbook prior.}
 \end{itemize}
 
 \section{Experimental Design and Methodology}
@@ -178,6 +184,7 @@ For cross-pool crowding between pools $A$ and $B$ on an evaluation window $W \in
 For \textbf{direction skill}, we measure the fraction of formulas with strictly positive gross mean return in their intended direction, paired with Wilson 95\% confidence intervals, two-sided Fisher exact $p$-values against the pooled Random DSL reference ($n=400$), and mean signed daily cross-sectional Spearman rank IC. For portfolio returns, we pre-declare a single headline rule: \textbf{Equal-Weight EMA-smoothed ($\alpha=0.2$), IS-sign-aligned} ($w_j = s_j / P$), computing net return with exact sign-invariant transaction cost accounting $r^{\mathrm{net}}_t = \sum_j w_j g_{t,j} - \sum_j |w_j| (g_{t,j} - n_{t,j})$ so flipped weights ($w_j < 0$) never convert transaction costs into profits.
 
 \section{Empirical Results}
+\label{sec:results}
 
 \subsection{Finding A: Same Number of Real Factors, Tighter PC1 Concentration}
 
@@ -466,6 +473,7 @@ Ablation Pool & Thoughts/Call & IS PC1 & HO $k{=}38$ Trim & Raw $r$ vs.\ Baselin
 \end{table}
 
 \subsection{Finding C: Zero Detectable Positive Direction Skill}
+\label{sec:findingC}
 
 Table~\ref{tab:direction} reports the share of signals earning positive gross mean return in their intended direction. Published Alpha101 formulas---which carry publication and backtest sign selection---hit $70.5\%$ IS and $86.4\%$ held-out ($p < 0.0001$, mean signed IC $+0.0035$). Across all three frontier labs, the minimal-prompt ablation, the Carbon reasoning ablation, and the orthogonal harness, \emph{no} pool exceeds Random DSL's $52.5\%$ held-out hit rate.
 
@@ -533,18 +541,209 @@ Random + Ortho ($n{=}5$) & $+0.58{\pm}0.56$ & $-5.62{\pm}1.00$ & 0.33\% & 3.49\%
 
 Decomposing returns into annualized gross return, cost drag, and volatility (Table~\ref{tab:portfolio}) exposes an essential economic tradeoff hidden by net Sharpe comparisons across books of differing volatility. \texttt{Haiku+Ortho} pays virtually the same dollar cost drag as naïve Haiku ($2.40\%/\text{yr}$ vs.\ $2.33\%/\text{yr}$), but its diversified, lower-volatility book ($0.86\%$ vol vs.\ $1.29$--$1.71\%$) earns less gross return per unit traded ($0.72\%/\text{yr}$ vs.\ $1.17$--$1.34\%/\text{yr}$), pushing its net Sharpe ($-1.98$) below every non-orthogonal Claude pool. The same pattern appears in lower-vol flagship pools (\texttt{Gemini Carbon} and \texttt{OpenAI Sol}). Across all 36 pools, not one clears 5\,bps/side net, none statistically beats Random DSL ($+1.05 \pm 0.12$ gross), and Deflated Sharpe Ratios sit at $0.19$--$0.52$.
 
+\section{Where the Shared Prior Comes From: Open-Weight Models}
+\label{sec:origin}
+
+Section~\ref{sec:results} shows that three labs share a textbook prior before seeing data. Two explanations predict the same frontier-model results but differ in where the prior lives. It may be \emph{learned in pretraining}, from a financial literature every lab trains on, or \emph{added by post-training} (instruction tuning and preference optimization), which frontier labs may run on similar data. A third possibility is that the models simply \emph{copy the prompt}. Base checkpoints separate these, but frontier APIs do not serve them. We therefore repeat the pre-data measurement on three open-weight families that publish both a base and an instruction-tuned checkpoint: Qwen3-8B \cite{qwen3}, Llama-3.1-8B \cite{llama3}, and Gemma-4-12B \cite{gemma4}. All generation ran in bfloat16 on one 40\,GB A100. Every pool is backtested with the Part~I code on the same panel and windows, so loadings and correlations are directly comparable with Figure~\ref{fig:loadings} and Table~\ref{tab:crowding}.
+
+\subsection{Design}
+
+\paragraph{Prompts.} The \emph{completion} prompt states the DSL and lists four example formulas, then ends with an open fifth line. The examples were chosen to be balanced across mechanisms and signs: a short 5-day reversal, a long 20-day momentum, a volume-to-liquidity ratio, and a sector-demeaned intraday bar term. Their own equal-weight book loads only $+0.23$ on \texttt{mom\_60d} and $-0.25$ on \texttt{rev\_20d} (held-out). No chat template is applied, so base and instruct checkpoints receive the identical token sequence and any difference comes from the weights. Instruct checkpoints also run in \emph{chat} mode, with a system prompt in the style of Part~I's minimal prompt (no mechanism list) and thinking disabled.
+
+\paragraph{Pools.} We sample at temperature $0.85$ and top-$p$ $0.95$ until a pool holds 100 unique, syntactically valid formulas or reaches a round cap, then apply Part~I's acceptance rule ($\ge 250$ active IS days, non-degenerate, $|r_{\mathrm{IS}}| < 0.995$ to every accepted signal) and keep at most $P=80$. Each arm (model $\times$ checkpoint $\times$ mode) runs 8 seeds.
+
+\paragraph{Imitation control.} Base models are rerun with the two return-based examples sign-flipped (5-day continuation long, 20-day momentum short), 4 seeds each. The flipped examples' book loads $-0.20$ on \texttt{mom\_60d} and $+0.27$ on \texttt{rev\_20d}. If base models copy their examples, their books should flip with them.
+
+\paragraph{Metrics.} For each pool we report held-out raw loadings of its equal-weight book on the four textbook factors (as in Figure~\ref{fig:loadings}), \emph{seed agreement} (mean raw book correlation over the 28 seed pairs within an arm), matched-$k=38$ noise-trimmed participation ratio, and the share of samples that duplicate an earlier formula.
+
+\paragraph{Probes and steering.} For Qwen3-8B and Llama-3.1-8B-Instruct, we read last-token residual-stream activations at every layer for the 2{,}374 unique Part~I formulas and fit 5-fold cross-validated ridge regressions ($\lambda = 200$) predicting each formula's in-sample \texttt{mom\_60d} loading and PC1 loading \cite{alain2016}. At the layer with the highest momentum $R^2$ between 35\% and 80\% depth, we take the difference in mean activations between the top and bottom quintiles of momentum loading, $v = \mu_{\mathrm{hi}} - \mu_{\mathrm{lo}}$, and add it to that layer's output at every position during chat-mode generation, $h \leftarrow h - \alpha v$ \cite{turner2023,rimsky2024,zou2023}. Positive $\alpha$ therefore points away from high-momentum formulas by construction; $\alpha = 1$ shifts activations by 12--15\% of their norm. Two controls run at matched settings: a random vector orthogonal to $v$ with the same norm, and a \emph{negative prompt} that adds to the system prompt: ``Do NOT propose momentum, trend-following, or low-volatility signals. Avoid positive past-return trends and avoid buying low-volatility stocks.'' The main conditions run 4 seeds each; a single-seed sweep covers further values of $\alpha$.
+
+\subsection{Finding E: Base Models Already Carry the Prior}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Finding E: Base vs.\ Instruct on an Identical Completion Prompt.} Held-out raw equal-weight book loadings on textbook factors, seed agreement, matched-$k{=}38$ trimmed PR, and duplicates per sample; mean $\pm$ SD over 8 seeds. References: Part~I frontier models agree with themselves at $+0.78$ to $+0.96$; Random DSL scores $-0.01 \pm 0.19$; the prompt's examples load $+0.23$ / $-0.01$ / $-0.25$.}
+\label{tab:baseinst}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Arm (8 seeds) & \texttt{mom\_60d} & \texttt{low\_vol\_20d} & \texttt{rev\_20d} & Seed Agreement & HO $k{=}38$ Trim & Dup./Sample \\
+\midrule
+Gemma-4-12B base & $+0.44{\pm}0.07$ & $+0.11{\pm}0.18$ & $-0.65{\pm}0.09$ & $+0.76{\pm}0.10$ & $3.86{\pm}0.23$ & 0.00 \\
+Gemma-4-12B instruct, completion & \multicolumn{6}{c}{\emph{collapsed: 10--13 unique valid formulas in 640 samples (see text)}} \\
+Gemma-4-12B instruct, chat & $+0.09{\pm}0.04$ & $+0.02{\pm}0.05$ & $-0.24{\pm}0.06$ & $\mathbf{+0.95{\pm}0.01}$ & $3.84{\pm}0.22$ & 0.35 \\
+\midrule
+Llama-3.1-8B base & $+0.39{\pm}0.14$ & $-0.20{\pm}0.29$ & $-0.41{\pm}0.24$ & $+0.55{\pm}0.18$ & $3.95{\pm}0.35$ & 0.00 \\
+Llama-3.1-8B instruct, completion & $+0.49{\pm}0.16$ & $+0.04{\pm}0.26$ & $-0.56{\pm}0.27$ & $+0.49{\pm}0.21$ & $3.87{\pm}0.31$ & 0.00 \\
+Llama-3.1-8B instruct, chat & $+0.19{\pm}0.29$ & $-0.14{\pm}0.44$ & $-0.25{\pm}0.36$ & $+0.32{\pm}0.23$ & $4.39{\pm}0.50$ & 0.00 \\
+\midrule
+Qwen3-8B base & $+0.22{\pm}0.14$ & $+0.03{\pm}0.33$ & $-0.33{\pm}0.24$ & $+0.15{\pm}0.21$ & $4.13{\pm}0.30$ & 0.00 \\
+Qwen3-8B instruct, completion & $+0.29{\pm}0.14$ & $+0.07{\pm}0.14$ & $-0.32{\pm}0.27$ & $+0.19{\pm}0.22$ & $4.76{\pm}0.46$ & 0.11 \\
+Qwen3-8B instruct, chat & $+0.04{\pm}0.12$ & $-0.05{\pm}0.07$ & $-0.11{\pm}0.20$ & $+0.69{\pm}0.08$ & $4.95{\pm}0.33$ & 0.47 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:baseinst} and Figure~\ref{fig:openloadings} show that the direction is already present before any post-training. Gemma-4-12B base leans long momentum ($+0.44 \pm 0.07$) and short 20-day reversal ($-0.65 \pm 0.09$), and its 8 seeds agree at $+0.76 \pm 0.10$, close to the $+0.78$ to $+0.96$ within-model agreement of the frontier pools. Llama-3.1-8B base leans the same way ($+0.39$, $-0.41$; agreement $+0.55$). Qwen3-8B base leans the same way but weakly, and its seeds barely agree ($+0.15$).
+
+On the completion prompt, instruction tuning does not move the book. Across all 64 base-instruct seed pairs, Llama's instruct book correlates with its base book at $+0.50 \pm 0.17$, the same as two base seeds ($+0.55$). Qwen's is $+0.14 \pm 0.22$, again the same as its base seed agreement ($+0.15$).
+
+One part of the frontier prior is missing at this scale. The frontier pools load $+0.23$ to $+0.75$ on low volatility; the open models load between $-0.20$ and $+0.11$, with wide seed variation. At 8--12B parameters, the open models share the momentum and reversal halves of the textbook prior but not the low-volatility half.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Imitation Control: Sign-Flipped Prompt Examples (Base Models, 4 Seeds).} The original examples load $+0.23$ / $-0.25$ on \texttt{mom\_60d} / \texttt{rev\_20d}; the flipped examples load $-0.20$ / $+0.27$. The last column compares each flipped pool with each original pool; seed agreement within the original arm is shown for reference.}
+\label{tab:flip}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Base Model & Original: \texttt{mom} / \texttt{rev\_20d} & Flipped: \texttt{mom} / \texttt{rev\_20d} & Book $r$, Original vs.\ Flipped (Seed Agreement) \\
+\midrule
+Gemma-4-12B & $+0.44$ / $-0.65$ & $+0.49$ / $-0.69$ & $+0.80 \pm 0.08$ \quad ($+0.76$) \\
+Llama-3.1-8B & $+0.39$ / $-0.41$ & $+0.45$ / $-0.53$ & $+0.56 \pm 0.15$ \quad ($+0.55$) \\
+Qwen3-8B & $+0.22$ / $-0.33$ & $+0.29$ / $-0.37$ & $+0.19 \pm 0.26$ \quad ($+0.15$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The direction is not copied from the prompt.} Flipping the examples' signs does not flip the books (Table~\ref{tab:flip}). Every base model's momentum and reversal loadings stay where they were, and the book under flipped examples matches the book under the original examples as closely as two seeds of the same arm match each other. Where the models and their examples differ, the models win: the original examples lean toward 5-day reversal ($+0.31$ on \texttt{rev\_5d}), while Gemma-4-12B base leans hard the other way ($-0.68$). The few-shot examples teach syntax, not direction.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.80\textwidth, height=8.2cm,
+  bar width=2.6pt,
+  xlabel={Held-out raw equal-weight book correlation with textbook factors ($T=476$; mean over seeds)},
+  xmin=-1.05, xmax=0.95,
+  ytick=data,
+  yticklabels={
+    Qwen3 instruct (chat),
+    Qwen3 instruct (completion),
+    Qwen3 base (flipped examples),
+    Qwen3 base,
+    Llama-3.1 instruct (chat),
+    Llama-3.1 instruct (completion),
+    Llama-3.1 base (flipped examples),
+    Llama-3.1 base,
+    Gemma-4 instruct (chat),
+    Gemma-4 base (flipped examples),
+    Gemma-4 base
+  },
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\scriptsize},
+  xlabel style={font=\footnotesize},
+  xmajorgrids=true, grid style={dashed,gray!25},
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={solid,black!60}},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none, /tikz/every even column/.append style={column sep=8pt}},
+  enlarge y limits=0.05,
+]
+\addplot[fill=ClaudeBlue!85, draw=none] coordinates {
+  (0.04,0) (0.29,1) (0.29,2) (0.22,3)
+  (0.19,4) (0.49,5) (0.45,6) (0.39,7)
+  (0.09,8) (0.49,9) (0.44,10)
+}; \addlegendentry{\texttt{mom\_60d}}
+\addplot[fill=GeminiTeal!85, draw=none] coordinates {
+  (-0.05,0) (0.07,1) (0.02,2) (0.03,3)
+  (-0.14,4) (0.04,5) (-0.08,6) (-0.20,7)
+  (0.02,8) (0.16,9) (0.11,10)
+}; \addlegendentry{\texttt{low\_vol\_20d}}
+\addplot[fill=OpenAICoral!85, draw=none] coordinates {
+  (-0.11,0) (-0.32,1) (-0.37,2) (-0.33,3)
+  (-0.25,4) (-0.56,5) (-0.53,6) (-0.41,7)
+  (-0.24,8) (-0.69,9) (-0.65,10)
+}; \addlegendentry{\texttt{rev\_20d}}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Open-Weight Models: Textbook Loadings by Checkpoint and Prompt.} Base models lean long momentum and short reversal on a neutral completion prompt, and keep doing so when the prompt's examples are sign-flipped. Instruct models on the same completion prompt lean the same way. Chat mode shrinks the loadings while making seeds agree more. Seed standard deviations are in Table~\ref{tab:baseinst}. Unlike the frontier pools (Figure~\ref{fig:loadings}), no open model leans on low volatility.}
+\label{fig:openloadings}
+\end{figure}
+
+\subsection{Finding F: Post-Training Adds Collapse, Not Direction}
+
+What instruction tuning changes is consistency. In chat mode, Gemma-4-12B instruct produces nearly the same book on every seed ($+0.95 \pm 0.01$, against $+0.76$ for its base model) and Qwen3-8B instruct rises to $+0.69$ (base: $+0.15$). The instruct models also repeat themselves: 35\% (Gemma) and 47\% (Qwen) of chat samples duplicate an earlier formula, against none for any base model. Yet the chat books lean \emph{less} toward the textbook factors (Gemma $+0.09$ / $-0.24$; Qwen $+0.04$ / $-0.11$). Post-training narrows each model onto one book; it does not make that book more textbook.
+
+Gemma-4-12B instruct shows the extreme case on the raw completion prompt. Over 640 samples per seed it produced only 10--13 unique valid formulas (5 after the backtest filter); about 220 samples were verbatim copies of the prompt's examples and about 100 were duplicates. Raising the sampling budget beyond 25 rounds added nothing, so Gemma's base-versus-instruct comparison is available only through chat mode. Llama-3.1-8B instruct is the exception in the other direction: only about 30\% of its chat outputs pass the syntax check, and its chat seeds agree at just $+0.32$.
+
+None of the open models shows direction skill, and the mechanism matches Part~I. Pooled held-out hit rates range from $27.9\%$ to $51.8\%$ across the Part~II arms, all at or below Random DSL's $52.5\%$. The most textbook-leaning arms score lowest (Gemma-4-12B base $39.4\%$, flipped $35.2\%$, chat $27.9\%$), because the textbook factors lost money over the held-out window (Section~\ref{sec:findingC}).
+
+\subsection{Finding G: The Prior Behaves Like a Default}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\textwidth, height=5.0cm,
+  xlabel={Relative depth (layer $\ell / (L-1)$)},
+  ylabel={5-fold ridge $R^2$},
+  xmin=0, xmax=1, ymin=0.10, ymax=0.45,
+  grid=major, grid style={dashed,gray!25},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  legend style={font=\tiny, at={(0.98,0.03)}, anchor=south east, draw=gray!40, fill=white, fill opacity=0.92, cells={anchor=west}},
+]
+\addplot[draw=none, fill=gray!12, forget plot] coordinates {(0.343,0.10) (0.774,0.10) (0.774,0.45) (0.343,0.45)} \closedcycle;
+\addplot[color=QwenAmber, thick, mark=*, mark size=0.8pt] coordinates { (0.000,0.169) (0.029,0.292) (0.057,0.318) (0.086,0.327) (0.114,0.333) (0.143,0.349) (0.171,0.333) (0.200,0.309) (0.229,0.344) (0.257,0.311) (0.286,0.319) (0.314,0.297) (0.343,0.299) (0.371,0.293) (0.400,0.283) (0.429,0.322) (0.457,0.292) (0.486,0.303) (0.514,0.274) (0.543,0.283) (0.571,0.291) (0.600,0.277) (0.629,0.304) (0.657,0.291) (0.686,0.292) (0.714,0.317) (0.743,0.329) (0.771,0.354) (0.800,0.355) (0.829,0.347) (0.857,0.342) (0.886,0.351) (0.914,0.351) (0.943,0.344) (0.971,0.355) (1.000,0.354) }; \addlegendentry{Qwen3-8B, \texttt{mom\_60d}}
+\addplot[color=QwenAmber, densely dashed] coordinates { (0.000,0.147) (0.029,0.299) (0.057,0.313) (0.086,0.323) (0.114,0.331) (0.143,0.346) (0.171,0.334) (0.200,0.288) (0.229,0.338) (0.257,0.307) (0.286,0.308) (0.314,0.313) (0.343,0.332) (0.371,0.316) (0.400,0.336) (0.429,0.358) (0.457,0.315) (0.486,0.315) (0.514,0.305) (0.543,0.313) (0.571,0.293) (0.600,0.293) (0.629,0.319) (0.657,0.322) (0.686,0.333) (0.714,0.359) (0.743,0.366) (0.771,0.380) (0.800,0.376) (0.829,0.374) (0.857,0.359) (0.886,0.371) (0.914,0.376) (0.943,0.371) (0.971,0.382) (1.000,0.378) }; \addlegendentry{Qwen3-8B, PC1}
+\addplot[color=LlamaPurple, thick, mark=square*, mark size=0.8pt] coordinates { (0.000,0.182) (0.032,0.281) (0.065,0.331) (0.097,0.349) (0.129,0.346) (0.161,0.363) (0.194,0.321) (0.226,0.318) (0.258,0.301) (0.290,0.319) (0.323,0.288) (0.355,0.277) (0.387,0.335) (0.419,0.311) (0.452,0.317) (0.484,0.333) (0.516,0.357) (0.548,0.372) (0.581,0.375) (0.613,0.364) (0.645,0.361) (0.677,0.360) (0.710,0.357) (0.742,0.368) (0.774,0.377) (0.806,0.382) (0.839,0.369) (0.871,0.379) (0.903,0.392) (0.935,0.389) (0.968,0.403) (1.000,0.407) }; \addlegendentry{Llama-3.1-8B-Instruct, \texttt{mom\_60d}}
+\addplot[color=LlamaPurple, densely dashed] coordinates { (0.000,0.161) (0.032,0.284) (0.065,0.324) (0.097,0.337) (0.129,0.346) (0.161,0.356) (0.194,0.349) (0.226,0.320) (0.258,0.319) (0.290,0.316) (0.323,0.303) (0.355,0.290) (0.387,0.324) (0.419,0.306) (0.452,0.317) (0.484,0.338) (0.516,0.352) (0.548,0.375) (0.581,0.373) (0.613,0.362) (0.645,0.365) (0.677,0.359) (0.710,0.350) (0.742,0.363) (0.774,0.371) (0.806,0.376) (0.839,0.373) (0.871,0.380) (0.903,0.384) (0.935,0.378) (0.968,0.395) (1.000,0.399) }; \addlegendentry{Llama-3.1-8B-Instruct, PC1}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Linear Probes Across Depth.} Cross-validated $R^2$ for predicting a Part~I formula's in-sample momentum loading (solid) and PC1 loading (dashed) from last-token activations. Most of the signal is present by the third layer; deeper layers add about $0.05$. The shaded band is the depth range searched for the steering layer.}
+\label{fig:probes}
+\end{figure}
+
+\paragraph{Probes mostly read surface form.} Both models encode a formula's factor exposure moderately well: at the selected layers (Qwen 27 of 36, Llama 24 of 32) the momentum $R^2$ is $0.35$ and $0.38$ and the PC1 $R^2$ is $0.38$ and $0.37$ (Figure~\ref{fig:probes}). But $R^2$ already reaches $0.33$--$0.35$ by layer~3 (from $0.17$--$0.18$ at layer~0), and later layers add only about $0.05$. Most of what the probes recover is available from the formula's wording.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Finding G: Activation Steering and Negative Prompting (Chat Mode, 4 Seeds per Condition).} Positive $\alpha$ subtracts the high-minus-low momentum direction. The random vector is orthogonal to it with the same norm. Breadth is matched-$k{=}38$ held-out trimmed PR.}
+\label{tab:steer}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc|cccc@{}}
+\toprule
+& \multicolumn{4}{c|}{Qwen3-8B} & \multicolumn{4}{c}{Llama-3.1-8B-Instruct} \\
+Condition & \texttt{mom\_60d} & \texttt{low\_vol} & \texttt{rev\_20d} & Breadth & \texttt{mom\_60d} & \texttt{low\_vol} & \texttt{rev\_20d} & Breadth \\
+\midrule
+Unsteered ($\alpha = 0$) & $-0.02{\pm}0.09$ & $-0.08{\pm}0.03$ & $-0.03{\pm}0.20$ & $\mathbf{4.95{\pm}0.44}$ & $+0.15{\pm}0.28$ & $-0.12{\pm}0.43$ & $-0.23{\pm}0.39$ & $4.54{\pm}0.64$ \\
+Momentum vector, $\alpha = -1.5$ & $\mathbf{-0.33{\pm}0.18}$ & $+0.12{\pm}0.24$ & $\mathbf{+0.52{\pm}0.23}$ & $3.05{\pm}0.39$ & $+0.16{\pm}0.20$ & $+0.04{\pm}0.33$ & $-0.18{\pm}0.16$ & $4.23{\pm}0.16$ \\
+Momentum vector, $\alpha = +1$ & $\mathbf{+0.29{\pm}0.04}$ & $+0.10{\pm}0.09$ & $\mathbf{-0.54{\pm}0.03}$ & $3.60{\pm}0.28$ & $+0.17{\pm}0.16$ & $-0.15{\pm}0.18$ & $-0.17{\pm}0.15$ & $3.95{\pm}0.43$ \\
+Momentum vector, $\alpha = +2$ & $+0.31{\pm}0.01$ & $-0.06{\pm}0.10$ & $-0.51{\pm}0.08$ & $3.25{\pm}0.63$ & $+0.18{\pm}0.11$ & $-0.28{\pm}0.22$ & $-0.21{\pm}0.11$ & $3.90{\pm}0.26$ \\
+Random vector, $\alpha = +2$ & $+0.35{\pm}0.03$ & $+0.10{\pm}0.10$ & $-0.57{\pm}0.04$ & $4.58{\pm}0.59$ & $-0.06{\pm}0.20$ & $-0.36{\pm}0.19$ & $+0.14{\pm}0.26$ & $3.91{\pm}0.16$ \\
+Negative prompt ($\alpha = 0$) & $\mathbf{+0.33{\pm}0.12}$ & $+0.15{\pm}0.14$ & $\mathbf{-0.62{\pm}0.11}$ & $4.72{\pm}0.30$ & $+0.20{\pm}0.15$ & $+0.33{\pm}0.16$ & $-0.47{\pm}0.10$ & $4.28{\pm}0.39$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Perturbations land on the textbook book.} Unsteered, Qwen3-8B's chat book is neutral (Table~\ref{tab:steer}). Pushing it along $+v$, along a random direction of the same size, or adding the negative prompt all move it to the same place: long momentum ($+0.29$ to $+0.35$) and short 20-day reversal ($-0.51$ to $-0.62$), the textbook direction of Part~I. Only $-v$ moves the book the other way ($-0.33$, $+0.52$). The sign of $v$ therefore does not map onto ``write momentum formulas'' as one might expect: the direction is estimated while the model \emph{reads} formulas and applied while it \emph{writes} them, and adding the high-momentum direction produced reversal books.
+
+\paragraph{The momentum direction is specific on breadth.} Steering along $v$ in either direction cuts trimmed PR from $4.95$ to $3.05$--$3.60$, while the random vector of the same norm keeps it at $4.58$. The direction carries a ``concentrate on one factor'' component that a random direction does not, even though its effect on loadings at $+\alpha$ is matched by the random control. Syntax begins to break at $\alpha = 3$ (valid rate 66\% for Qwen, 15\% for Llama), and at $\alpha \ge 5$ the momentum-vector pools fall below the $k=38$ needed for matched spectra and are excluded.
+
+\paragraph{Negative prompting backfires.} Telling Qwen3-8B not to propose momentum, trend-following, or low-volatility signals produced the strongest momentum tilt of any unsteered condition ($+0.33 \pm 0.12$ against $-0.02 \pm 0.09$, 4 seeds), with reversal at $-0.62$. Naming the factor to avoid moved the model toward it.
+
+\paragraph{Llama-3.1-8B-Instruct shows no measurable steering effect.} Its seeds vary by $\pm 0.2$--$0.4$ in every condition, and only about 30\% of its chat outputs pass the syntax check. Under the negative prompt its book moved toward the textbook prior as well ($+0.33$ on low volatility against $-0.12 \pm 0.43$; $-0.47$ on 20-day reversal against $-0.23 \pm 0.39$), despite the prompt naming low volatility as something to avoid, but its unsteered variance is too large to call this an effect.
+
+Taken together, the open-weight results suggest the textbook book acts as a \emph{default}: it is the direction base models write unprompted, and the direction a chat model drifts to when its activations or its instructions are disturbed.
+
 \section{Implications and Limitations}
 
 \paragraph{Implications for AI-native quantitative research.} Syntactically valid signal generation is already solved: base tiers across all three labs exceed 97\% valid DSL syntax out of the box. The true bottlenecks sit elsewhere: (i) multi-lab ensembles do not diversify pre-data factor priors because Anthropic, Google, and OpenAI all distilled the same momentum/low-vol textbook canon; (ii) neither moving up model tiers nor adding $\sim 10\text{k}$ reasoning tokens/call widened real-factor breadth or added sign skill on daily OHLCV; and (iii) because orthogonalization buys modest breadth at the expense of return per unit traded on fast OHLCV, clearing real-world transaction costs requires portfolio-level trade netting, slower holding horizons, and unstructured non-price datasets (filings, transcripts, supply chains, event streams) that escape OHLCV's low-rank ceiling.
 
-\paragraph{Limitations.} Five caveats bound these claims: (1) \emph{Survivorship and inclusion look-ahead:} our 210-stock panel uses current S\&P~500 constituents, which is appropriate for cross-sectional correlation geometry but introduces look-ahead bias into absolute Sharpe levels. (2) \emph{VWAP proxy:} typical price $(H+L+C)/3$ approximates intraday VWAP, affecting exact Alpha101 fidelity. (3) \emph{Unmatched reasoning budgets and top-tier sample sizes:} Opus and Sol are $n=1$ (Carbon $n=2$), and default reasoning budgets vary across tiers (within OpenAI, the smallest model reasoned most). (4) \emph{Short post-cutoff window:} $T_{\mathrm{PC}}=81$ days ($\approx 31$--$120+$ days past stated cutoffs) makes post-cutoff Sharpe noisy; spectral claims there rely strictly on matched-$k=20$ structure. (5) \emph{Trimmed-PR edge discontinuity:} $N_{\mathrm{eff}}^{\mathrm{trim}}$ is discontinuous when an eigenvalue straddles $\hat{\lambda}_{0.95}$ (e.g., \texttt{harness\_ortho\_r1}'s 6th eigenvalue $1.649$ sits on the $1.64$--$1.68$ boundary, absorbed by the 3-run mean).
+\paragraph{Where the prior lives.} Because the textbook direction is already present in base models, survives sign-flipped examples, and is not strengthened by instruction tuning, it is most plausibly learned from the pretraining corpus, the same factor literature every lab trains on. Two practical consequences follow. First, choosing a different lab, tier, or fine-tune is unlikely to remove it. Second, instructions are a weak lever against it: telling Qwen3-8B not to propose momentum produced the strongest momentum tilt of any unsteered condition. Constraints that act on the output, such as the $|r|<0.35$ filter in Finding~D, are the more reliable tool.
+
+\paragraph{Limitations.} Five caveats bound these claims: (1) \emph{Survivorship and inclusion look-ahead:} our 210-stock panel uses current S\&P~500 constituents, which is appropriate for cross-sectional correlation geometry but introduces look-ahead bias into absolute Sharpe levels. (2) \emph{VWAP proxy:} typical price $(H+L+C)/3$ approximates intraday VWAP, affecting exact Alpha101 fidelity. (3) \emph{Unmatched reasoning budgets and top-tier sample sizes:} Opus and Sol are $n=1$ (Carbon $n=2$), and default reasoning budgets vary across tiers (within OpenAI, the smallest model reasoned most). (4) \emph{Short post-cutoff window:} $T_{\mathrm{PC}}=81$ days ($\approx 31$--$120+$ days past stated cutoffs) makes post-cutoff Sharpe noisy; spectral claims there rely strictly on matched-$k=20$ structure. (5) \emph{Trimmed-PR edge discontinuity:} $N_{\mathrm{eff}}^{\mathrm{trim}}$ is discontinuous when an eigenvalue straddles $\hat{\lambda}_{0.95}$ (e.g., \texttt{harness\_ortho\_r1}'s 6th eigenvalue $1.649$ sits on the $1.64$--$1.68$ boundary, absorbed by the 3-run mean). {Part~II adds four more. (6) \emph{Scale:} the open models have 8--12B parameters. Their prior is weaker and noisier than the frontier models' (seed agreement $0.15$--$0.76$ vs.\ $0.78$--$0.96$; raw book correlation with Part~I flagship pools $-0.38$ to $+0.56$) and lacks the low-volatility component, so a pretraining origin is shown for these models and only inferred for frontier ones. (7) \emph{Chat vs.\ completion:} only completion mode holds the prompt fixed across base and instruct checkpoints; chat-mode effects mix post-training with the chat format. (8) \emph{Selection:} only syntactically valid formulas enter a pool, which for Llama-3.1-8B chat is about 30\% of samples. (9) \emph{Steering:} the vector is estimated while the model reads formulas and applied while it writes them; at $+\alpha$ its effect on loadings is matched by the random control, so only the breadth effect and the $-\alpha$ reversal are specific to the momentum direction. Steering conditions have 4 seeds each.}
 
 \section{Conclusion}
 
-Across 36 pools spanning Anthropic, Google, and OpenAI, frontier LLMs do not expand the independent factor space of daily US equity price-volume signals, show no detectable positive direction skill over random formulas, and crowd tightly onto the same textbook momentum and low-volatility book before seeing a single day of market data---whether prompted with factor hints or not, and whether allocated $0$ or $10{,}337$ thinking tokens per call. After backtesting, everyone crowds anyway, and enforcing orthogonality ($|r|<0.35$)---with or without an LLM in the loop---is the only mechanism here that modestly widens real-factor breadth, at a cost in return per trade.
+Across 36 pools spanning Anthropic, Google, and OpenAI, frontier LLMs do not expand the independent factor space of daily US equity price-volume signals, show no detectable positive direction skill over random formulas, and crowd tightly onto the same textbook momentum and low-volatility book before seeing a single day of market data---whether prompted with factor hints or not, and whether allocated $0$ or $10{,}337$ thinking tokens per call. After backtesting, everyone crowds anyway, and enforcing orthogonality ($|r|<0.35$)---with or without an LLM in the loop---is the only mechanism here that modestly widens real-factor breadth, at a cost in return per trade. {Open-weight models locate the origin of the shared prior: the textbook direction is already in base models, does not come from the prompt's examples, and is not added by instruction tuning, which instead collapses chat-mode output onto one book. Disturbing a model's activations, or telling it to avoid the prior, tends to push it back toward the prior.}
 
 \small
-\begin{thebibliography}{14}
+\begin{thebibliography}{21}
 \bibitem{grinold1989} R.~C. Grinold, ``The Fundamental Law of Active Management,'' \emph{Journal of Portfolio Management}, vol.~15, no.~3, pp.~30--37, 1989.
 \bibitem{grinold2000} R.~C. Grinold and R.~N. Kahn, \emph{Active Portfolio Management}, 2nd ed. McGraw-Hill, 2000.
 \bibitem{mp1967} V.~A. Marchenko and L.~A. Pastur, ``Distribution of eigenvalues for some sets of random matrices,'' \emph{Mathematics of the USSR-Sbornik}, vol.~1, no.~4, pp.~457--483, 1967.
@@ -559,6 +758,13 @@ Across 36 pools spanning Anthropic, Google, and OpenAI, frontier LLMs do not exp
 \bibitem{openai_luna2026} OpenAI, ``GPT-6 Luna Model Documentation,'' \url{https://developers.openai.com/api/docs/models/gpt-6-luna}, 2026.
 \bibitem{openai_terra2026} OpenAI, ``GPT-6.1 Terra Model Documentation,'' \url{https://developers.openai.com/api/docs/models/gpt-6.1-terra}, 2026.
 \bibitem{openai_sol2026} OpenAI, ``GPT-6.2 Sol Model Documentation,'' \url{https://developers.openai.com/api/docs/models/gpt-6.2-sol}, 2026.
+\bibitem{qwen3} Qwen Team, ``Qwen3 Technical Report,'' arXiv:2505.09388, 2025. Checkpoints \texttt{Qwen/Qwen3-8B-Base}, \texttt{Qwen/Qwen3-8B}.
+\bibitem{llama3} A.~Grattafiori \emph{et al.}, ``The Llama 3 Herd of Models,'' arXiv:2407.21783, 2024. Checkpoints \texttt{meta-llama/Llama-3.1-8B}, \texttt{meta-llama/Llama-3.1-8B-Instruct}.
+\bibitem{gemma4} Google DeepMind, ``Gemma~4 model card,'' \url{https://huggingface.co/google/gemma-4-12b}, 2026. Checkpoints \texttt{google/gemma-4-12b}, \texttt{google/gemma-4-12b-it}.
+\bibitem{alain2016} G.~Alain and Y.~Bengio, ``Understanding intermediate layers using linear classifier probes,'' arXiv:1610.01644, 2016.
+\bibitem{turner2023} A.~M. Turner, L.~Thiergart, D.~Udell, G.~Leech, U.~Mini, and M.~MacDiarmid, ``Activation Addition: Steering Language Models Without Optimization,'' arXiv:2308.10248, 2023.
+\bibitem{rimsky2024} N.~Rimsky, N.~Gabrieli, J.~Schulz, M.~Tong, E.~Hubinger, and A.~M. Turner, ``Steering Llama~2 via Contrastive Activation Addition,'' in \emph{Proc.\ ACL}, 2024.
+\bibitem{zou2023} A.~Zou \emph{et al.}, ``Representation Engineering: A Top-Down Approach to AI Transparency,'' arXiv:2310.01405, 2023.
 \end{thebibliography}
 
 \end{document}
