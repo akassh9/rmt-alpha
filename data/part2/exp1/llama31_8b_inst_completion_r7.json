@@ -1,0 +1,802 @@
+{
+  "pool": "llama31_8b_inst_completion_r7",
+  "family": "llama31_8b",
+  "role": "instruct",
+  "mode": "completion",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "seed": 707,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 117,
+  "syntax_valid_total": 101,
+  "syntax_valid_rate": 0.8632,
+  "fewshot_copies": 0,
+  "duplicates": 1,
+  "elapsed_sec": 15.9,
+  "top_fail_reasons": [
+    [
+      "delta expects 2 args",
+      5
+    ],
+    [
+      "invalid call",
+      3
+    ],
+    [
+      "ts_std expects 2 args",
+      1
+    ],
+    [
+      "delay expects 2 args",
+      1
+    ],
+    [
+      "unknown symbol: cumreturns",
+      1
+    ],
+    [
+      "syntax: '(' was never closed",
+      1
+    ],
+    [
+      "syntax: invalid syntax. Perhaps you forgot a comma?",
+      1
+    ],
+    [
+      "ts_argmax expects 2 args",
+      1
+    ]
+  ],
+  "fail_samples": [
+    {
+      "raw": "1 / (1 + exp(-rank(returns)))\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "1 / ts_std(ts_rank(delay(close, 5) - delay(close, 20), 20) + 1e-6)\n",
+      "reason": "ts_std expects 2 args"
+    },
+    {
+      "raw": "1 / delay(ts_std(sqrt(close), 20) + 1e-6)\n",
+      "reason": "delay expects 2 args"
+    },
+    {
+      "raw": "1 / (1 + (delta(cumreturns, 10) / ts_std(cumreturns, 10))**2)\n",
+      "reason": "unknown symbol: cumreturns"
+    },
+    {
+      "raw": "0.5 * delay(log(returns), 1) - 0.25 * delay(log(returns), 2) + (log(returns) - 0.5 * delay(log(returns), 1) - 0.25 * delay(log(returns), 2)) * (delay(delay(log(returns), 1), ",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "4 * delay(delta(log(delay(close, 20) * delay(close, 10) / (delay(close, 20) + delay(close, 10) + 1e-6))), 5)\n",
+      "reason": "delta expects 2 args"
+    },
+    {
+      "raw": "1 / (delta(log(close)) + 1e-6)\n",
+      "reason": "delta expects 2 args"
+    },
+    {
+      "raw": "0.5 * (delta(ts_std(volume, 20)) + delta(ts_max(close, 5)))\n",
+      "reason": "delta expects 2 args"
+    },
+    {
+      "raw": "1 / (1 + exp(-rank(zscore(log(volume * close / (adv20 + 1e-6))))))\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "1 + clip(delta(log(volume)), -3, 3)\n\n",
+      "reason": "delta expects 2 args"
+    },
+    {
+      "raw": "0.01 * zscore(delta(log(volume * close / (delay(vwap, 20) + 1e-6)))) / ts_rank(delta(log(volume * close / (delay(vwap, 20) + 1e-6))), 20)\n\n",
+      "reason": "delta expects 2 args"
+    },
+    {
+      "raw": "1 / (1 + exp(-delta(log(vwap), 5)))\n",
+      "reason": "invalid call"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "llama31_8b_inst_completion_r7_001",
+      "name": "sig_001",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "3 * max(delta(close, 10), 0) + 2 * delta(close, 20)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_002",
+      "name": "sig_002",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * delay(log(volume * close), 1) + delay(log(adv20 + 1e-6), 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_003",
+      "name": "sig_003",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2.0 * (ts_rank(delta(close, 10), 10) - 0.5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_004",
+      "name": "sig_004",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * demean(sqrt(clip(close * volume, 1e-6, 1e6))) + 0.5 * demean(clip(volume, 1e-6, 1e6))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_005",
+      "name": "sig_005",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(delay(sqrt(close), 20)) + 0.5 * zscore(sqrt(close))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_006",
+      "name": "sig_006",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "3 * log(ts_std(delta(volume, 5), 20)) + 2 * signed_power(close, 1.25)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_007",
+      "name": "sig_007",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "-ts_corr(volume, adv20, 21) - ts_corr(volume, adv20, 42)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_008",
+      "name": "sig_008",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 + 0.5 * (sign(log(volume)) * 2 - 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_009",
+      "name": "sig_009",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(close) + 0.5 * zscore(delay(close, 5))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_010",
+      "name": "sig_010",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * delta(close, 5) + 0.5 * where(delta(close, 5) < 0, 0, 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_011",
+      "name": "sig_011",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * log(close / (vwap + 1e-6)) + 0.5 * ts_rank(log(close / (vwap + 1e-6)), 10)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_012",
+      "name": "sig_012",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (1 + ts_rank(adv20, 10)) - ts_rank(adv20, 20)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_013",
+      "name": "sig_013",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 + 0.2 * clip(zscore(returns), -1, 1) - 0.3 * ts_argmax(zscore(returns), 50)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_014",
+      "name": "sig_014",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * log(delay(close, 30) / close + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_015",
+      "name": "sig_015",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (1 + abs(ts_corr(close, vwap, 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_016",
+      "name": "sig_016",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.001 * sqrt(delay(ts_std(close, 10), 5) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_017",
+      "name": "sig_017",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * delta(vwap - close, 5) + 0.5 * (close - vwap)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_018",
+      "name": "sig_018",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "-delta(zscore(log(adv20 / 1e6 + 1e-6)), 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_019",
+      "name": "sig_019",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * ts_mean(log(delay(high, 5) - delay(low, 5)), 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_020",
+      "name": "sig_020",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "where(close > open, min(high - open, 10), -1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_021",
+      "name": "sig_021",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "3 * ts_rank(log(close), 30) + ts_rank(log(close), 10)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_022",
+      "name": "sig_022",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * (delay(sqrt(volume * close), 5) + sqrt(volume * close)) - 1"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_023",
+      "name": "sig_023",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 + 0.3 * rank(ts_rank(adv20, 20))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_024",
+      "name": "sig_024",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "10 * ts_mean(log(close), 10) - delay(ts_mean(log(close), 10), 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_025",
+      "name": "sig_025",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "100 * (delta(vwap, 1) + 0.01 * signed_power(delta(vwap, 1), -1))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_026",
+      "name": "sig_026",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * (delay(log(adv20), 5) + log(volume)) - 0.5 * delay(log(close), 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_027",
+      "name": "sig_027",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * delay(ts_corr(vwap, close, 5), 5) - ts_mean(ts_corr(vwap, close, 5), 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_028",
+      "name": "sig_028",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "5 * (sign(delta(vwap, 5)) + 1) * where(delta(vwap, 5) > 0, 1, 0)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_029",
+      "name": "sig_029",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * delay(sqrt(delay(delta(vwap, 5), 5) + 1e-6), 5) - 1"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_030",
+      "name": "sig_030",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (1 + ts_std(close, 20) / delay(close, 20) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_031",
+      "name": "sig_031",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * delta(vwap, 5) - 0.5 * delta(close, 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_032",
+      "name": "sig_032",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 - where(ts_rank(volume, 20) > 80, 1, 0)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_033",
+      "name": "sig_033",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.1 * (delta(vwap, 10) + delta(returns, 20))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_034",
+      "name": "sig_034",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.1 + 0.1 * ts_corr(vwap, close, 20)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_035",
+      "name": "sig_035",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * signed_power(volume, -1) + 0.5 * signed_power(close, 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_036",
+      "name": "sig_036",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "3 + 0.5 * delta(vwap, 10) - 0.2 * delay(sqrt(volume), 20)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_037",
+      "name": "sig_037",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (ts_std(close, 5) * sqrt(5))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_038",
+      "name": "sig_038",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(delta(close, 5), 100)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_039",
+      "name": "sig_039",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2.0 * where((delay(returns, 10) > 0), delay(log(volume), 10), 0.0)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_040",
+      "name": "sig_040",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.7 * delay(returns, 1) - 0.3 * ts_rank(abs(returns), 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_041",
+      "name": "sig_041",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1.0 / (ts_std(log(volume), 10) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_042",
+      "name": "sig_042",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.9 * zscore(delay(close, 20)) + 0.1 * zscore(delay(close, 10))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_043",
+      "name": "sig_043",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / delay(sqrt(delay(ts_std(close, 5), 5) + 1e-6), 5) + 1e-6"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_044",
+      "name": "sig_044",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.1 * sqrt(delay(sqrt(log(close + 1e-6)), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_045",
+      "name": "sig_045",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (1 + ts_std(log(close * delay(close, 5) + 1e-6), 30))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_046",
+      "name": "sig_046",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "10 * ts_corr(ts_rank(close, 5), ts_rank(adv20, 5), 1) - 0.1"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_047",
+      "name": "sig_047",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.1 + ts_rank(delta(close, 5), 50) + 0.3 * log(delay(volume, 10) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_048",
+      "name": "sig_048",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "10 * (delta(vwap, 20) / (delay(vwap, 20) + 1e-6))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_049",
+      "name": "sig_049",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * scale(max(delta(volume, 5), 0) * delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_050",
+      "name": "sig_050",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * delay(abs(log(close)), 3) - 0.5 * delay(abs(log(close)), 30)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_051",
+      "name": "sig_051",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.1 + 0.5 * rank(delay(log(close), 1)) - 0.5 * where(delta(close, 1) < 0, 0, 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_052",
+      "name": "sig_052",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.01 * scale(delta(adv20, 5) - 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_053",
+      "name": "sig_053",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "4.0 + where(delta(close, 10) > 0, close, 2.0 * delay(close, 10))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_054",
+      "name": "sig_054",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "100 * where(log(volume + 1e-6) > 0, volume, -volume)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_055",
+      "name": "sig_055",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * (delay(ts_mean(volume, 20), 1) - ts_mean(volume, 20))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_056",
+      "name": "sig_056",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "ts_rank(log(delay(close, 20) + 1e-6), 50)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_057",
+      "name": "sig_057",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 + 0.5 * where(delta(close, 5) < 0, -1, 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_058",
+      "name": "sig_058",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / scale(delta(log(close), 5) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_059",
+      "name": "sig_059",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.1 + (where(close > delay(close, 20), 0.1, -0.1))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_060",
+      "name": "sig_060",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.1 * delay(vwap, 5) + 0.9 * log(high)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_061",
+      "name": "sig_061",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "100 * signed_power(delta(vwap, 10) / (delay(vwap, 10) + 1e-6), -0.5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_062",
+      "name": "sig_062",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * ts_mean(delta(close, 10), 20) - 0.2 * ts_std(ts_mean(delta(close, 10), 20), 20)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_063",
+      "name": "sig_063",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.05 * ts_corr(ts_rank(returns, 10), ts_rank(adv20, 10), 3) + 0.95 * rank(ts_std(returns, 3))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_064",
+      "name": "sig_064",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * (ts_rank(-close, 10) - delay(ts_rank(-close, 10), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_065",
+      "name": "sig_065",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * (sign(delta(close, 10)) + sign(delta(close, 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_066",
+      "name": "sig_066",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / delay(close, 20) - rank(delay(delta(close, 20), 2))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_067",
+      "name": "sig_067",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "5 * clip(ts_std(close, 20), -1.0, 0.0)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_068",
+      "name": "sig_068",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * (ts_mean(close, 10) + (delay(close, 10) + 1e-6) / delay(delay(close, 10), 10))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_069",
+      "name": "sig_069",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (ts_std(delay(returns, 10), 10) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_070",
+      "name": "sig_070",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "100 * delta(ts_mean(close, 20), 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_071",
+      "name": "sig_071",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(log(close / (delay(close, 1) + 1e-6) + 1e-6), 20)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_072",
+      "name": "sig_072",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "10 * ts_std(delta(volume, 1), 10) - 2 * ts_mean(delta(volume, 1), 10)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_073",
+      "name": "sig_073",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * sqrt(log(delay(close, 1) + 1e-6)) + rank(delta(close, 1))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_074",
+      "name": "sig_074",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "4 * delta(vwap, 3) + log(delay(close, 3) * volume / (delay(adv20, 3) + 1e-6))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_075",
+      "name": "sig_075",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / ts_corr(log(close), log(volume), 20)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_076",
+      "name": "sig_076",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * abs(ts_rank(close, 5)) - 0.3 * delta(close, 10) - 0.2 * clip((close - delay(close, 5)) / delay(close, 5), 0, 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_077",
+      "name": "sig_077",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * ts_corr(ts_mean(close, 20), ts_std(close, 20), 1) - 0.2 * ts_corr(ts_sum(close, 10), ts_std(volume, 10), 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_078",
+      "name": "sig_078",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * clip(1e-4 + sqrt((ts_sum(volume, 20) / delay(ts_sum(volume, 20), 20)) - 1), 0, 1)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_079",
+      "name": "sig_079",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.1 * log(vwap / delay(vwap, 5))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_080",
+      "name": "sig_080",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (ts_std(vwap, 20) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_081",
+      "name": "sig_081",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * log(sqrt(close) + 1e-6) + sqrt(delay(volume, 5) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_082",
+      "name": "sig_082",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "100 * delay(ts_rank(returns, 10), 10) / delay(ts_mean(returns, 10), 10) - 50"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_083",
+      "name": "sig_083",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * log(delay(close, 20) + 1e-6) + 0.5 * rank(log(delay(high, 20) + 1e-6))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_084",
+      "name": "sig_084",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 + 0.5 * (ts_mean(close, 20) - ts_max(close, 20))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_085",
+      "name": "sig_085",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "100 * (delay(ts_std(vwap, 20), 20) / (ts_std(vwap, 20) + 1e-6))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_086",
+      "name": "sig_086",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * clip(delta(close, 1), -0.05, 0.05) + 0.5 * demean(close)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_087",
+      "name": "sig_087",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * delta(vwap, 5) + 3 * (delay(vwap, 5) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_088",
+      "name": "sig_088",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * abs(delay(close, 1) - close)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_089",
+      "name": "sig_089",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (1 + delay(log(volume / adv20 + 1e-6), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_090",
+      "name": "sig_090",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "-ts_std(delta(volume, 5), 5) / ts_mean(volume, 5)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_091",
+      "name": "sig_091",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "100 * where(close > delay(close, 5), 1, 0)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_092",
+      "name": "sig_092",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.25 * ts_rank(delay(delta(close, 20), 20) - delay(delta(close, 20), 10), 10)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_093",
+      "name": "sig_093",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "3 * rank(log(delta(volume, 5) / (delay(adv20, 5) + 1e-6))) - 2 * ts_rank(delta(close, 10), 50)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_094",
+      "name": "sig_094",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (delta(vwap, 1) * (delay(vwap, 1) + 1e-6) + 1e-6)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_095",
+      "name": "sig_095",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * ts_mean(ts_mean(ts_sum(close, 10), 10) - delay(ts_sum(close, 10), 10), 10) - 1"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_096",
+      "name": "sig_096",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / (1 + delay(log(ts_std(close, 20)), 20))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_097",
+      "name": "sig_097",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / clip(delay(ts_std(volume, 10), 10) + 1e-6, 1e-6, 1e-4)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_098",
+      "name": "sig_098",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "3 * ts_sum(close, 5) + 0.5 * ts_mean(high, 10)"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_099",
+      "name": "sig_099",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "100 * max(where(close > 50, 1, -1), where(close < 10, 1, -1))"
+    },
+    {
+      "id": "llama31_8b_inst_completion_r7_100",
+      "name": "sig_100",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 + (ts_rank(log(close), 30) - ts_rank(log(close), 60)) / 30"
+    }
+  ]
+}

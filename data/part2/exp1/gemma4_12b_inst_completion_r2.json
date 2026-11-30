@@ -1,0 +1,193 @@
+{
+  "pool": "gemma4_12b_inst_completion_r2",
+  "family": "gemma4_12b",
+  "role": "instruct",
+  "mode": "completion",
+  "model": "google/gemma-4-12b-it",
+  "seed": 202,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 640,
+  "syntax_valid_total": 314,
+  "syntax_valid_rate": 0.4906,
+  "fewshot_copies": 200,
+  "duplicates": 101,
+  "elapsed_sec": 297.8,
+  "top_fail_reasons": [
+    [
+      "no market variable used",
+      157
+    ],
+    [
+      "syntax: unmatched ')'",
+      68
+    ],
+    [
+      "syntax: '(' was never closed",
+      42
+    ],
+    [
+      "syntax: invalid decimal literal",
+      32
+    ],
+    [
+      "syntax: invalid syntax",
+      18
+    ],
+    [
+      "delta window out of [1,252]",
+      4
+    ],
+    [
+      "disallowed node: Tuple",
+      3
+    ],
+    [
+      "unknown symbol: adv2_20",
+      2
+    ]
+  ],
+  "fail_samples": [
+    {
+      "raw": "1e-6\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "1e-6\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "1e-6\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "1: -rank(delta(close, 5) / (delay(close, 5) + 1e.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.",
+      "reason": "syntax: invalid decimal literal"
+    },
+    {
+      "raw": "1e-6\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "1e-6\n\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "1e-6\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "1e-6\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "1e-6\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "1e-6)\n",
+      "reason": "syntax: unmatched ')'"
+    },
+    {
+      "raw": "1: -rank(delta(close, 5) / (delay(close, 5) + 1e.0)\n",
+      "reason": "syntax: invalid decimal literal"
+    },
+    {
+      "raw": "1e-6\n",
+      "reason": "no market variable used"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "gemma4_12b_inst_completion_r2_001",
+      "name": "sig_001",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "-rank(delta(close, 15) / (delay(close, 15) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_002",
+      "name": "sig_002",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "5 / (high - low +.1e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_003",
+      "name": "sig_003",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "5 / (delay(close, 5) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_004",
+      "name": "sig_004",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "-rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_005",
+      "name": "sig_005",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "5 / (delay(close, 10) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_006",
+      "name": "sig_006",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "55555555555550 / (high - low + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_007",
+      "name": "sig_007",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "-sector_demean((close - open) / (high - low +.1e-6))"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_008",
+      "name": "sig_008",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "5 / (delay(close, 15) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_009",
+      "name": "sig_009",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "5 / (delay(close, 20) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_010",
+      "name": "sig_010",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1e-6 / (high - low +.1e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_011",
+      "name": "sig_011",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1e-6 / (high - low +1e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_012",
+      "name": "sig_012",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1e-6 / (high - low +11e-6)"
+    },
+    {
+      "id": "gemma4_12b_inst_completion_r2_013",
+      "name": "sig_013",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1e-6 / (delay(close, 5) + 1e-6)"
+    }
+  ]
+}

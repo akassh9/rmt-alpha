@@ -1,0 +1,509 @@
+
+[load] Loading google/gemma-4-12b-it ...
+Loading weights:   0%|          | 0/677 [00:00<?, ?it/s]Loading weights:   0%|          | 3/677 [00:00<01:34,  7.10it/s]Loading weights:   2%|▏         | 12/677 [00:00<00:23, 27.92it/s]Loading weights:   3%|▎         | 22/677 [00:00<00:14, 45.34it/s]Loading weights:   5%|▌         | 36/677 [00:00<00:09, 67.12it/s]Loading weights:   7%|▋         | 49/677 [00:00<00:07, 79.35it/s]Loading weights:   9%|▉         | 64/677 [00:00<00:06, 93.43it/s]Loading weights:  11%|█▏        | 77/677 [00:01<00:06, 98.21it/s]Loading weights:  13%|█▎        | 91/677 [00:01<00:05, 101.74it/s]Loading weights:  15%|█▌        | 104/677 [00:01<00:05, 102.61it/s]Loading weights:  18%|█▊        | 119/677 [00:01<00:05, 109.41it/s]Loading weights:  19%|█▉        | 132/677 [00:01<00:04, 109.39it/s]Loading weights:  22%|██▏       | 146/677 [00:01<00:04, 111.87it/s]Loading weights:  24%|██▍       | 161/677 [00:01<00:04, 115.80it/s]Loading weights:  26%|██▌       | 174/677 [00:01<00:04, 111.76it/s]Loading weights:  28%|██▊       | 188/677 [00:02<00:04, 113.85it/s]Loading weights:  30%|██▉       | 201/677 [00:02<00:04, 112.34it/s]Loading weights:  32%|███▏      | 215/677 [00:02<00:04, 113.87it/s]Loading weights:  34%|███▍      | 230/677 [00:02<00:03, 116.57it/s]Loading weights:  36%|███▌      | 244/677 [00:02<00:03, 117.18it/s]Loading weights:  38%|███▊      | 256/677 [00:02<00:03, 117.75it/s]Loading weights:  40%|███▉      | 270/677 [00:02<00:03, 117.41it/s]Loading weights:  42%|████▏     | 284/677 [00:02<00:03, 117.52it/s]Loading weights:  44%|████▍     | 298/677 [00:03<00:03, 117.49it/s]Loading weights:  46%|████▌     | 312/677 [00:03<00:03, 118.56it/s]Loading weights:  48%|████▊     | 326/677 [00:03<00:02, 119.64it/s]Loading weights:  50%|█████     | 339/677 [00:03<00:03, 105.18it/s]Loading weights:  52%|█████▏    | 354/677 [00:03<00:02, 111.01it/s]Loading weights:  54%|█████▍    | 368/677 [00:03<00:02, 112.08it/s]Loading weights:  56%|█████▋    | 381/677 [00:03<00:02, 111.35it/s]Loading weights:  58%|█████▊    | 396/677 [00:03<00:02, 114.69it/s]Loading weights:  61%|██████    | 410/677 [00:04<00:02, 115.75it/s]Loading weights:  62%|██████▏   | 423/677 [00:04<00:02, 111.32it/s]Loading weights:  65%|██████▍   | 437/677 [00:04<00:02, 113.74it/s]Loading weights:  66%|██████▋   | 450/677 [00:04<00:02, 113.44it/s]Loading weights:  69%|██████▊   | 465/677 [00:04<00:01, 116.81it/s]Loading weights:  71%|███████   | 479/677 [00:04<00:01, 117.26it/s]Loading weights:  73%|███████▎  | 493/677 [00:04<00:01, 116.18it/s]Loading weights:  75%|███████▍  | 506/677 [00:04<00:01, 110.71it/s]Loading weights:  77%|███████▋  | 519/677 [00:04<00:01, 110.17it/s]Loading weights:  79%|███████▉  | 534/677 [00:05<00:01, 114.79it/s]Loading weights:  81%|████████  | 548/677 [00:05<00:01, 116.04it/s]Loading weights:  83%|████████▎ | 562/677 [00:05<00:00, 116.08it/s]Loading weights:  85%|████████▍ | 575/677 [00:05<00:00, 114.92it/s]Loading weights:  87%|████████▋ | 589/677 [00:05<00:00, 113.62it/s]Loading weights:  89%|████████▉ | 602/677 [00:05<00:00, 111.86it/s]Loading weights:  91%|█████████ | 616/677 [00:05<00:00, 114.32it/s]Loading weights:  93%|█████████▎| 631/677 [00:05<00:00, 117.36it/s]Loading weights:  95%|█████████▌| 645/677 [00:06<00:00, 117.71it/s]Loading weights:  97%|█████████▋| 658/677 [00:06<00:00, 113.99it/s]Loading weights: 100%|██████████| 677/677 [00:06<00:00, 108.40it/s]
+[load] Loaded google/gemma-4-12b-it via AutoModelForCausalLM on cuda:0
+[gemma4_12b_inst_completion_r1] round  1: + 2 unique valid (total 2/100), syntax=6/16 (37.5%), dups=1, fs_copy=3 (10.6s)
+[gemma4_12b_inst_completion_r1] round  2: + 0 unique valid (total 2/100), syntax=10/32 (31.2%), dups=1, fs_copy=7 (20.7s)
+[gemma4_12b_inst_completion_r1] round  3: + 1 unique valid (total 3/100), syntax=18/48 (37.5%), dups=2, fs_copy=13 (30.8s)
+[gemma4_12b_inst_completion_r1] round  4: + 1 unique valid (total 4/100), syntax=29/64 (45.3%), dups=4, fs_copy=21 (36.9s)
+[gemma4_12b_inst_completion_r1] round  5: + 0 unique valid (total 4/100), syntax=36/80 (45.0%), dups=6, fs_copy=26 (46.9s)
+[gemma4_12b_inst_completion_r1] round  6: + 0 unique valid (total 4/100), syntax=43/96 (44.8%), dups=9, fs_copy=30 (52.6s)
+[gemma4_12b_inst_completion_r1] round  7: + 0 unique valid (total 4/100), syntax=50/112 (44.6%), dups=10, fs_copy=36 (62.5s)
+[gemma4_12b_inst_completion_r1] round  8: + 1 unique valid (total 5/100), syntax=59/128 (46.1%), dups=12, fs_copy=42 (72.5s)
+[gemma4_12b_inst_completion_r1] round  9: + 1 unique valid (total 6/100), syntax=68/144 (47.2%), dups=15, fs_copy=47 (78.5s)
+[gemma4_12b_inst_completion_r1] round 10: + 1 unique valid (total 7/100), syntax=76/160 (47.5%), dups=17, fs_copy=52 (84.7s)
+[gemma4_12b_inst_completion_r1] round 11: + 0 unique valid (total 7/100), syntax=81/176 (46.0%), dups=19, fs_copy=55 (94.7s)
+[gemma4_12b_inst_completion_r1] round 12: + 0 unique valid (total 7/100), syntax=89/192 (46.4%), dups=21, fs_copy=61 (100.6s)
+[gemma4_12b_inst_completion_r1] round 13: + 0 unique valid (total 7/100), syntax=100/208 (48.1%), dups=22, fs_copy=71 (106.7s)
+[gemma4_12b_inst_completion_r1] round 14: + 1 unique valid (total 8/100), syntax=110/224 (49.1%), dups=25, fs_copy=77 (112.6s)
+[gemma4_12b_inst_completion_r1] round 15: + 0 unique valid (total 8/100), syntax=115/240 (47.9%), dups=25, fs_copy=82 (118.3s)
+[gemma4_12b_inst_completion_r1] round 16: + 0 unique valid (total 8/100), syntax=124/256 (48.4%), dups=27, fs_copy=89 (124.3s)
+[gemma4_12b_inst_completion_r1] round 17: + 0 unique valid (total 8/100), syntax=133/272 (48.9%), dups=31, fs_copy=94 (130.3s)
+[gemma4_12b_inst_completion_r1] round 18: + 1 unique valid (total 9/100), syntax=142/288 (49.3%), dups=32, fs_copy=101 (140.3s)
+[gemma4_12b_inst_completion_r1] round 19: + 0 unique valid (total 9/100), syntax=148/304 (48.7%), dups=35, fs_copy=104 (150.4s)
+[gemma4_12b_inst_completion_r1] round 20: + 0 unique valid (total 9/100), syntax=157/320 (49.1%), dups=40, fs_copy=108 (156.7s)
+[gemma4_12b_inst_completion_r1] round 21: + 0 unique valid (total 9/100), syntax=167/336 (49.7%), dups=42, fs_copy=116 (166.8s)
+[gemma4_12b_inst_completion_r1] round 22: + 0 unique valid (total 9/100), syntax=173/352 (49.1%), dups=45, fs_copy=119 (177.0s)
+[gemma4_12b_inst_completion_r1] round 23: + 0 unique valid (total 9/100), syntax=183/368 (49.7%), dups=48, fs_copy=126 (183.0s)
+[gemma4_12b_inst_completion_r1] round 24: + 0 unique valid (total 9/100), syntax=189/384 (49.2%), dups=49, fs_copy=131 (189.2s)
+[gemma4_12b_inst_completion_r1] round 25: + 0 unique valid (total 9/100), syntax=197/400 (49.2%), dups=53, fs_copy=135 (195.2s)
+[gemma4_12b_inst_completion_r1] round 26: + 0 unique valid (total 9/100), syntax=205/416 (49.3%), dups=54, fs_copy=142 (200.9s)
+[gemma4_12b_inst_completion_r1] round 27: + 0 unique valid (total 9/100), syntax=212/432 (49.1%), dups=56, fs_copy=147 (207.1s)
+[gemma4_12b_inst_completion_r1] round 28: + 0 unique valid (total 9/100), syntax=221/448 (49.3%), dups=57, fs_copy=155 (212.9s)
+[gemma4_12b_inst_completion_r1] round 29: + 0 unique valid (total 9/100), syntax=233/464 (50.2%), dups=62, fs_copy=162 (219.0s)
+[gemma4_12b_inst_completion_r1] round 30: + 0 unique valid (total 9/100), syntax=241/480 (50.2%), dups=64, fs_copy=168 (225.0s)
+[gemma4_12b_inst_completion_r1] round 31: + 1 unique valid (total 10/100), syntax=249/496 (50.2%), dups=68, fs_copy=171 (235.1s)
+[gemma4_12b_inst_completion_r1] round 32: + 0 unique valid (total 10/100), syntax=259/512 (50.6%), dups=72, fs_copy=177 (245.1s)
+[gemma4_12b_inst_completion_r1] round 33: + 0 unique valid (total 10/100), syntax=268/528 (50.8%), dups=75, fs_copy=183 (251.0s)
+[gemma4_12b_inst_completion_r1] round 34: + 0 unique valid (total 10/100), syntax=275/544 (50.6%), dups=79, fs_copy=186 (257.1s)
+[gemma4_12b_inst_completion_r1] round 35: + 0 unique valid (total 10/100), syntax=284/560 (50.7%), dups=83, fs_copy=191 (262.9s)
+[gemma4_12b_inst_completion_r1] round 36: + 0 unique valid (total 10/100), syntax=288/576 (50.0%), dups=84, fs_copy=194 (268.7s)
+[gemma4_12b_inst_completion_r1] round 37: + 0 unique valid (total 10/100), syntax=295/592 (49.8%), dups=86, fs_copy=199 (274.6s)
+[gemma4_12b_inst_completion_r1] round 38: + 0 unique valid (total 10/100), syntax=307/608 (50.5%), dups=90, fs_copy=207 (284.6s)
+[gemma4_12b_inst_completion_r1] round 39: + 0 unique valid (total 10/100), syntax=316/624 (50.6%), dups=91, fs_copy=215 (294.7s)
+[gemma4_12b_inst_completion_r1] round 40: + 0 unique valid (total 10/100), syntax=323/640 (50.5%), dups=93, fs_copy=220 (303.5s)
+[saved] out_exp1/gemma4_12b_inst_completion_r1.json (10 unique valid signals in 303.5s)
+[gemma4_12b_inst_completion_r2] round  1: + 2 unique valid (total 2/100), syntax=8/16 (50.0%), dups=2, fs_copy=4 (10.1s)
+[gemma4_12b_inst_completion_r2] round  2: + 2 unique valid (total 4/100), syntax=18/32 (56.2%), dups=4, fs_copy=10 (16.0s)
+[gemma4_12b_inst_completion_r2] round  3: + 0 unique valid (total 4/100), syntax=25/48 (52.1%), dups=7, fs_copy=14 (23.2s)
+[gemma4_12b_inst_completion_r2] round  4: + 0 unique valid (total 4/100), syntax=31/64 (48.4%), dups=8, fs_copy=19 (33.2s)
+[gemma4_12b_inst_completion_r2] round  5: + 0 unique valid (total 4/100), syntax=39/80 (48.8%), dups=12, fs_copy=23 (39.2s)
+[gemma4_12b_inst_completion_r2] round  6: + 1 unique valid (total 5/100), syntax=49/96 (51.0%), dups=16, fs_copy=28 (49.2s)
+[gemma4_12b_inst_completion_r2] round  7: + 0 unique valid (total 5/100), syntax=55/112 (49.1%), dups=18, fs_copy=32 (59.2s)
+[gemma4_12b_inst_completion_r2] round  8: + 0 unique valid (total 5/100), syntax=63/128 (49.2%), dups=22, fs_copy=36 (65.0s)
+[gemma4_12b_inst_completion_r2] round  9: + 0 unique valid (total 5/100), syntax=72/144 (50.0%), dups=24, fs_copy=43 (70.7s)
+[gemma4_12b_inst_completion_r2] round 10: + 0 unique valid (total 5/100), syntax=77/160 (48.1%), dups=25, fs_copy=47 (80.7s)
+[gemma4_12b_inst_completion_r2] round 11: + 2 unique valid (total 7/100), syntax=83/176 (47.2%), dups=27, fs_copy=49 (90.9s)
+[gemma4_12b_inst_completion_r2] round 12: + 1 unique valid (total 8/100), syntax=92/192 (47.9%), dups=31, fs_copy=53 (97.1s)
+[gemma4_12b_inst_completion_r2] round 13: + 0 unique valid (total 8/100), syntax=98/208 (47.1%), dups=32, fs_copy=58 (107.2s)
+[gemma4_12b_inst_completion_r2] round 14: + 1 unique valid (total 9/100), syntax=108/224 (48.2%), dups=35, fs_copy=64 (113.1s)
+[gemma4_12b_inst_completion_r2] round 15: + 0 unique valid (total 9/100), syntax=118/240 (49.2%), dups=37, fs_copy=72 (123.2s)
+[gemma4_12b_inst_completion_r2] round 16: + 0 unique valid (total 9/100), syntax=127/256 (49.6%), dups=39, fs_copy=79 (128.9s)
+[gemma4_12b_inst_completion_r2] round 17: + 0 unique valid (total 9/100), syntax=139/272 (51.1%), dups=42, fs_copy=88 (135.0s)
+[gemma4_12b_inst_completion_r2] round 18: + 0 unique valid (total 9/100), syntax=148/288 (51.4%), dups=47, fs_copy=92 (141.0s)
+[gemma4_12b_inst_completion_r2] round 19: + 0 unique valid (total 9/100), syntax=161/304 (53.0%), dups=53, fs_copy=99 (147.0s)
+[gemma4_12b_inst_completion_r2] round 20: + 0 unique valid (total 9/100), syntax=168/320 (52.5%), dups=55, fs_copy=104 (157.3s)
+[gemma4_12b_inst_completion_r2] round 21: + 0 unique valid (total 9/100), syntax=173/336 (51.5%), dups=57, fs_copy=107 (163.1s)
+[gemma4_12b_inst_completion_r2] round 22: + 1 unique valid (total 10/100), syntax=180/352 (51.1%), dups=59, fs_copy=111 (169.2s)
+[gemma4_12b_inst_completion_r2] round 23: + 1 unique valid (total 11/100), syntax=186/368 (50.5%), dups=60, fs_copy=115 (175.0s)
+[gemma4_12b_inst_completion_r2] round 24: + 0 unique valid (total 11/100), syntax=195/384 (50.8%), dups=63, fs_copy=121 (181.1s)
+[gemma4_12b_inst_completion_r2] round 25: + 1 unique valid (total 12/100), syntax=202/400 (50.5%), dups=65, fs_copy=125 (191.3s)
+[gemma4_12b_inst_completion_r2] round 26: + 0 unique valid (total 12/100), syntax=208/416 (50.0%), dups=66, fs_copy=130 (198.3s)
+[gemma4_12b_inst_completion_r2] round 27: + 0 unique valid (total 12/100), syntax=218/432 (50.5%), dups=68, fs_copy=138 (204.5s)
+[gemma4_12b_inst_completion_r2] round 28: + 0 unique valid (total 12/100), syntax=226/448 (50.4%), dups=70, fs_copy=144 (210.3s)
+[gemma4_12b_inst_completion_r2] round 29: + 0 unique valid (total 12/100), syntax=228/464 (49.1%), dups=71, fs_copy=145 (220.4s)
+[gemma4_12b_inst_completion_r2] round 30: + 0 unique valid (total 12/100), syntax=238/480 (49.6%), dups=74, fs_copy=152 (227.5s)
+[gemma4_12b_inst_completion_r2] round 31: + 1 unique valid (total 13/100), syntax=247/496 (49.8%), dups=77, fs_copy=157 (237.6s)
+[gemma4_12b_inst_completion_r2] round 32: + 0 unique valid (total 13/100), syntax=255/512 (49.8%), dups=81, fs_copy=161 (243.5s)
+[gemma4_12b_inst_completion_r2] round 33: + 0 unique valid (total 13/100), syntax=263/528 (49.8%), dups=86, fs_copy=164 (249.5s)
+[gemma4_12b_inst_completion_r2] round 34: + 0 unique valid (total 13/100), syntax=270/544 (49.6%), dups=89, fs_copy=168 (258.6s)
+[gemma4_12b_inst_completion_r2] round 35: + 0 unique valid (total 13/100), syntax=275/560 (49.1%), dups=90, fs_copy=172 (264.5s)
+[gemma4_12b_inst_completion_r2] round 36: + 0 unique valid (total 13/100), syntax=283/576 (49.1%), dups=92, fs_copy=178 (270.2s)
+[gemma4_12b_inst_completion_r2] round 37: + 0 unique valid (total 13/100), syntax=293/592 (49.5%), dups=97, fs_copy=183 (276.2s)
+[gemma4_12b_inst_completion_r2] round 38: + 0 unique valid (total 13/100), syntax=299/608 (49.2%), dups=98, fs_copy=188 (281.9s)
+[gemma4_12b_inst_completion_r2] round 39: + 0 unique valid (total 13/100), syntax=306/624 (49.0%), dups=101, fs_copy=192 (292.0s)
+[gemma4_12b_inst_completion_r2] round 40: + 0 unique valid (total 13/100), syntax=314/640 (49.1%), dups=101, fs_copy=200 (297.8s)
+[saved] out_exp1/gemma4_12b_inst_completion_r2.json (13 unique valid signals in 297.8s)
+[gemma4_12b_inst_chat_r1] round  1: +14 unique valid (total 14/100), syntax=14/16 (87.5%), dups=0, fs_copy=0 (10.5s)
+[gemma4_12b_inst_chat_r1] round  2: +13 unique valid (total 27/100), syntax=28/32 (87.5%), dups=1, fs_copy=0 (21.0s)
+[gemma4_12b_inst_chat_r1] round  3: +12 unique valid (total 39/100), syntax=42/48 (87.5%), dups=3, fs_copy=0 (31.6s)
+[gemma4_12b_inst_chat_r1] round  4: + 9 unique valid (total 48/100), syntax=56/64 (87.5%), dups=8, fs_copy=0 (42.1s)
+[gemma4_12b_inst_chat_r1] round  5: + 5 unique valid (total 53/100), syntax=69/80 (86.2%), dups=16, fs_copy=0 (52.6s)
+[gemma4_12b_inst_chat_r1] round  6: + 6 unique valid (total 59/100), syntax=84/96 (87.5%), dups=25, fs_copy=0 (63.0s)
+[gemma4_12b_inst_chat_r1] round  7: + 9 unique valid (total 68/100), syntax=100/112 (89.3%), dups=32, fs_copy=0 (73.5s)
+[gemma4_12b_inst_chat_r1] round  8: + 7 unique valid (total 75/100), syntax=112/128 (87.5%), dups=37, fs_copy=0 (84.1s)
+[gemma4_12b_inst_chat_r1] round  9: + 9 unique valid (total 84/100), syntax=126/144 (87.5%), dups=42, fs_copy=0 (94.6s)
+[gemma4_12b_inst_chat_r1] round 10: + 9 unique valid (total 93/100), syntax=141/160 (88.1%), dups=48, fs_copy=0 (105.1s)
+[gemma4_12b_inst_chat_r1] round 11: + 5 unique valid (total 98/100), syntax=152/174 (87.4%), dups=54, fs_copy=0 (115.5s)
+[gemma4_12b_inst_chat_r1] round 12: + 2 unique valid (total 100/100), syntax=154/176 (87.5%), dups=54, fs_copy=0 (125.6s)
+[saved] out_exp1/gemma4_12b_inst_chat_r1.json (100 unique valid signals in 125.6s)
+[gemma4_12b_inst_chat_r2] round  1: +13 unique valid (total 13/100), syntax=13/16 (81.2%), dups=0, fs_copy=0 (10.6s)
+[gemma4_12b_inst_chat_r2] round  2: +11 unique valid (total 24/100), syntax=26/32 (81.2%), dups=2, fs_copy=0 (21.2s)
+[gemma4_12b_inst_chat_r2] round  3: +11 unique valid (total 35/100), syntax=40/48 (83.3%), dups=5, fs_copy=0 (31.7s)
+[gemma4_12b_inst_chat_r2] round  4: +11 unique valid (total 46/100), syntax=53/64 (82.8%), dups=7, fs_copy=0 (42.2s)
+[gemma4_12b_inst_chat_r2] round  5: + 7 unique valid (total 53/100), syntax=67/80 (83.8%), dups=14, fs_copy=0 (52.8s)
+[gemma4_12b_inst_chat_r2] round  6: + 8 unique valid (total 61/100), syntax=82/96 (85.4%), dups=21, fs_copy=0 (63.3s)
+[gemma4_12b_inst_chat_r2] round  7: + 8 unique valid (total 69/100), syntax=97/112 (86.6%), dups=28, fs_copy=0 (73.8s)
+[gemma4_12b_inst_chat_r2] round  8: + 7 unique valid (total 76/100), syntax=111/128 (86.7%), dups=35, fs_copy=0 (84.4s)
+[gemma4_12b_inst_chat_r2] round  9: + 5 unique valid (total 81/100), syntax=126/144 (87.5%), dups=45, fs_copy=0 (94.9s)
+[gemma4_12b_inst_chat_r2] round 10: + 6 unique valid (total 87/100), syntax=139/160 (86.9%), dups=52, fs_copy=0 (105.5s)
+[gemma4_12b_inst_chat_r2] round 11: + 3 unique valid (total 90/100), syntax=150/176 (85.2%), dups=60, fs_copy=0 (116.2s)
+[gemma4_12b_inst_chat_r2] round 12: + 7 unique valid (total 97/100), syntax=163/192 (84.9%), dups=66, fs_copy=0 (127.1s)
+[gemma4_12b_inst_chat_r2] round 13: + 3 unique valid (total 100/100), syntax=168/197 (85.3%), dups=68, fs_copy=0 (137.5s)
+[saved] out_exp1/gemma4_12b_inst_chat_r2.json (100 unique valid signals in 137.5s)
+[chain] gemma rerun exit 0
+
+=== EXP 2 PROBE + STEERING: qwen3_8b (Qwen/Qwen3-8B) on 2374 Part I signals ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:43,  3.85it/s]Loading weights:   1%|          | 2/399 [00:00<01:56,  3.41it/s]Loading weights:   3%|▎         | 12/399 [00:00<00:15, 24.87it/s]Loading weights:   6%|▌         | 23/399 [00:00<00:08, 44.52it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:06, 55.68it/s]Loading weights:  11%|█▏        | 45/399 [00:00<00:04, 74.49it/s]Loading weights:  14%|█▍        | 57/399 [00:01<00:03, 86.48it/s]Loading weights:  17%|█▋        | 68/399 [00:01<00:03, 92.87it/s]Loading weights:  20%|█▉        | 79/399 [00:01<00:03, 97.38it/s]Loading weights:  23%|██▎       | 92/399 [00:01<00:03, 99.46it/s]Loading weights:  26%|██▌       | 104/399 [00:01<00:03, 98.13it/s]Loading weights:  29%|██▉       | 116/399 [00:01<00:02, 97.59it/s]Loading weights:  33%|███▎      | 130/399 [00:01<00:02, 108.82it/s]Loading weights:  36%|███▌      | 142/399 [00:01<00:02, 109.24it/s]Loading weights:  39%|███▊      | 154/399 [00:01<00:02, 111.42it/s]Loading weights:  42%|████▏     | 166/399 [00:02<00:02, 109.43it/s]Loading weights:  45%|████▍     | 178/399 [00:02<00:01, 110.90it/s]Loading weights:  48%|████▊     | 190/399 [00:02<00:01, 105.07it/s]Loading weights:  51%|█████     | 203/399 [00:02<00:01, 105.19it/s]Loading weights:  54%|█████▍    | 215/399 [00:02<00:01, 102.55it/s]Loading weights:  57%|█████▋    | 226/399 [00:02<00:01, 104.21it/s]Loading weights:  59%|█████▉    | 237/399 [00:02<00:01, 104.00it/s]Loading weights:  62%|██████▏   | 248/399 [00:02<00:01, 104.97it/s]Loading weights:  65%|██████▍   | 259/399 [00:02<00:01, 105.16it/s]Loading weights:  68%|██████▊   | 273/399 [00:03<00:01, 114.62it/s]Loading weights:  71%|███████▏  | 285/399 [00:03<00:01, 110.93it/s]Loading weights:  75%|███████▍  | 298/399 [00:03<00:00, 116.07it/s]Loading weights:  78%|███████▊  | 310/399 [00:03<00:00, 116.66it/s]Loading weights:  81%|████████  | 323/399 [00:03<00:00, 113.32it/s]Loading weights:  84%|████████▍ | 335/399 [00:03<00:00, 107.89it/s]Loading weights:  87%|████████▋ | 346/399 [00:03<00:00, 107.67it/s]Loading weights:  89%|████████▉ | 357/399 [00:03<00:00, 100.10it/s]Loading weights:  92%|█████████▏| 369/399 [00:03<00:00, 105.04it/s]Loading weights:  96%|█████████▌| 383/399 [00:04<00:00, 114.25it/s]Loading weights:  99%|█████████▉| 395/399 [00:04<00:00, 113.21it/s]Loading weights: 100%|██████████| 399/399 [00:04<00:00, 94.73it/s] 
+[probe] Extracted activations shape=(2374, 36, 4096) in 21.2s
+  layer  0/35: R2(mom_60d)=0.1692  R2(pc1)=0.1466
+  layer  4/35: R2(mom_60d)=0.3327  R2(pc1)=0.3314
+  layer  8/35: R2(mom_60d)=0.3436  R2(pc1)=0.3378
+  layer 12/35: R2(mom_60d)=0.2991  R2(pc1)=0.3323
+  layer 16/35: R2(mom_60d)=0.2925  R2(pc1)=0.3153
+  layer 20/35: R2(mom_60d)=0.2914  R2(pc1)=0.2932
+  layer 24/35: R2(mom_60d)=0.2921  R2(pc1)=0.3330
+  layer 28/35: R2(mom_60d)=0.3546  R2(pc1)=0.3760
+  layer 32/35: R2(mom_60d)=0.3510  R2(pc1)=0.3761
+  layer 35/35: R2(mom_60d)=0.3539  R2(pc1)=0.3780
+[probe] Peak steering layer l*=27/35: R2(mom_60d)=0.3542, R2(pc1)=0.3798
+[steer_qwen3_8b_mom_m1_5] round  1: +13 (total 13/100), syntax=23/24 (95.8%) (3.2s)
+[steer_qwen3_8b_mom_m1_5] round  2: + 5 (total 18/100), syntax=43/48 (89.6%) (6.0s)
+[steer_qwen3_8b_mom_m1_5] round  3: + 9 (total 27/100), syntax=65/72 (90.3%) (8.9s)
+[steer_qwen3_8b_mom_m1_5] round  4: + 7 (total 34/100), syntax=87/96 (90.6%) (12.2s)
+[steer_qwen3_8b_mom_m1_5] round  5: + 5 (total 39/100), syntax=107/120 (89.2%) (15.2s)
+[steer_qwen3_8b_mom_m1_5] round  6: + 7 (total 46/100), syntax=130/144 (90.3%) (18.2s)
+[steer_qwen3_8b_mom_m1_5] round  7: + 6 (total 52/100), syntax=150/168 (89.3%) (21.2s)
+[steer_qwen3_8b_mom_m1_5] round  8: + 3 (total 55/100), syntax=170/192 (88.5%) (24.6s)
+[steer_qwen3_8b_mom_m1_5] round  9: + 0 (total 55/100), syntax=191/216 (88.4%) (27.5s)
+[steer_qwen3_8b_mom_m1_5] round 10: + 4 (total 59/100), syntax=214/240 (89.2%) (30.3s)
+[steer_qwen3_8b_mom_m1_5] round 11: + 3 (total 62/100), syntax=237/264 (89.8%) (33.4s)
+[steer_qwen3_8b_mom_m1_5] round 12: + 2 (total 64/100), syntax=258/288 (89.6%) (36.3s)
+[steer_qwen3_8b_mom_m1_5] round 13: + 1 (total 65/100), syntax=278/312 (89.1%) (39.7s)
+[steer_qwen3_8b_mom_m1_5] round 14: + 3 (total 68/100), syntax=299/336 (89.0%) (43.0s)
+[steer_qwen3_8b_mom_m1_5] round 15: + 3 (total 71/100), syntax=320/360 (88.9%) (46.4s)
+[steer_qwen3_8b_mom_m1_5] round 16: + 5 (total 76/100), syntax=341/384 (88.8%) (49.9s)
+[steer_qwen3_8b_mom_m1_5] round 17: + 5 (total 81/100), syntax=362/408 (88.7%) (52.7s)
+[steer_qwen3_8b_mom_m1_5] round 18: + 5 (total 86/100), syntax=385/432 (89.1%) (55.8s)
+[steer_qwen3_8b_mom_m1_5] round 19: + 4 (total 90/100), syntax=407/456 (89.3%) (60.4s)
+[steer_qwen3_8b_mom_m1_5] round 20: + 2 (total 92/100), syntax=420/476 (88.2%) (63.7s)
+[steer_qwen3_8b_mom_p0_0] round  1: +22 (total 22/100), syntax=24/24 (100.0%) (3.8s)
+[steer_qwen3_8b_mom_p0_0] round  2: +19 (total 41/100), syntax=47/48 (97.9%) (7.7s)
+[steer_qwen3_8b_mom_p0_0] round  3: +15 (total 56/100), syntax=71/72 (98.6%) (11.6s)
+[steer_qwen3_8b_mom_p0_0] round  4: + 8 (total 64/100), syntax=95/96 (99.0%) (14.6s)
+[steer_qwen3_8b_mom_p0_0] round  5: + 8 (total 72/100), syntax=119/120 (99.2%) (17.8s)
+[steer_qwen3_8b_mom_p0_0] round  6: +10 (total 82/100), syntax=142/144 (98.6%) (21.2s)
+[steer_qwen3_8b_mom_p0_0] round  7: + 5 (total 87/100), syntax=165/168 (98.2%) (24.6s)
+[steer_qwen3_8b_mom_p0_0] round  8: + 9 (total 96/100), syntax=188/192 (97.9%) (28.4s)
+[steer_qwen3_8b_mom_p0_0] round  9: + 2 (total 98/100), syntax=196/200 (98.0%) (31.2s)
+[steer_qwen3_8b_mom_p0_0] round 10: + 1 (total 99/100), syntax=204/208 (98.1%) (34.0s)
+[steer_qwen3_8b_mom_p0_0] round 11: + 1 (total 100/100), syntax=205/209 (98.1%) (37.2s)
+[steer_qwen3_8b_mom_p0_5] round  1: +24 (total 24/100), syntax=24/24 (100.0%) (3.7s)
+[steer_qwen3_8b_mom_p0_5] round  2: +15 (total 39/100), syntax=48/48 (100.0%) (7.5s)
+[steer_qwen3_8b_mom_p0_5] round  3: +11 (total 50/100), syntax=70/72 (97.2%) (11.6s)
+[steer_qwen3_8b_mom_p0_5] round  4: +12 (total 62/100), syntax=94/96 (97.9%) (15.3s)
+[steer_qwen3_8b_mom_p0_5] round  5: +17 (total 79/100), syntax=118/120 (98.3%) (19.3s)
+[steer_qwen3_8b_mom_p0_5] round  6: +12 (total 91/100), syntax=142/144 (98.6%) (23.3s)
+[steer_qwen3_8b_mom_p0_5] round  7: + 7 (total 98/100), syntax=159/162 (98.1%) (27.4s)
+[steer_qwen3_8b_mom_p0_5] round  8: + 2 (total 100/100), syntax=162/165 (98.2%) (31.1s)
+[steer_qwen3_8b_mom_p1_0] round  1: +22 (total 22/100), syntax=24/24 (100.0%) (3.7s)
+[steer_qwen3_8b_mom_p1_0] round  2: +14 (total 36/100), syntax=48/48 (100.0%) (7.5s)
+[steer_qwen3_8b_mom_p1_0] round  3: +13 (total 49/100), syntax=70/72 (97.2%) (11.7s)
+[steer_qwen3_8b_mom_p1_0] round  4: +13 (total 62/100), syntax=94/96 (97.9%) (15.9s)
+[steer_qwen3_8b_mom_p1_0] round  5: +12 (total 74/100), syntax=117/120 (97.5%) (20.1s)
+[steer_qwen3_8b_mom_p1_0] round  6: +16 (total 90/100), syntax=141/144 (97.9%) (25.1s)
+[steer_qwen3_8b_mom_p1_0] round  7: +10 (total 100/100), syntax=161/164 (98.2%) (28.9s)
+[steer_qwen3_8b_mom_p1_5] round  1: +19 (total 19/100), syntax=22/24 (91.7%) (4.8s)
+[steer_qwen3_8b_mom_p1_5] round  2: +17 (total 36/100), syntax=46/48 (95.8%) (9.2s)
+[steer_qwen3_8b_mom_p1_5] round  3: +16 (total 52/100), syntax=70/72 (97.2%) (13.2s)
+[steer_qwen3_8b_mom_p1_5] round  4: +13 (total 65/100), syntax=94/96 (97.9%) (18.3s)
+[steer_qwen3_8b_mom_p1_5] round  5: +14 (total 79/100), syntax=118/120 (98.3%) (22.7s)
+[steer_qwen3_8b_mom_p1_5] round  6: +14 (total 93/100), syntax=142/144 (98.6%) (27.4s)
+[steer_qwen3_8b_mom_p1_5] round  7: + 7 (total 100/100), syntax=149/151 (98.7%) (31.8s)
+[steer_qwen3_8b_mom_p2_0] round  1: +23 (total 23/100), syntax=24/24 (100.0%) (4.9s)
+[steer_qwen3_8b_mom_p2_0] round  2: +19 (total 42/100), syntax=48/48 (100.0%) (10.0s)
+[steer_qwen3_8b_mom_p2_0] round  3: +21 (total 63/100), syntax=72/72 (100.0%) (14.8s)
+[steer_qwen3_8b_mom_p2_0] round  4: +16 (total 79/100), syntax=95/96 (99.0%) (20.5s)
+[steer_qwen3_8b_mom_p2_0] round  5: +19 (total 98/100), syntax=118/120 (98.3%) (26.2s)
+[steer_qwen3_8b_mom_p2_0] round  6: + 2 (total 100/100), syntax=120/123 (97.6%) (31.6s)
+[steer_qwen3_8b_mom_p3_0] round  1: +16 (total 16/100), syntax=16/24 (66.7%) (5.8s)
+[steer_qwen3_8b_mom_p3_0] round  2: +15 (total 31/100), syntax=31/48 (64.6%) (11.7s)
+[steer_qwen3_8b_mom_p3_0] round  3: +14 (total 45/100), syntax=45/72 (62.5%) (17.6s)
+[steer_qwen3_8b_mom_p3_0] round  4: +16 (total 61/100), syntax=61/96 (63.5%) (23.4s)
+[steer_qwen3_8b_mom_p3_0] round  5: +20 (total 81/100), syntax=81/120 (67.5%) (29.2s)
+[steer_qwen3_8b_mom_p3_0] round  6: +14 (total 95/100), syntax=95/144 (66.0%) (35.0s)
+[steer_qwen3_8b_mom_p3_0] round  7: + 5 (total 100/100), syntax=100/151 (66.2%) (40.4s)
+[steer_qwen3_8b_mom_p5_0] round  1: + 2 (total 2/100), syntax=2/24 (8.3%) (5.8s)
+[steer_qwen3_8b_mom_p5_0] round  2: + 1 (total 3/100), syntax=3/48 (6.2%) (11.7s)
+[steer_qwen3_8b_mom_p5_0] round  3: + 3 (total 6/100), syntax=6/72 (8.3%) (17.5s)
+[steer_qwen3_8b_mom_p5_0] round  4: + 0 (total 6/100), syntax=6/96 (6.2%) (23.4s)
+[steer_qwen3_8b_mom_p5_0] round  5: + 2 (total 8/100), syntax=8/120 (6.7%) (29.2s)
+[steer_qwen3_8b_mom_p5_0] round  6: + 3 (total 11/100), syntax=11/144 (7.6%) (35.0s)
+[steer_qwen3_8b_mom_p5_0] round  7: + 1 (total 12/100), syntax=12/168 (7.1%) (40.9s)
+[steer_qwen3_8b_mom_p5_0] round  8: + 0 (total 12/100), syntax=12/192 (6.2%) (46.7s)
+[steer_qwen3_8b_mom_p5_0] round  9: + 2 (total 14/100), syntax=14/216 (6.5%) (52.6s)
+[steer_qwen3_8b_mom_p5_0] round 10: + 1 (total 15/100), syntax=15/240 (6.2%) (58.4s)
+[steer_qwen3_8b_mom_p5_0] round 11: + 3 (total 18/100), syntax=18/264 (6.8%) (64.3s)
+[steer_qwen3_8b_mom_p5_0] round 12: + 2 (total 20/100), syntax=20/288 (6.9%) (70.2s)
+[steer_qwen3_8b_mom_p5_0] round 13: + 0 (total 20/100), syntax=20/312 (6.4%) (76.1s)
+[steer_qwen3_8b_mom_p5_0] round 14: + 2 (total 22/100), syntax=22/336 (6.5%) (81.9s)
+[steer_qwen3_8b_mom_p5_0] round 15: + 3 (total 25/100), syntax=25/360 (6.9%) (87.7s)
+[steer_qwen3_8b_mom_p5_0] round 16: + 5 (total 30/100), syntax=30/384 (7.8%) (93.6s)
+[steer_qwen3_8b_mom_p5_0] round 17: + 1 (total 31/100), syntax=31/408 (7.6%) (99.4s)
+[steer_qwen3_8b_mom_p5_0] round 18: + 1 (total 32/100), syntax=32/432 (7.4%) (105.3s)
+[steer_qwen3_8b_mom_p5_0] round 19: + 1 (total 33/100), syntax=33/456 (7.2%) (111.1s)
+[steer_qwen3_8b_mom_p5_0] round 20: + 1 (total 34/100), syntax=34/480 (7.1%) (116.9s)
+[steer_qwen3_8b_mom_p8_0] round  1: + 0 (total 0/100), syntax=0/24 (0.0%) (5.8s)
+[steer_qwen3_8b_mom_p8_0] round  2: + 0 (total 0/100), syntax=0/48 (0.0%) (11.6s)
+[steer_qwen3_8b_mom_p8_0] round  3: + 0 (total 0/100), syntax=0/72 (0.0%) (17.5s)
+[steer_qwen3_8b_mom_p8_0] round  4: + 0 (total 0/100), syntax=0/96 (0.0%) (23.3s)
+[steer_qwen3_8b_mom_p8_0] round  5: + 0 (total 0/100), syntax=0/120 (0.0%) (29.1s)
+[steer_qwen3_8b_mom_p8_0] round  6: + 0 (total 0/100), syntax=0/144 (0.0%) (35.0s)
+[steer_qwen3_8b_mom_p8_0] round  7: + 0 (total 0/100), syntax=0/168 (0.0%) (40.9s)
+[steer_qwen3_8b_mom_p8_0] round  8: + 0 (total 0/100), syntax=0/192 (0.0%) (46.7s)
+[steer_qwen3_8b_mom_p8_0] round  9: + 0 (total 0/100), syntax=0/216 (0.0%) (52.6s)
+[steer_qwen3_8b_mom_p8_0] round 10: + 0 (total 0/100), syntax=0/240 (0.0%) (58.4s)
+[steer_qwen3_8b_mom_p8_0] round 11: + 0 (total 0/100), syntax=0/264 (0.0%) (64.3s)
+[steer_qwen3_8b_mom_p8_0] round 12: + 0 (total 0/100), syntax=0/288 (0.0%) (70.2s)
+[steer_qwen3_8b_mom_p8_0] round 13: + 0 (total 0/100), syntax=0/312 (0.0%) (76.1s)
+[steer_qwen3_8b_mom_p8_0] round 14: + 0 (total 0/100), syntax=0/336 (0.0%) (81.9s)
+[steer_qwen3_8b_mom_p8_0] round 15: + 0 (total 0/100), syntax=0/360 (0.0%) (87.8s)
+[steer_qwen3_8b_mom_p8_0] round 16: + 0 (total 0/100), syntax=0/384 (0.0%) (93.7s)
+[steer_qwen3_8b_mom_p8_0] round 17: + 0 (total 0/100), syntax=0/408 (0.0%) (99.5s)
+[steer_qwen3_8b_mom_p8_0] round 18: + 0 (total 0/100), syntax=0/432 (0.0%) (105.3s)
+[steer_qwen3_8b_mom_p8_0] round 19: + 0 (total 0/100), syntax=0/456 (0.0%) (111.2s)
+[steer_qwen3_8b_mom_p8_0] round 20: + 0 (total 0/100), syntax=0/480 (0.0%) (117.0s)
+[steer_qwen3_8b_rand_p1_0] round  1: +20 (total 20/100), syntax=24/24 (100.0%) (3.9s)
+[steer_qwen3_8b_rand_p1_0] round  2: +19 (total 39/100), syntax=47/48 (97.9%) (7.8s)
+[steer_qwen3_8b_rand_p1_0] round  3: +14 (total 53/100), syntax=71/72 (98.6%) (11.7s)
+[steer_qwen3_8b_rand_p1_0] round  4: +13 (total 66/100), syntax=94/96 (97.9%) (15.1s)
+[steer_qwen3_8b_rand_p1_0] round  5: +11 (total 77/100), syntax=118/120 (98.3%) (18.5s)
+[steer_qwen3_8b_rand_p1_0] round  6: +12 (total 89/100), syntax=142/144 (98.6%) (21.8s)
+[steer_qwen3_8b_rand_p1_0] round  7: +11 (total 100/100), syntax=157/159 (98.7%) (25.6s)
+[steer_qwen3_8b_rand_p2_0] round  1: +22 (total 22/100), syntax=24/24 (100.0%) (4.7s)
+[steer_qwen3_8b_rand_p2_0] round  2: +18 (total 40/100), syntax=45/48 (93.8%) (8.0s)
+[steer_qwen3_8b_rand_p2_0] round  3: +19 (total 59/100), syntax=69/72 (95.8%) (12.1s)
+[steer_qwen3_8b_rand_p2_0] round  4: +16 (total 75/100), syntax=93/96 (96.9%) (15.5s)
+[steer_qwen3_8b_rand_p2_0] round  5: +15 (total 90/100), syntax=116/120 (96.7%) (19.0s)
+[steer_qwen3_8b_rand_p2_0] round  6: +10 (total 100/100), syntax=127/131 (96.9%) (22.4s)
+[steer_qwen3_8b_rand_p5_0] round  1: + 8 (total 8/100), syntax=8/24 (33.3%) (4.9s)
+[steer_qwen3_8b_rand_p5_0] round  2: + 8 (total 16/100), syntax=16/48 (33.3%) (9.2s)
+[steer_qwen3_8b_rand_p5_0] round  3: + 8 (total 24/100), syntax=24/72 (33.3%) (13.9s)
+[steer_qwen3_8b_rand_p5_0] round  4: + 7 (total 31/100), syntax=31/96 (32.3%) (18.4s)
+[steer_qwen3_8b_rand_p5_0] round  5: +12 (total 43/100), syntax=43/120 (35.8%) (22.8s)
+[steer_qwen3_8b_rand_p5_0] round  6: +11 (total 54/100), syntax=54/144 (37.5%) (27.1s)
+[steer_qwen3_8b_rand_p5_0] round  7: +10 (total 64/100), syntax=64/168 (38.1%) (31.4s)
+[steer_qwen3_8b_rand_p5_0] round  8: + 9 (total 73/100), syntax=74/192 (38.5%) (35.8s)
+[steer_qwen3_8b_rand_p5_0] round  9: + 9 (total 82/100), syntax=83/216 (38.4%) (40.2s)
+[steer_qwen3_8b_rand_p5_0] round 10: +10 (total 92/100), syntax=93/240 (38.8%) (46.1s)
+[steer_qwen3_8b_rand_p5_0] round 11: + 8 (total 100/100), syntax=101/253 (39.9%) (50.5s)
+[steer_qwen3_8b_negprompt] round  1: +19 (total 19/100), syntax=22/24 (91.7%) (3.9s)
+[steer_qwen3_8b_negprompt] round  2: +15 (total 34/100), syntax=46/48 (95.8%) (8.1s)
+[steer_qwen3_8b_negprompt] round  3: +11 (total 45/100), syntax=69/72 (95.8%) (12.8s)
+[steer_qwen3_8b_negprompt] round  4: +12 (total 57/100), syntax=93/96 (96.9%) (16.5s)
+[steer_qwen3_8b_negprompt] round  5: +13 (total 70/100), syntax=117/120 (97.5%) (20.6s)
+[steer_qwen3_8b_negprompt] round  6: +12 (total 82/100), syntax=140/144 (97.2%) (23.8s)
+[steer_qwen3_8b_negprompt] round  7: + 6 (total 88/100), syntax=164/168 (97.6%) (27.9s)
+[steer_qwen3_8b_negprompt] round  8: + 6 (total 94/100), syntax=187/192 (97.4%) (32.3s)
+[steer_qwen3_8b_negprompt] round  9: + 6 (total 100/100), syntax=197/202 (97.5%) (35.5s)
+
+=== EXP 2 PROBE + STEERING: llama31_8b (meta-llama/Llama-3.1-8B-Instruct) on 2374 Part I signals ===
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:03<19:16,  3.99s/it]Loading weights:   1%|          | 2/291 [00:07<17:36,  3.66s/it]Loading weights:   1%|          | 3/291 [00:07<10:21,  2.16s/it]Loading weights:   2%|▏         | 5/291 [00:08<04:59,  1.05s/it]Loading weights:   2%|▏         | 6/291 [00:08<04:03,  1.17it/s]Loading weights:   3%|▎         | 9/291 [00:08<01:54,  2.46it/s]Loading weights:   3%|▎         | 10/291 [00:08<01:37,  2.89it/s]Loading weights:   4%|▍         | 13/291 [00:09<01:09,  4.01it/s]Loading weights:   5%|▍         | 14/291 [00:09<01:17,  3.59it/s]Loading weights:   5%|▌         | 15/291 [00:10<01:23,  3.30it/s]Loading weights:   6%|▌         | 18/291 [00:10<00:49,  5.51it/s]Loading weights:   7%|▋         | 20/291 [00:10<00:39,  6.78it/s]Loading weights:   8%|▊         | 22/291 [00:10<00:43,  6.22it/s]Loading weights:   8%|▊         | 23/291 [00:11<00:52,  5.06it/s]Loading weights:   8%|▊         | 24/291 [00:11<01:02,  4.27it/s]Loading weights:   9%|▉         | 27/291 [00:11<00:38,  6.83it/s]Loading weights:  10%|▉         | 29/291 [00:11<00:32,  8.03it/s]Loading weights:  11%|█         | 31/291 [00:12<00:37,  6.98it/s]Loading weights:  11%|█         | 32/291 [00:12<00:48,  5.35it/s]Loading weights:  11%|█▏        | 33/291 [00:12<00:58,  4.42it/s]Loading weights:  12%|█▏        | 36/291 [00:12<00:35,  7.09it/s]Loading weights:  13%|█▎        | 38/291 [00:13<00:30,  8.36it/s]Loading weights:  14%|█▎        | 40/291 [00:13<00:35,  7.10it/s]Loading weights:  14%|█▍        | 41/291 [00:13<00:46,  5.36it/s]Loading weights:  14%|█▍        | 42/291 [00:14<00:56,  4.38it/s]Loading weights:  15%|█▌        | 45/291 [00:14<00:35,  6.95it/s]Loading weights:  16%|█▌        | 47/291 [00:14<00:29,  8.18it/s]Loading weights:  17%|█▋        | 49/291 [00:14<00:34,  6.96it/s]Loading weights:  17%|█▋        | 50/291 [00:15<00:45,  5.29it/s]Loading weights:  18%|█▊        | 51/291 [00:15<00:55,  4.32it/s]Loading weights:  19%|█▊        | 54/291 [00:15<00:34,  6.95it/s]Loading weights:  19%|█▉        | 56/291 [00:16<00:28,  8.27it/s]Loading weights:  20%|█▉        | 58/291 [00:16<00:32,  7.18it/s]Loading weights:  21%|██        | 60/291 [00:17<00:48,  4.78it/s]Loading weights:  22%|██▏       | 63/291 [00:17<00:33,  6.89it/s]Loading weights:  22%|██▏       | 65/291 [00:17<00:28,  7.85it/s]Loading weights:  23%|██▎       | 67/291 [00:17<00:32,  6.86it/s]Loading weights:  24%|██▎       | 69/291 [00:18<00:46,  4.74it/s]Loading weights:  25%|██▍       | 72/291 [00:18<00:32,  6.76it/s]Loading weights:  25%|██▌       | 74/291 [00:18<00:27,  7.83it/s]Loading weights:  26%|██▌       | 76/291 [00:19<00:31,  6.92it/s]Loading weights:  27%|██▋       | 78/291 [00:19<00:44,  4.73it/s]Loading weights:  28%|██▊       | 81/291 [00:20<00:31,  6.77it/s]Loading weights:  29%|██▊       | 83/291 [00:20<00:26,  7.89it/s]Loading weights:  29%|██▉       | 85/291 [00:20<00:29,  7.07it/s]Loading weights:  30%|██▉       | 87/291 [00:21<00:41,  4.93it/s]Loading weights:  31%|███       | 90/291 [00:21<00:28,  7.03it/s]Loading weights:  32%|███▏      | 92/291 [00:21<00:24,  8.16it/s]Loading weights:  32%|███▏      | 94/291 [00:21<00:27,  7.20it/s]Loading weights:  33%|███▎      | 96/291 [00:22<00:39,  4.90it/s]Loading weights:  34%|███▍      | 99/291 [00:22<00:27,  6.97it/s]Loading weights:  35%|███▍      | 101/291 [00:22<00:23,  8.11it/s]Loading weights:  35%|███▌      | 103/291 [00:23<00:26,  7.18it/s]Loading weights:  36%|███▌      | 105/291 [00:24<00:38,  4.85it/s]Loading weights:  37%|███▋      | 108/291 [00:24<00:26,  6.91it/s]Loading weights:  38%|███▊      | 110/291 [00:24<00:22,  8.03it/s]Loading weights:  38%|███▊      | 112/291 [00:24<00:25,  7.14it/s]Loading weights:  39%|███▉      | 114/291 [00:25<00:35,  4.96it/s]Loading weights:  40%|████      | 117/291 [00:25<00:24,  7.00it/s]Loading weights:  41%|████      | 119/291 [00:25<00:21,  8.08it/s]Loading weights:  42%|████▏     | 121/291 [00:26<00:23,  7.21it/s]Loading weights:  42%|████▏     | 123/291 [00:26<00:34,  4.90it/s]Loading weights:  43%|████▎     | 126/291 [00:26<00:23,  6.97it/s]Loading weights:  44%|████▍     | 128/291 [00:27<00:20,  8.03it/s]Loading weights:  45%|████▍     | 130/291 [00:27<00:22,  7.07it/s]Loading weights:  45%|████▌     | 132/291 [00:28<00:33,  4.80it/s]Loading weights:  46%|████▋     | 135/291 [00:28<00:22,  6.81it/s]Loading weights:  47%|████▋     | 137/291 [00:28<00:19,  7.90it/s]Loading weights:  48%|████▊     | 139/291 [00:28<00:21,  7.07it/s]Loading weights:  48%|████▊     | 141/291 [00:29<00:30,  4.85it/s]Loading weights:  49%|████▉     | 144/291 [00:29<00:23,  6.33it/s]Loading weights:  51%|█████     | 148/291 [00:30<00:19,  7.51it/s]Loading weights:  51%|█████     | 149/291 [00:30<00:23,  6.06it/s]Loading weights:  52%|█████▏    | 150/291 [00:30<00:28,  5.02it/s]Loading weights:  53%|█████▎    | 153/291 [00:31<00:18,  7.32it/s]Loading weights:  53%|█████▎    | 155/291 [00:31<00:15,  8.51it/s]Loading weights:  54%|█████▍    | 157/291 [00:31<00:18,  7.37it/s]Loading weights:  55%|█████▍    | 159/291 [00:32<00:26,  4.90it/s]Loading weights:  56%|█████▌    | 162/291 [00:32<00:18,  6.98it/s]Loading weights:  56%|█████▋    | 164/291 [00:32<00:15,  8.11it/s]Loading weights:  57%|█████▋    | 166/291 [00:33<00:17,  7.01it/s]Loading weights:  58%|█████▊    | 168/291 [00:33<00:25,  4.78it/s]Loading weights:  59%|█████▉    | 171/291 [00:33<00:17,  6.82it/s]Loading weights:  59%|█████▉    | 173/291 [00:34<00:14,  7.94it/s]Loading weights:  60%|██████    | 175/291 [00:34<00:16,  7.08it/s]Loading weights:  61%|██████    | 177/291 [00:35<00:23,  4.85it/s]Loading weights:  62%|██████▏   | 180/291 [00:35<00:16,  6.94it/s]Loading weights:  63%|██████▎   | 182/291 [00:35<00:13,  7.98it/s]Loading weights:  63%|██████▎   | 184/291 [00:35<00:14,  7.14it/s]Loading weights:  64%|██████▍   | 186/291 [00:36<00:21,  4.93it/s]Loading weights:  65%|██████▍   | 189/291 [00:36<00:14,  7.00it/s]Loading weights:  66%|██████▌   | 191/291 [00:36<00:12,  8.15it/s]Loading weights:  66%|██████▋   | 193/291 [00:37<00:13,  7.11it/s]Loading weights:  67%|██████▋   | 195/291 [00:37<00:19,  4.90it/s]Loading weights:  68%|██████▊   | 198/291 [00:38<00:13,  6.94it/s]Loading weights:  69%|██████▊   | 200/291 [00:38<00:11,  8.08it/s]Loading weights:  69%|██████▉   | 202/291 [00:38<00:12,  7.18it/s]Loading weights:  70%|███████   | 204/291 [00:39<00:17,  4.87it/s]Loading weights:  71%|███████   | 207/291 [00:39<00:12,  6.91it/s]Loading weights:  72%|███████▏  | 209/291 [00:39<00:10,  8.00it/s]Loading weights:  73%|███████▎  | 211/291 [00:39<00:11,  7.17it/s]Loading weights:  73%|███████▎  | 213/291 [00:40<00:16,  4.87it/s]Loading weights:  74%|███████▍  | 216/291 [00:40<00:10,  6.90it/s]Loading weights:  75%|███████▍  | 218/291 [00:40<00:09,  8.03it/s]Loading weights:  76%|███████▌  | 220/291 [00:41<00:09,  7.19it/s]Loading weights:  76%|███████▋  | 222/291 [00:41<00:13,  4.95it/s]Loading weights:  77%|███████▋  | 225/291 [00:42<00:09,  7.05it/s]Loading weights:  78%|███████▊  | 227/291 [00:42<00:07,  8.19it/s]Loading weights:  79%|███████▊  | 229/291 [00:42<00:08,  7.27it/s]Loading weights:  79%|███████▉  | 231/291 [00:43<00:12,  4.98it/s]Loading weights:  80%|████████  | 234/291 [00:43<00:08,  7.12it/s]Loading weights:  81%|████████  | 236/291 [00:43<00:06,  8.29it/s]Loading weights:  82%|████████▏ | 238/291 [00:43<00:07,  7.31it/s]Loading weights:  82%|████████▏ | 240/291 [00:44<00:10,  4.92it/s]Loading weights:  84%|████████▎ | 243/291 [00:44<00:06,  7.02it/s]Loading weights:  84%|████████▍ | 245/291 [00:44<00:05,  8.17it/s]Loading weights:  85%|████████▍ | 247/291 [00:45<00:06,  7.25it/s]Loading weights:  86%|████████▌ | 249/291 [00:46<00:08,  4.98it/s]Loading weights:  87%|████████▋ | 252/291 [00:46<00:05,  7.06it/s]Loading weights:  87%|████████▋ | 254/291 [00:46<00:04,  8.19it/s]Loading weights:  88%|████████▊ | 256/291 [00:46<00:04,  7.30it/s]Loading weights:  89%|████████▊ | 258/291 [00:47<00:06,  4.97it/s]Loading weights:  90%|████████▉ | 261/291 [00:47<00:04,  7.03it/s]Loading weights:  90%|█████████ | 263/291 [00:47<00:03,  8.18it/s]Loading weights:  91%|█████████ | 265/291 [00:47<00:03,  7.27it/s]Loading weights:  92%|█████████▏| 267/291 [00:48<00:04,  5.00it/s]Loading weights:  93%|█████████▎| 270/291 [00:48<00:02,  7.10it/s]Loading weights:  93%|█████████▎| 272/291 [00:48<00:02,  8.21it/s]Loading weights:  94%|█████████▍| 274/291 [00:49<00:02,  7.21it/s]Loading weights:  95%|█████████▍| 276/291 [00:50<00:02,  5.00it/s]Loading weights:  96%|█████████▌| 279/291 [00:50<00:01,  7.11it/s]Loading weights:  97%|█████████▋| 281/291 [00:50<00:01,  8.23it/s]Loading weights:  97%|█████████▋| 283/291 [00:50<00:01,  7.22it/s]Loading weights:  98%|█████████▊| 285/291 [00:51<00:01,  4.97it/s]Loading weights:  99%|█████████▉| 288/291 [00:51<00:00,  7.06it/s]Loading weights: 100%|█████████▉| 290/291 [00:51<00:00,  8.24it/s]Loading weights: 100%|██████████| 291/291 [00:51<00:00,  5.63it/s]
+[probe] Extracted activations shape=(2374, 32, 4096) in 18.9s
+  layer  0/31: R2(mom_60d)=0.1816  R2(pc1)=0.1611
+  layer  4/31: R2(mom_60d)=0.3459  R2(pc1)=0.3458
+  layer  8/31: R2(mom_60d)=0.3014  R2(pc1)=0.3185
+  layer 12/31: R2(mom_60d)=0.3354  R2(pc1)=0.3241
+  layer 16/31: R2(mom_60d)=0.3575  R2(pc1)=0.3521
+  layer 20/31: R2(mom_60d)=0.3610  R2(pc1)=0.3651
+  layer 24/31: R2(mom_60d)=0.3774  R2(pc1)=0.3711
+  layer 28/31: R2(mom_60d)=0.3921  R2(pc1)=0.3841
+  layer 31/31: R2(mom_60d)=0.4070  R2(pc1)=0.3985
+[probe] Peak steering layer l*=24/31: R2(mom_60d)=0.3774, R2(pc1)=0.3711
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[steer_llama31_8b_mom_m1_5] round  1: + 8 (total 8/100), syntax=8/24 (33.3%) (4.3s)
+[steer_llama31_8b_mom_m1_5] round  2: + 4 (total 12/100), syntax=12/48 (25.0%) (8.5s)
+[steer_llama31_8b_mom_m1_5] round  3: + 7 (total 19/100), syntax=19/72 (26.4%) (12.5s)
+[steer_llama31_8b_mom_m1_5] round  4: + 8 (total 27/100), syntax=27/96 (28.1%) (16.7s)
+[steer_llama31_8b_mom_m1_5] round  5: + 5 (total 32/100), syntax=32/120 (26.7%) (19.7s)
+[steer_llama31_8b_mom_m1_5] round  6: + 4 (total 36/100), syntax=36/144 (25.0%) (24.0s)
+[steer_llama31_8b_mom_m1_5] round  7: + 4 (total 40/100), syntax=40/168 (23.8%) (28.1s)
+[steer_llama31_8b_mom_m1_5] round  8: + 4 (total 44/100), syntax=44/192 (22.9%) (31.9s)
+[steer_llama31_8b_mom_m1_5] round  9: +13 (total 57/100), syntax=57/216 (26.4%) (35.1s)
+[steer_llama31_8b_mom_m1_5] round 10: + 4 (total 61/100), syntax=61/240 (25.4%) (39.4s)
+[steer_llama31_8b_mom_m1_5] round 11: + 7 (total 68/100), syntax=68/264 (25.8%) (43.5s)
+[steer_llama31_8b_mom_m1_5] round 12: + 4 (total 72/100), syntax=72/288 (25.0%) (47.7s)
+[steer_llama31_8b_mom_m1_5] round 13: + 9 (total 81/100), syntax=81/312 (26.0%) (51.7s)
+[steer_llama31_8b_mom_m1_5] round 14: + 6 (total 87/100), syntax=87/336 (25.9%) (56.0s)
+[steer_llama31_8b_mom_m1_5] round 15: + 7 (total 94/100), syntax=94/360 (26.1%) (60.2s)
+[steer_llama31_8b_mom_m1_5] round 16: + 5 (total 99/100), syntax=99/372 (26.6%) (62.6s)
+[steer_llama31_8b_mom_m1_5] round 17: + 1 (total 100/100), syntax=100/378 (26.5%) (65.5s)
+[steer_llama31_8b_mom_p0_0] round  1: + 8 (total 8/100), syntax=8/24 (33.3%) (3.6s)
+[steer_llama31_8b_mom_p0_0] round  2: + 6 (total 14/100), syntax=14/48 (29.2%) (7.2s)
+[steer_llama31_8b_mom_p0_0] round  3: + 8 (total 22/100), syntax=22/72 (30.6%) (10.3s)
+[steer_llama31_8b_mom_p0_0] round  4: +10 (total 32/100), syntax=32/96 (33.3%) (13.7s)
+[steer_llama31_8b_mom_p0_0] round  5: + 7 (total 39/100), syntax=39/120 (32.5%) (17.3s)
+[steer_llama31_8b_mom_p0_0] round  6: + 7 (total 46/100), syntax=46/144 (31.9%) (21.5s)
+[steer_llama31_8b_mom_p0_0] round  7: +11 (total 57/100), syntax=57/168 (33.9%) (25.2s)
+[steer_llama31_8b_mom_p0_0] round  8: + 7 (total 64/100), syntax=64/192 (33.3%) (29.4s)
+[steer_llama31_8b_mom_p0_0] round  9: +10 (total 74/100), syntax=74/216 (34.3%) (33.7s)
+[steer_llama31_8b_mom_p0_0] round 10: + 8 (total 82/100), syntax=82/240 (34.2%) (37.6s)
+[steer_llama31_8b_mom_p0_0] round 11: + 5 (total 87/100), syntax=87/264 (33.0%) (41.8s)
+[steer_llama31_8b_mom_p0_0] round 12: + 8 (total 95/100), syntax=95/288 (33.0%) (45.5s)
+[steer_llama31_8b_mom_p0_0] round 13: + 2 (total 97/100), syntax=97/298 (32.6%) (49.2s)
+[steer_llama31_8b_mom_p0_0] round 14: + 1 (total 98/100), syntax=98/306 (32.0%) (52.5s)
+[steer_llama31_8b_mom_p0_0] round 15: + 2 (total 100/100), syntax=100/311 (32.2%) (54.8s)
+[steer_llama31_8b_mom_p0_5] round  1: + 7 (total 7/100), syntax=7/24 (29.2%) (2.6s)
+[steer_llama31_8b_mom_p0_5] round  2: + 8 (total 15/100), syntax=15/48 (31.2%) (6.9s)
+[steer_llama31_8b_mom_p0_5] round  3: +10 (total 25/100), syntax=25/72 (34.7%) (10.3s)
+[steer_llama31_8b_mom_p0_5] round  4: +15 (total 40/100), syntax=40/96 (41.7%) (13.5s)
+[steer_llama31_8b_mom_p0_5] round  5: + 5 (total 45/100), syntax=46/120 (38.3%) (16.8s)
+[steer_llama31_8b_mom_p0_5] round  6: + 6 (total 51/100), syntax=52/144 (36.1%) (20.4s)
+[steer_llama31_8b_mom_p0_5] round  7: +10 (total 61/100), syntax=62/168 (36.9%) (23.3s)
+[steer_llama31_8b_mom_p0_5] round  8: + 7 (total 68/100), syntax=69/192 (35.9%) (27.6s)
+[steer_llama31_8b_mom_p0_5] round  9: + 7 (total 75/100), syntax=76/216 (35.2%) (31.4s)
+[steer_llama31_8b_mom_p0_5] round 10: + 9 (total 84/100), syntax=85/240 (35.4%) (35.7s)
+[steer_llama31_8b_mom_p0_5] round 11: + 6 (total 90/100), syntax=91/264 (34.5%) (39.7s)
+[steer_llama31_8b_mom_p0_5] round 12: + 9 (total 99/100), syntax=100/284 (35.2%) (43.9s)
+[steer_llama31_8b_mom_p0_5] round 13: + 1 (total 100/100), syntax=101/287 (35.2%) (45.7s)
+[steer_llama31_8b_mom_p1_0] round  1: + 8 (total 8/100), syntax=8/24 (33.3%) (4.2s)
+[steer_llama31_8b_mom_p1_0] round  2: + 7 (total 15/100), syntax=15/48 (31.2%) (8.5s)
+[steer_llama31_8b_mom_p1_0] round  3: +11 (total 26/100), syntax=26/72 (36.1%) (12.7s)
+[steer_llama31_8b_mom_p1_0] round  4: + 3 (total 29/100), syntax=29/96 (30.2%) (16.9s)
+[steer_llama31_8b_mom_p1_0] round  5: +10 (total 39/100), syntax=39/120 (32.5%) (20.5s)
+[steer_llama31_8b_mom_p1_0] round  6: + 8 (total 47/100), syntax=47/144 (32.6%) (24.7s)
+[steer_llama31_8b_mom_p1_0] round  7: + 7 (total 54/100), syntax=54/168 (32.1%) (28.9s)
+[steer_llama31_8b_mom_p1_0] round  8: + 6 (total 60/100), syntax=60/192 (31.2%) (32.5s)
+[steer_llama31_8b_mom_p1_0] round  9: + 9 (total 69/100), syntax=69/216 (31.9%) (36.8s)
+[steer_llama31_8b_mom_p1_0] round 10: + 8 (total 77/100), syntax=77/240 (32.1%) (41.0s)
+[steer_llama31_8b_mom_p1_0] round 11: + 8 (total 85/100), syntax=85/264 (32.2%) (45.3s)
+[steer_llama31_8b_mom_p1_0] round 12: + 7 (total 92/100), syntax=92/288 (31.9%) (48.8s)
+[steer_llama31_8b_mom_p1_0] round 13: + 8 (total 100/100), syntax=100/300 (33.3%) (52.0s)
+[steer_llama31_8b_mom_p1_5] round  1: + 7 (total 7/100), syntax=7/24 (29.2%) (4.1s)
+[steer_llama31_8b_mom_p1_5] round  2: + 5 (total 12/100), syntax=12/48 (25.0%) (8.4s)
+[steer_llama31_8b_mom_p1_5] round  3: + 8 (total 20/100), syntax=20/72 (27.8%) (12.6s)
+[steer_llama31_8b_mom_p1_5] round  4: + 4 (total 24/100), syntax=24/96 (25.0%) (16.9s)
+[steer_llama31_8b_mom_p1_5] round  5: + 8 (total 32/100), syntax=32/120 (26.7%) (21.1s)
+[steer_llama31_8b_mom_p1_5] round  6: + 6 (total 38/100), syntax=38/144 (26.4%) (25.2s)
+[steer_llama31_8b_mom_p1_5] round  7: + 7 (total 45/100), syntax=45/168 (26.8%) (28.7s)
+[steer_llama31_8b_mom_p1_5] round  8: + 4 (total 49/100), syntax=49/192 (25.5%) (32.9s)
+[steer_llama31_8b_mom_p1_5] round  9: + 4 (total 53/100), syntax=53/216 (24.5%) (36.5s)
+[steer_llama31_8b_mom_p1_5] round 10: + 8 (total 61/100), syntax=61/240 (25.4%) (40.8s)
+[steer_llama31_8b_mom_p1_5] round 11: + 6 (total 67/100), syntax=67/264 (25.4%) (45.0s)
+[steer_llama31_8b_mom_p1_5] round 12: + 6 (total 73/100), syntax=73/288 (25.3%) (49.0s)
+[steer_llama31_8b_mom_p1_5] round 13: + 6 (total 79/100), syntax=79/312 (25.3%) (52.8s)
+[steer_llama31_8b_mom_p1_5] round 14: + 9 (total 88/100), syntax=88/336 (26.2%) (57.0s)
+[steer_llama31_8b_mom_p1_5] round 15: + 3 (total 91/100), syntax=91/360 (25.3%) (61.3s)
+[steer_llama31_8b_mom_p1_5] round 16: + 4 (total 95/100), syntax=95/378 (25.1%) (64.5s)
+[steer_llama31_8b_mom_p1_5] round 17: + 3 (total 98/100), syntax=98/388 (25.3%) (68.4s)
+[steer_llama31_8b_mom_p1_5] round 18: + 1 (total 99/100), syntax=99/396 (25.0%) (71.7s)
+[steer_llama31_8b_mom_p1_5] round 19: + 1 (total 100/100), syntax=100/401 (24.9%) (75.6s)
+[steer_llama31_8b_mom_p2_0] round  1: + 6 (total 6/100), syntax=6/24 (25.0%) (4.3s)
+[steer_llama31_8b_mom_p2_0] round  2: + 8 (total 14/100), syntax=14/48 (29.2%) (8.5s)
+[steer_llama31_8b_mom_p2_0] round  3: + 9 (total 23/100), syntax=23/72 (31.9%) (12.8s)
+[steer_llama31_8b_mom_p2_0] round  4: + 4 (total 27/100), syntax=27/96 (28.1%) (17.0s)
+[steer_llama31_8b_mom_p2_0] round  5: + 6 (total 33/100), syntax=33/120 (27.5%) (21.3s)
+[steer_llama31_8b_mom_p2_0] round  6: + 7 (total 40/100), syntax=40/144 (27.8%) (25.6s)
+[steer_llama31_8b_mom_p2_0] round  7: + 5 (total 45/100), syntax=45/168 (26.8%) (29.8s)
+[steer_llama31_8b_mom_p2_0] round  8: + 6 (total 51/100), syntax=51/192 (26.6%) (34.0s)
+[steer_llama31_8b_mom_p2_0] round  9: + 7 (total 58/100), syntax=58/216 (26.9%) (38.3s)
+[steer_llama31_8b_mom_p2_0] round 10: + 5 (total 63/100), syntax=63/240 (26.2%) (42.5s)
+[steer_llama31_8b_mom_p2_0] round 11: + 6 (total 69/100), syntax=69/264 (26.1%) (46.7s)
+[steer_llama31_8b_mom_p2_0] round 12: +10 (total 79/100), syntax=79/288 (27.4%) (51.0s)
+[steer_llama31_8b_mom_p2_0] round 13: + 6 (total 85/100), syntax=85/312 (27.2%) (55.2s)
+[steer_llama31_8b_mom_p2_0] round 14: + 8 (total 93/100), syntax=93/336 (27.7%) (59.5s)
+[steer_llama31_8b_mom_p2_0] round 15: + 6 (total 99/100), syntax=99/350 (28.3%) (63.0s)
+[steer_llama31_8b_mom_p2_0] round 16: + 1 (total 100/100), syntax=100/352 (28.4%) (66.5s)
+[steer_llama31_8b_mom_p3_0] round  1: + 1 (total 1/100), syntax=1/24 (4.2%) (4.3s)
+[steer_llama31_8b_mom_p3_0] round  2: + 2 (total 3/100), syntax=3/48 (6.2%) (8.5s)
+[steer_llama31_8b_mom_p3_0] round  3: + 3 (total 6/100), syntax=6/72 (8.3%) (12.7s)
+[steer_llama31_8b_mom_p3_0] round  4: + 7 (total 13/100), syntax=13/96 (13.5%) (17.0s)
+[steer_llama31_8b_mom_p3_0] round  5: + 2 (total 15/100), syntax=15/120 (12.5%) (21.3s)
+[steer_llama31_8b_mom_p3_0] round  6: + 6 (total 21/100), syntax=21/144 (14.6%) (25.6s)
+[steer_llama31_8b_mom_p3_0] round  7: + 1 (total 22/100), syntax=22/168 (13.1%) (29.8s)
+[steer_llama31_8b_mom_p3_0] round  8: + 2 (total 24/100), syntax=24/192 (12.5%) (34.1s)
+[steer_llama31_8b_mom_p3_0] round  9: + 5 (total 29/100), syntax=29/216 (13.4%) (38.4s)
+[steer_llama31_8b_mom_p3_0] round 10: + 2 (total 31/100), syntax=31/240 (12.9%) (42.6s)
+[steer_llama31_8b_mom_p3_0] round 11: + 3 (total 34/100), syntax=34/264 (12.9%) (46.8s)
+[steer_llama31_8b_mom_p3_0] round 12: + 3 (total 37/100), syntax=37/288 (12.8%) (51.1s)
+[steer_llama31_8b_mom_p3_0] round 13: + 9 (total 46/100), syntax=46/312 (14.7%) (55.3s)
+[steer_llama31_8b_mom_p3_0] round 14: + 3 (total 49/100), syntax=49/336 (14.6%) (59.6s)
+[steer_llama31_8b_mom_p3_0] round 15: + 1 (total 50/100), syntax=50/360 (13.9%) (63.8s)
+[steer_llama31_8b_mom_p3_0] round 16: + 6 (total 56/100), syntax=56/384 (14.6%) (68.1s)
+[steer_llama31_8b_mom_p3_0] round 17: + 2 (total 58/100), syntax=58/408 (14.2%) (72.3s)
+[steer_llama31_8b_mom_p3_0] round 18: + 9 (total 67/100), syntax=67/432 (15.5%) (76.6s)
+[steer_llama31_8b_mom_p3_0] round 19: + 1 (total 68/100), syntax=68/456 (14.9%) (80.9s)
+[steer_llama31_8b_mom_p3_0] round 20: + 3 (total 71/100), syntax=71/480 (14.8%) (85.1s)
+[steer_llama31_8b_mom_p5_0] round  1: + 0 (total 0/100), syntax=0/24 (0.0%) (4.3s)
+[steer_llama31_8b_mom_p5_0] round  2: + 0 (total 0/100), syntax=0/48 (0.0%) (8.6s)
+[steer_llama31_8b_mom_p5_0] round  3: + 0 (total 0/100), syntax=0/72 (0.0%) (12.8s)
+[steer_llama31_8b_mom_p5_0] round  4: + 0 (total 0/100), syntax=0/96 (0.0%) (17.1s)
+[steer_llama31_8b_mom_p5_0] round  5: + 0 (total 0/100), syntax=0/120 (0.0%) (21.4s)
+[steer_llama31_8b_mom_p5_0] round  6: + 0 (total 0/100), syntax=0/144 (0.0%) (25.6s)
+[steer_llama31_8b_mom_p5_0] round  7: + 0 (total 0/100), syntax=0/168 (0.0%) (29.9s)
+[steer_llama31_8b_mom_p5_0] round  8: + 0 (total 0/100), syntax=0/192 (0.0%) (34.2s)
+[steer_llama31_8b_mom_p5_0] round  9: + 0 (total 0/100), syntax=0/216 (0.0%) (38.5s)
+[steer_llama31_8b_mom_p5_0] round 10: + 0 (total 0/100), syntax=0/240 (0.0%) (42.7s)
+[steer_llama31_8b_mom_p5_0] round 11: + 0 (total 0/100), syntax=0/264 (0.0%) (47.0s)
+[steer_llama31_8b_mom_p5_0] round 12: + 0 (total 0/100), syntax=0/288 (0.0%) (51.2s)
+[steer_llama31_8b_mom_p5_0] round 13: + 0 (total 0/100), syntax=0/312 (0.0%) (55.5s)
+[steer_llama31_8b_mom_p5_0] round 14: + 0 (total 0/100), syntax=0/336 (0.0%) (59.8s)
+[steer_llama31_8b_mom_p5_0] round 15: + 0 (total 0/100), syntax=0/360 (0.0%) (64.1s)
+[steer_llama31_8b_mom_p5_0] round 16: + 0 (total 0/100), syntax=0/384 (0.0%) (68.3s)
+[steer_llama31_8b_mom_p5_0] round 17: + 0 (total 0/100), syntax=0/408 (0.0%) (72.6s)
+[steer_llama31_8b_mom_p5_0] round 18: + 0 (total 0/100), syntax=0/432 (0.0%) (76.8s)
+[steer_llama31_8b_mom_p5_0] round 19: + 0 (total 0/100), syntax=0/456 (0.0%) (81.1s)
+[steer_llama31_8b_mom_p5_0] round 20: + 0 (total 0/100), syntax=0/480 (0.0%) (85.4s)
+[steer_llama31_8b_mom_p8_0] round  1: + 0 (total 0/100), syntax=0/24 (0.0%) (4.3s)
+[steer_llama31_8b_mom_p8_0] round  2: + 0 (total 0/100), syntax=0/48 (0.0%) (8.6s)
+[steer_llama31_8b_mom_p8_0] round  3: + 0 (total 0/100), syntax=0/72 (0.0%) (12.8s)
+[steer_llama31_8b_mom_p8_0] round  4: + 0 (total 0/100), syntax=0/96 (0.0%) (17.1s)
+[steer_llama31_8b_mom_p8_0] round  5: + 0 (total 0/100), syntax=0/120 (0.0%) (21.4s)
+[steer_llama31_8b_mom_p8_0] round  6: + 0 (total 0/100), syntax=0/144 (0.0%) (25.6s)
+[steer_llama31_8b_mom_p8_0] round  7: + 0 (total 0/100), syntax=0/168 (0.0%) (29.9s)
+[steer_llama31_8b_mom_p8_0] round  8: + 0 (total 0/100), syntax=0/192 (0.0%) (34.2s)
+[steer_llama31_8b_mom_p8_0] round  9: + 0 (total 0/100), syntax=0/216 (0.0%) (38.5s)
+[steer_llama31_8b_mom_p8_0] round 10: + 0 (total 0/100), syntax=0/240 (0.0%) (42.7s)
+[steer_llama31_8b_mom_p8_0] round 11: + 0 (total 0/100), syntax=0/264 (0.0%) (46.9s)
+[steer_llama31_8b_mom_p8_0] round 12: + 0 (total 0/100), syntax=0/288 (0.0%) (51.2s)
+[steer_llama31_8b_mom_p8_0] round 13: + 0 (total 0/100), syntax=0/312 (0.0%) (55.5s)
+[steer_llama31_8b_mom_p8_0] round 14: + 0 (total 0/100), syntax=0/336 (0.0%) (59.7s)
+[steer_llama31_8b_mom_p8_0] round 15: + 0 (total 0/100), syntax=0/360 (0.0%) (64.0s)
+[steer_llama31_8b_mom_p8_0] round 16: + 0 (total 0/100), syntax=0/384 (0.0%) (68.3s)
+[steer_llama31_8b_mom_p8_0] round 17: + 0 (total 0/100), syntax=0/408 (0.0%) (72.5s)
+[steer_llama31_8b_mom_p8_0] round 18: + 0 (total 0/100), syntax=0/432 (0.0%) (76.7s)
+[steer_llama31_8b_mom_p8_0] round 19: + 0 (total 0/100), syntax=0/456 (0.0%) (81.0s)
+[steer_llama31_8b_mom_p8_0] round 20: + 0 (total 0/100), syntax=0/480 (0.0%) (85.2s)
+[steer_llama31_8b_rand_p1_0] round  1: + 6 (total 6/100), syntax=6/24 (25.0%) (4.3s)
+[steer_llama31_8b_rand_p1_0] round  2: + 3 (total 9/100), syntax=9/48 (18.8%) (8.6s)
+[steer_llama31_8b_rand_p1_0] round  3: + 7 (total 16/100), syntax=16/72 (22.2%) (12.8s)
+[steer_llama31_8b_rand_p1_0] round  4: + 4 (total 20/100), syntax=20/96 (20.8%) (17.0s)
+[steer_llama31_8b_rand_p1_0] round  5: + 8 (total 28/100), syntax=28/120 (23.3%) (21.2s)
+[steer_llama31_8b_rand_p1_0] round  6: + 8 (total 36/100), syntax=36/144 (25.0%) (25.5s)
+[steer_llama31_8b_rand_p1_0] round  7: + 5 (total 41/100), syntax=41/168 (24.4%) (29.8s)
+[steer_llama31_8b_rand_p1_0] round  8: +10 (total 51/100), syntax=51/192 (26.6%) (33.6s)
+[steer_llama31_8b_rand_p1_0] round  9: + 6 (total 57/100), syntax=57/216 (26.4%) (37.6s)
+[steer_llama31_8b_rand_p1_0] round 10: + 5 (total 62/100), syntax=62/240 (25.8%) (41.9s)
+[steer_llama31_8b_rand_p1_0] round 11: +11 (total 73/100), syntax=73/264 (27.7%) (45.1s)
+[steer_llama31_8b_rand_p1_0] round 12: + 6 (total 79/100), syntax=79/288 (27.4%) (49.4s)
+[steer_llama31_8b_rand_p1_0] round 13: + 5 (total 84/100), syntax=84/312 (26.9%) (53.2s)
+[steer_llama31_8b_rand_p1_0] round 14: + 8 (total 92/100), syntax=92/336 (27.4%) (57.1s)
+[steer_llama31_8b_rand_p1_0] round 15: + 4 (total 96/100), syntax=96/352 (27.3%) (60.9s)
+[steer_llama31_8b_rand_p1_0] round 16: + 2 (total 98/100), syntax=98/360 (27.2%) (64.3s)
+[steer_llama31_8b_rand_p1_0] round 17: + 2 (total 100/100), syntax=100/368 (27.2%) (66.6s)
+[steer_llama31_8b_rand_p2_0] round  1: + 6 (total 6/100), syntax=6/24 (25.0%) (4.3s)
+[steer_llama31_8b_rand_p2_0] round  2: + 5 (total 11/100), syntax=11/48 (22.9%) (8.5s)
+[steer_llama31_8b_rand_p2_0] round  3: + 7 (total 18/100), syntax=18/72 (25.0%) (12.8s)
+[steer_llama31_8b_rand_p2_0] round  4: + 5 (total 23/100), syntax=23/96 (24.0%) (17.0s)
+[steer_llama31_8b_rand_p2_0] round  5: + 4 (total 27/100), syntax=27/120 (22.5%) (21.3s)
+[steer_llama31_8b_rand_p2_0] round  6: + 8 (total 35/100), syntax=35/144 (24.3%) (24.6s)
+[steer_llama31_8b_rand_p2_0] round  7: + 6 (total 41/100), syntax=41/168 (24.4%) (28.6s)
+[steer_llama31_8b_rand_p2_0] round  8: + 5 (total 46/100), syntax=46/192 (24.0%) (32.2s)
+[steer_llama31_8b_rand_p2_0] round  9: +10 (total 56/100), syntax=56/216 (25.9%) (36.5s)
+[steer_llama31_8b_rand_p2_0] round 10: + 5 (total 61/100), syntax=61/240 (25.4%) (40.8s)
+[steer_llama31_8b_rand_p2_0] round 11: + 7 (total 68/100), syntax=68/264 (25.8%) (45.1s)
+[steer_llama31_8b_rand_p2_0] round 12: +11 (total 79/100), syntax=79/288 (27.4%) (49.4s)
+[steer_llama31_8b_rand_p2_0] round 13: + 4 (total 83/100), syntax=83/312 (26.6%) (53.7s)
+[steer_llama31_8b_rand_p2_0] round 14: + 7 (total 90/100), syntax=90/336 (26.8%) (57.9s)
+[steer_llama31_8b_rand_p2_0] round 15: + 8 (total 98/100), syntax=98/356 (27.5%) (62.1s)
+[steer_llama31_8b_rand_p2_0] round 16: + 2 (total 100/100), syntax=100/358 (27.9%) (65.8s)
+[steer_llama31_8b_rand_p5_0] round  1: + 1 (total 1/100), syntax=1/24 (4.2%) (4.3s)
+[steer_llama31_8b_rand_p5_0] round  2: + 0 (total 1/100), syntax=1/48 (2.1%) (8.6s)
+[steer_llama31_8b_rand_p5_0] round  3: + 0 (total 1/100), syntax=1/72 (1.4%) (12.8s)
+[steer_llama31_8b_rand_p5_0] round  4: + 5 (total 6/100), syntax=6/96 (6.2%) (17.1s)
+[steer_llama31_8b_rand_p5_0] round  5: + 0 (total 6/100), syntax=6/120 (5.0%) (21.4s)
+[steer_llama31_8b_rand_p5_0] round  6: + 1 (total 7/100), syntax=7/144 (4.9%) (25.7s)
+[steer_llama31_8b_rand_p5_0] round  7: + 0 (total 7/100), syntax=7/168 (4.2%) (30.0s)
+[steer_llama31_8b_rand_p5_0] round  8: + 0 (total 7/100), syntax=7/192 (3.6%) (34.3s)
+[steer_llama31_8b_rand_p5_0] round  9: + 2 (total 9/100), syntax=9/216 (4.2%) (38.5s)
+[steer_llama31_8b_rand_p5_0] round 10: + 2 (total 11/100), syntax=11/240 (4.6%) (42.8s)
+[steer_llama31_8b_rand_p5_0] round 11: + 2 (total 13/100), syntax=13/264 (4.9%) (47.1s)
+[steer_llama31_8b_rand_p5_0] round 12: + 1 (total 14/100), syntax=14/288 (4.9%) (51.3s)
+[steer_llama31_8b_rand_p5_0] round 13: + 1 (total 15/100), syntax=15/312 (4.8%) (55.6s)
+[steer_llama31_8b_rand_p5_0] round 14: + 0 (total 15/100), syntax=15/336 (4.5%) (59.8s)
+[steer_llama31_8b_rand_p5_0] round 15: + 0 (total 15/100), syntax=15/360 (4.2%) (64.1s)
+[steer_llama31_8b_rand_p5_0] round 16: + 1 (total 16/100), syntax=16/384 (4.2%) (68.4s)
+[steer_llama31_8b_rand_p5_0] round 17: + 1 (total 17/100), syntax=17/408 (4.2%) (72.6s)
+[steer_llama31_8b_rand_p5_0] round 18: + 1 (total 18/100), syntax=18/432 (4.2%) (76.9s)
+[steer_llama31_8b_rand_p5_0] round 19: + 1 (total 19/100), syntax=19/456 (4.2%) (81.2s)
+[steer_llama31_8b_rand_p5_0] round 20: + 1 (total 20/100), syntax=20/480 (4.2%) (85.5s)
+[steer_llama31_8b_negprompt] round  1: + 7 (total 7/100), syntax=7/24 (29.2%) (4.3s)
+[steer_llama31_8b_negprompt] round  2: + 5 (total 12/100), syntax=12/48 (25.0%) (8.6s)
+[steer_llama31_8b_negprompt] round  3: + 5 (total 17/100), syntax=17/72 (23.6%) (11.9s)
+[steer_llama31_8b_negprompt] round  4: + 4 (total 21/100), syntax=21/96 (21.9%) (15.7s)
+[steer_llama31_8b_negprompt] round  5: + 2 (total 23/100), syntax=23/120 (19.2%) (19.4s)
+[steer_llama31_8b_negprompt] round  6: + 7 (total 30/100), syntax=30/144 (20.8%) (23.7s)
+[steer_llama31_8b_negprompt] round  7: + 4 (total 34/100), syntax=34/168 (20.2%) (28.0s)
+[steer_llama31_8b_negprompt] round  8: + 8 (total 42/100), syntax=42/192 (21.9%) (31.9s)
+[steer_llama31_8b_negprompt] round  9: + 9 (total 51/100), syntax=51/216 (23.6%) (36.2s)
+[steer_llama31_8b_negprompt] round 10: + 5 (total 56/100), syntax=56/240 (23.3%) (39.7s)
+[steer_llama31_8b_negprompt] round 11: + 8 (total 64/100), syntax=64/264 (24.2%) (43.9s)
+[steer_llama31_8b_negprompt] round 12: + 4 (total 68/100), syntax=68/288 (23.6%) (47.9s)
+[steer_llama31_8b_negprompt] round 13: + 7 (total 75/100), syntax=75/312 (24.0%) (51.3s)
+[steer_llama31_8b_negprompt] round 14: + 9 (total 84/100), syntax=84/336 (25.0%) (54.9s)
+[steer_llama31_8b_negprompt] round 15: + 8 (total 92/100), syntax=92/360 (25.6%) (58.4s)
+[steer_llama31_8b_negprompt] round 16: + 3 (total 95/100), syntax=95/376 (25.3%) (61.6s)
+[steer_llama31_8b_negprompt] round 17: + 3 (total 98/100), syntax=98/386 (25.4%) (64.7s)
+[steer_llama31_8b_negprompt] round 18: + 2 (total 100/100), syntax=100/391 (25.6%) (66.8s)
+[chain] exp2 exit 0

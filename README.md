@@ -1,6 +1,10 @@
 # Same Brain, Same Book (`rmt-alpha`)
 
 > **Headline:** Frontier models across three separate labs — Anthropic (Claude 5.5), Google (Gemini 4), and OpenAI (GPT-6) — converge on the same few factors and the same textbook directions before seeing a single day of market data, even when stripped of factor hints in a minimal-prompt ablation. None show detectable direction skill over random formulas. Once you backtest, everyone crowds anyway — and forcing orthogonality, with or without an LLM in the loop, was the only thing that widened the set of independent bets, modestly.
+>
+> **Part II:** in open-weight models (Qwen3-8B, Llama-3.1-8B, Gemma-4-12B), the same textbook direction is already present in *base* models and survives sign-flipped prompt examples, so it comes from pretraining. Post-training adds collapse (the same book every run), not the direction. See [NOTES_PART2.md](NOTES_PART2.md).
+
+## Part I
 
 Empirical Random Matrix Theory (Marchenko–Pastur + empirical date-shuffle null), direction-skill, and cross-lab crowding study of AI-generated daily cross-sectional US equity signals across **36 pools (~2,724 real-data signals)**:
 - **Controls:** Gaussian i.i.d. null (`P=80`), Random DSL grammar (`5` seeds × `80`), Random + Ortho (`5` seeds × `80`, `|r| < 0.35`), WorldQuant Alpha101 (`44` valid formulas).
@@ -9,7 +13,7 @@ Empirical Random Matrix Theory (Marchenko–Pastur + empirical date-shuffle null
 - **OpenAI GPT-6:** Luna (`×2`), Terra (`×2`), Sol (`×1`).
 - **3-Lab Minimal-Prompt Ablation:** Haiku, Hydrogen, and Luna (`×1` each) with zero factor mechanism hints and no `family` field in the schema.
 
-See **[paper/same_brain_same_book.pdf](paper/same_brain_same_book.pdf)** ([LaTeX source](paper/same_brain_same_book.tex)) for the 10-page paper writeup, and **[NOTES.md](NOTES.md)** for full tables, model-card cutoff citations, reasoning-token logs, statistical tests, and caveats.
+See **[paper/same_brain_same_book.pdf](paper/same_brain_same_book.pdf)** ([LaTeX source](paper/same_brain_same_book.tex)) for the paper (v2 adds Part II as Section 4), **[NOTES.md](NOTES.md)** for Part I's full tables, model-card cutoff citations, reasoning-token logs, statistical tests, and caveats.
 
 ## Key Results (Summary)
 - **Universal pre-data cross-lab crowding:** Before any backtest, Anthropic, Google, and OpenAI converge onto **`+0.51` to `+0.94`** raw book correlation (`0.93–0.99` PC1 correlation) vs. `-0.01 ± 0.19` for Random DSL — driven by a shared textbook prior (`+0.51–0.84` on 60d momentum, `+0.23–0.75` on low-volatility, `-0.13` to `-0.83` on 20d reversal).
@@ -17,6 +21,21 @@ See **[paper/same_brain_same_book.pdf](paper/same_brain_same_book.pdf)** ([LaTeX
 - **Adding ~10k reasoning tokens doesn't de-crowd:** `Gemini Carbon MEDIUM` (`10,337` thoughts/call) vs. `Carbon LOW` (`0` thoughts/call) stayed `+0.84–0.91` raw-correlated (`3.51` vs. `3.47` trimmed PR; `48.1%` vs. `46.9%` direction hit rate).
 - **Zero detectable positive direction skill:** Every AI pool across all three labs sits at or below Random DSL's `52.5%` held-out sign hit rate (vs. `86.4%` for published Alpha101).
 - **The `|r| < 0.35` filter drives breadth, at a cost in return per trade:** `Haiku + Ortho` (`4.81 ± 0.41` matched `k=38` trimmed PR) matches `Random + Ortho` (`4.67 ± 0.26`, Welch `p = 0.63`). Across all 36 pools, none clears 5 bps/side net on our pre-declared headline portfolio (`Smoothed EW, α = 0.2, IS-sign-aligned`).
+
+## Part II: where the shared prior comes from
+
+Open-weight models on one Colab A100, backtested on Part I's exact panel with Part I's code. Full tables, controls and caveats in **[NOTES_PART2.md](NOTES_PART2.md)**.
+
+- **Experiment 1, base vs instruct:** the same 4-example completion prompt (no chat template) for base and instruct weights, plus instruct in chat mode; 8 seeds per arm, 100 unique valid formulas per pool.
+  - Gemma-4-12B base leans momentum `+0.44 ± 0.07` and 20d reversal `−0.65 ± 0.09`; Llama-3.1-8B base `+0.39` / `−0.41`. Llama instruct's book on the same prompt correlates with base's (`+0.50`) as closely as two base seeds do (`+0.55`).
+  - **Imitation control:** flipping the signs of the prompt's momentum and reversal examples leaves base models' books unchanged (Gemma orig-vs-flip `+0.80`, seed agreement `+0.76`).
+  - **Post-training adds collapse:** instruct models in chat mode give nearly the same book every seed (Gemma `+0.95`) and repeat `35–47%` of formulas, without leaning harder toward the textbook factors.
+- **Experiment 2, probes and steering (Qwen3-8B, Llama-3.1-8B-Instruct; 4 seeds per condition):**
+  - Ridge probes on last-token activations recover a formula's momentum loading at `R² ≈ 0.35–0.38`, mostly by layer 3 (surface wording).
+  - Steering Qwen along the momentum direction *or a random direction* pushes its neutral chat book to the textbook book (momentum `+0.29` to `+0.35`, reversal `−0.51` to `−0.57`). Only the momentum direction cuts breadth (`4.95 → 3.25`; random keeps `4.58`).
+  - **Negative prompting backfires:** "Do NOT propose momentum…" moved Qwen's momentum loading from `−0.02` to `+0.33`.
+  - Llama-3.1-8B-Instruct shows no measurable steering effect.
+- **Scope:** 8–12B models have a weaker, noisier prior than Part I's frontier models (seed agreement `0.15–0.76` vs `0.78–0.96`).
 
 ## Repo Layout
 ```
@@ -33,9 +52,22 @@ data/
   universe.json  # 210 S&P 500 tickers + GICS sectors
   pools/*.json   # All 36 generated signal pools with full trial & per-call token logs
   results.json   # Complete pre-computed analysis output
+interp/                    # Part II
+  prompts.py               # DSL spec, few-shot completion prompts (original + sign-flipped), chat prompts, validator
+  gpu_exp1.py              # GPU: base vs instruct generation (completion / chat / completion_flip)
+  gpu_exp2_steer.py        # GPU: layer probes, difference-in-means steering, random + negative-prompt controls
+  build_probe_dataset.py   # Part I signals + in-sample factor loadings -> probe training set
+  analyze.py               # Local: backtests Part II pools on Part I's panel -> data/part2/results_*.json
+data/part2/
+  exp1/, exp2/             # Generated pools, probe summaries, steering vectors (*.npy)
+  results_exp1.json, results_exp2.json
+  part1_probe_dataset.json
+  vm_logs/                 # Raw GPU job logs
 tests/
   test_rmt.py    # 13 unit tests covering DSL safety, costs, MP/shuffle edge, crowding, loadings
-NOTES.md         # Full empirical findings, methodology, reasoning settings, and caveats
+  test_interp.py # 6 tests: output cleaner keeps signs/decimals, validator arity, agreement with Part I signals
+NOTES.md         # Part I: full empirical findings, methodology, reasoning settings, and caveats
+NOTES_PART2.md   # Part II: base vs instruct, flip control, probes, steering, caveats, GPU commands
 ```
 
 ## Reproducing the Analysis (Zero API Spend Required)
@@ -45,7 +77,7 @@ All generated signal pools (`data/pools/*.json`) and pre-computed metrics (`data
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# 1. Run unit tests (13/13)
+# 1. Run unit tests (19/19)
 .venv/bin/python -m unittest discover -s tests -v
 
 # 2. Rebuild the 210-stock OHLCV market cache (data/market.npz) via yfinance
@@ -54,6 +86,13 @@ python3 -m venv .venv
 # 3. Recompute full 36-pool analysis -> data/results.json
 .venv/bin/python -m rmt.experiment
 ```
+
+# 4. Recompute Part II analysis (no GPU needed; pools are included)
+.venv/bin/python -m interp.analyze --only=exp1
+.venv/bin/python -m interp.analyze --only=exp2
+```
+
+Part II's GPU generation commands are in [NOTES_PART2.md](NOTES_PART2.md#reproducing).
 
 To generate new pools, set `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and/or `VERTEX_PROJECT` (with `gcloud auth` active) in `.env` and run `python -m rmt.generate --help`.
 

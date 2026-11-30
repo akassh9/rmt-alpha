@@ -1,0 +1,152 @@
+{
+  "pool": "steer_llama31_8b_rand_p5_0",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "alpha": 5.0,
+  "total_trials": 480,
+  "syntax_valid_total": 20,
+  "syntax_valid_rate": 0.0417,
+  "duplicates": 0,
+  "elapsed_sec": 85.5,
+  "accepted": [
+    {
+      "id": "steer_llama31_8b_rand_p5_0_001",
+      "name": "sig_001",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "((ts_max(close, 6) ** 2 / ts_max(vwap, 6)) / ts_mean(close, 6) - 1) - (ts_mean(vwap, 6) / ts_mean(close, 6))"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_002",
+      "name": "sig_002",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean(abs(max(abs(vwap - close) / close, abs(open - close) / open)) + ts_mean(max(abs(vwap - close) / close, abs(open - close) / open), 10) - 1)"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_003",
+      "name": "sig_003",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "abs((vwap - close) / (max(close, 1) / min(close, 1)) ** 3)"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_004",
+      "name": "sig_004",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean( - log(ts_mean(vwap, 100) / ts_std(vwap, 100)) )"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_005",
+      "name": "sig_005",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "abs((vwap - ts_min(vwap, 10)) / ts_std(vwap, 10) - (vwap - ts_mean(vwap, 10)) / ts_std(vwap, 10)) * sign(vwap - ts_mean(vwap, 5))"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_006",
+      "name": "sig_006",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "((delay(vwap, 1) - vwap) / vwap) - (ts_std(vwap, 20) / vwap) * max(0, (delay(returns, 1) / (ts_std(returns, 20) + 1e-6)) - 1)"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_007",
+      "name": "sig_007",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean((1/(abs(demean(vwap) + 1) + 1)) - 1) * 100 * (ts_std(vwap, 20) / ts_mean(vwap, 20)) * ts_rank(returns, 20)"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_008",
+      "name": "sig_008",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean((1 / (ts_std(1 / close, 6) + 1e-4) * abs(ts_mean(1 / close, 6) - 1 / close) - 1) * sign(ts_corr(close, open, 6) - 1))"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_009",
+      "name": "sig_009",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean((1 - (ts_corr(volume, delay(close, 20) / 100, 20) ** 2) * 100) / (ts_std(close, 20) / 100) * abs(delay(close, 20) / 100 - ts_mean(close, 20)) / (ts_std(close, 20) / 100))"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_010",
+      "name": "sig_010",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean( where( abs(signed_power(close, 2) - 1) > abs(signed_power(close, 2) - 1 + 100 * (ts_std(close, 30) / ts_std(close, 90))**2), close, 0) )"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_011",
+      "name": "sig_011",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean( where(signed_power(close, -3) < 0, signed_power(close, -3) / ts_min(signed_power(close, -3), 5), 0) )"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_012",
+      "name": "sig_012",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean(signed_power((delay(close, 20) / close) - 1, -1) * sign(delta(close, 20)) / (ts_std(close, 20)) + 1)"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_013",
+      "name": "sig_013",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean(ts_mean(signed_power(ts_std(abs(abs(open - close)), 3) ** 2, -1 / 2), 20))"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_014",
+      "name": "sig_014",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean(abs(signed_power(vwap, 2) - 1) * (ts_std(close, 30) * ts_corr(vwap, close, 30) - ts_std(close, 20) * ts_corr(vwap, close, 20)) / (ts_std(close, 30) * ts_std(close, 20) + 1e-6))"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_015",
+      "name": "sig_015",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean( where(close ** 2 > 50 * ts_std(close, 20), ts_mean(close, 20) / ts_std(close, 20), 0) )"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_016",
+      "name": "sig_016",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean((signed_power(close, -1) - 1) / ts_std(signed_power(close, 1) - 1, 20)) * (ts_std(returns, 1) / ts_std(returns, 20))"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_017",
+      "name": "sig_017",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean(sign( (demean(ts_mean(vwap, 30) - vwap) / ts_std(vwap, 30) ) - (demean(ts_mean(vwap, 30) - vwap)) / ts_std(vwap, 30)) * sign(vwap - ts_mean(vwap, 30) + ts_std(vwap, 30)) * sign(vwap - ts_max(vwap, 30)) ** 2)"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_018",
+      "name": "sig_018",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "(1 / (abs(1 - ts_corr(vwap, close, 20) / (1 + ts_corr(vwap, close, 20))) - 1) * 100) - ts_rank(1 / (abs(1 - ts_corr(vwap, close, 20) / (1 + ts_corr(vwap, close, 20))) - 1) * 100, 20) * 100"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_019",
+      "name": "sig_019",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean((1 / (ts_std(ts_std(vwap, 20)**2, 20) + 1e-6)) / (ts_std(vwap, 20) + 1e-6) * (ts_corr(vwap, open, 20) - ts_corr(vwap, close, 20)))"
+    },
+    {
+      "id": "steer_llama31_8b_rand_p5_0_020",
+      "name": "sig_020",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "demean(1 + (ts_std(vwap, 6) - ts_min(ts_std(vwap, 6), 6) - 1) / (ts_max(ts_std(vwap, 6), 6) - ts_min(ts_std(vwap, 6), 6)) * (ts_mean(returns, 1) + 1) - 1) / (ts_mean(1 + returns, 1) + 1)"
+    }
+  ]
+}

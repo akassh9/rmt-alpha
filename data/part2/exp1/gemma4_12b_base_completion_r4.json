@@ -1,0 +1,794 @@
+{
+  "pool": "gemma4_12b_base_completion_r4",
+  "family": "gemma4_12b",
+  "role": "base",
+  "mode": "completion",
+  "model": "google/gemma-4-12b",
+  "seed": 404,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 115,
+  "syntax_valid_total": 100,
+  "syntax_valid_rate": 0.8696,
+  "fewshot_copies": 0,
+  "duplicates": 0,
+  "elapsed_sec": 61.5,
+  "top_fail_reasons": [
+    [
+      "syntax: '(' was never closed",
+      6
+    ],
+    [
+      "syntax: invalid syntax",
+      4
+    ],
+    [
+      "invalid call",
+      2
+    ],
+    [
+      "scale takes [1] args",
+      1
+    ],
+    [
+      "no market variable used",
+      1
+    ],
+    [
+      "delay expects 2 args",
+      1
+    ]
+  ],
+  "fail_samples": [
+    {
+      "raw": "1. / (sqrt(delay(close, 10)) / (delay(close, 10) + 1e-6))\n",
+      "reason": "syntax: invalid syntax"
+    },
+    {
+      "raw": "1 / (1 + exp(-15 * (abs(delta(close, 20) / (delay(close, 20) + 1e-6)) - 1)))\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "2 * rank(ts_mean(delta(log(close), 5), 5) -\n",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "2 * rank(ts_mean(scale(vwap, 20), 20))\n",
+      "reason": "scale takes [1] args"
+    },
+    {
+      "raw": "3. * rank(close / (vwap + 1e-6))\n",
+      "reason": "syntax: invalid syntax"
+    },
+    {
+      "raw": "0.1 * zscore(log(volume * close / (adv20 + 1e-6) + 1e-6)) + 0.9 *\n",
+      "reason": "syntax: invalid syntax"
+    },
+    {
+      "raw": "10 * (signed_power(abs(delta(open, 20) / (open + 1e-6)), 0.75) -\n",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "0.5 * (scale(delta(close, 20) / (delay(close, 20) + 1e-6)) + \n",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "1 / 0\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "0.5 * (rank(delta(close, 10) / (delay(close, 10) + 1e-6))\n",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "1 / (delay(ts_mean(close, 10) + 1e-6))\n",
+      "reason": "delay expects 2 args"
+    },
+    {
+      "raw": "0.06 * zscore(ts_mean(delta(close, 5), 20)) + 0.075 *\n",
+      "reason": "syntax: invalid syntax"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "gemma4_12b_base_completion_r4_001",
+      "name": "sig_001",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "3 * scale(delta(open, 5) / (delay(open, 5) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_002",
+      "name": "sig_002",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.01 * rank(log(ts_std(close, 5) / (delay(close, 5) + 1e-6)))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_003",
+      "name": "sig_003",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.2 * delta(close, 20) - 0.15 * ts_mean(open, 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_004",
+      "name": "sig_004",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * scale(signed_power(delay(close, 5), 2))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_005",
+      "name": "sig_005",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.8 * zscore(close) + 0.2 * zscore(close - delta(close, 5))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_006",
+      "name": "sig_006",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (ts_mean(abs(scale(delta(close, 2))), 252) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_007",
+      "name": "sig_007",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 + ts_mean(sign(delta(close, 20)), 20)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_008",
+      "name": "sig_008",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (ts_std(high - low, 20) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_009",
+      "name": "sig_009",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / abs(close - open)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_010",
+      "name": "sig_010",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * rank(ts_argmax(ts_rank(close, 5), 5))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_011",
+      "name": "sig_011",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "30 * ts_mean(sign(delta(close, 5)) + 1, 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_012",
+      "name": "sig_012",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * zscore(log(volume * close / (adv20 + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_013",
+      "name": "sig_013",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.2 * sign(rank(sector_demean(delta(close, 5) / (delay(close, 5) + 1e-6))))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_014",
+      "name": "sig_014",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_corr(rank(volume), rank(delta(close, 10)), 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_015",
+      "name": "sig_015",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.8 * -rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.2 * log(delta(close, 5))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_016",
+      "name": "sig_016",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1.5 * ts_argmax(close, 3) - ts_min(close, 10)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_017",
+      "name": "sig_017",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * delta(close, 2) - delta(close, 3)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_018",
+      "name": "sig_018",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 - 2 * rank(close / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_019",
+      "name": "sig_019",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * where(zscore(close) > 1, 1, -1)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_020",
+      "name": "sig_020",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * (close - open) / (high - low + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_021",
+      "name": "sig_021",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 + sqrt(log(vwap / (delay(vwap, 20) + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_022",
+      "name": "sig_022",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * scale(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_023",
+      "name": "sig_023",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (abs(sector_demean(close)) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_024",
+      "name": "sig_024",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - (1 / (1 + 2 ** -abs(ts_mean(rank(delta(close, 5) / (delay(close, 5) + 1e-6)), 3))))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_025",
+      "name": "sig_025",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.1 * sign(delay(close, 3) - delay(close, 1)) + 0.9 * scale(delta(close, 1))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_026",
+      "name": "sig_026",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - rank(signed_power(vwap, 1 / 20))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_027",
+      "name": "sig_027",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (abs(close - open) / (high - low + 1e-6) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_028",
+      "name": "sig_028",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (scale(decay_linear(open, 1) + decay_linear(close, 1)) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_029",
+      "name": "sig_029",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (1 + rank(delta(ts_mean(volume, 100), 10) / ts_std(volume, 100)))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_030",
+      "name": "sig_030",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 + where(high < low, 0, -1)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_031",
+      "name": "sig_031",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(close, 20)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_032",
+      "name": "sig_032",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (close / open + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_033",
+      "name": "sig_033",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (delta(close, 1) * (abs(delta(close, 1)) / (delay(close, 1) + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_034",
+      "name": "sig_034",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "3 * sign(delta(close, 30) / (delay(close, 30) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_035",
+      "name": "sig_035",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - rank(delta(ts_std(close, 20), 5) / (ts_std(close, 20) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_036",
+      "name": "sig_036",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.8 * delta(close, 10) - 0.2 * delta(close, 100)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_037",
+      "name": "sig_037",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * sign(ts_corr(returns, high - low, 5))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_038",
+      "name": "sig_038",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.1 * scale(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_039",
+      "name": "sig_039",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.2 * rank(delay(close, 10) / (delay(close, 1) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_040",
+      "name": "sig_040",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_041",
+      "name": "sig_041",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1.0 / (close / delay(close, 5) - 1.0 + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_042",
+      "name": "sig_042",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.025 * where(abs(vwap - close) / (vwap + 1e-6) < 0.001, 0, 1)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_043",
+      "name": "sig_043",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - rank(close / vwap)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_044",
+      "name": "sig_044",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "3 * scale(ts_mean(delta(close, 252), 252))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_045",
+      "name": "sig_045",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (zscore(close) + zscore(vwap))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_046",
+      "name": "sig_046",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (close / vwap)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_047",
+      "name": "sig_047",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.025 * ts_sum(sign(delta(close, 1)), 5) + ts_max(signed_power(delta(close, 20), 1.5), 20)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_048",
+      "name": "sig_048",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.3 * (sign(abs(delta(close, 5)) - abs(delta(close, 10))))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_049",
+      "name": "sig_049",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * (ts_rank(delta(close, 10), 10) / 10)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_050",
+      "name": "sig_050",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (rank(close) + rank(volume / adv20))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_051",
+      "name": "sig_051",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * ts_corr(close, high, 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_052",
+      "name": "sig_052",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.2 * rank(delta(close, 10)) - 0.1 * rank(delta(close, 30))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_053",
+      "name": "sig_053",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "10 * ts_mean(abs(delta(close, 10)), 10)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_054",
+      "name": "sig_054",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.3 * delay(close, 1) - 0.4 * delay(close, 2) + 0.2 * delay(close, 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_055",
+      "name": "sig_055",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (delay(open, 20) + 1e-6) * delta(volume, 20)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_056",
+      "name": "sig_056",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * (delta(log(close), 1) / log(delay(close, 1) + 1e-6) + 1)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_057",
+      "name": "sig_057",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "5 * sector_demean((close - open) / (high - low + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_058",
+      "name": "sig_058",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.25 * (rank(close - ts_min(close, 20)) - rank(ts_min(close, 20)))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_059",
+      "name": "sig_059",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "10 * log(close) / adv20"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_060",
+      "name": "sig_060",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - (ts_min(low, 5) - ts_max(high, 5)) / (ts_max(high, 5) - ts_min(low, 5))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_061",
+      "name": "sig_061",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * delay(zscore(ts_mean(volume, 5)), 5) - ts_argmax(zscore(volume), 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_062",
+      "name": "sig_062",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.3 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_063",
+      "name": "sig_063",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * (abs(close - open) / (high - low + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_064",
+      "name": "sig_064",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * (sector_demean(close) - sector_demean(open))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_065",
+      "name": "sig_065",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_corr(close, open, 10)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_066",
+      "name": "sig_066",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * delta(volume, 3) * delta(volume, 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_067",
+      "name": "sig_067",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(log(volume * close))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_068",
+      "name": "sig_068",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.3 * rank(close) + 0.4 * rank(volume) + 0.3 * rank(returns)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_069",
+      "name": "sig_069",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.2 * scale(delta(close, 5)) + 0.8 * scale(ts_std(delta(close, 5), 20))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_070",
+      "name": "sig_070",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * (close / (vwap + 1e-6)) ** 2 - 2 * (close / (vwap + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_071",
+      "name": "sig_071",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (sign(delta(close, 10)) + sign(delta(close, 20)))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_072",
+      "name": "sig_072",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (delay(close, 1) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_073",
+      "name": "sig_073",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (delta(volume, 10) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_074",
+      "name": "sig_074",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "5 * ts_mean(delta(close, 20), 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_075",
+      "name": "sig_075",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "3 * (ts_rank(close, 15) - 0.5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_076",
+      "name": "sig_076",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delay(volume, 1) / (adv20 + 1e-6) - delay(volume, 15) / (adv20 + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_077",
+      "name": "sig_077",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (scale(delta(close, 5)) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_078",
+      "name": "sig_078",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (20 * (adv20 + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_079",
+      "name": "sig_079",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (volume / adv20 + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_080",
+      "name": "sig_080",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * delay(rank(delta(open, 5) / (delay(open, 5) + 1e-6)), 1)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_081",
+      "name": "sig_081",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "30 * (close - open) * log(volume * close / (adv20 + 1e-6) + 1e-6)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_082",
+      "name": "sig_082",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "10 * signed_power(ts_argmax(close, 5) - ts_argmax(close, 20), 2)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_083",
+      "name": "sig_083",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (signed_power(rank(scale(log(close))), 2))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_084",
+      "name": "sig_084",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (zscore(delta(close, 10)) - 0.3 * zscore(delta(open, 10)))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_085",
+      "name": "sig_085",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.1 * zscore(log(volume * close / (adv20 + 1e-6) + 1e-6)) - 0.2 * sign(delta(close, 2))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_086",
+      "name": "sig_086",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.25 * sector_demean(close) + 0.75 * sector_demean(delay(close, 20))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_087",
+      "name": "sig_087",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * sign(log(volume * close / (adv20 + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_088",
+      "name": "sig_088",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * scale(close / delay(close, 20) - 1)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_089",
+      "name": "sig_089",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.8 * scale(delta(close, 20)) + 0.2 * scale(delta(open, 20))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_090",
+      "name": "sig_090",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.05 * (close - open) - 0.35 * rank(close - open)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_091",
+      "name": "sig_091",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * (close - open) - (high - low)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_092",
+      "name": "sig_092",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.3 * rank(log(close + 1e-6)) - 0.7 * rank(log(high + 1e-6))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_093",
+      "name": "sig_093",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(delta(close, 10)) - 0.5 * zscore(delta(close, 20))"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_094",
+      "name": "sig_094",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "20 * rank(ts_sum(delta(close, 1), 5)) / ts_std(close, 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_095",
+      "name": "sig_095",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * rank(log(delta(close, 15) / (delay(close, 15) + 1e-6)) ** 2)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_096",
+      "name": "sig_096",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "252 * ts_corr(close, delay(close, 10), 252)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_097",
+      "name": "sig_097",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.8 * delay(delta(close, 5) / (delay(close, 5) + 1e-6), 20) + 0.2 * delay(delta(close, 5) / (delay(close, 5) + 1e-6), 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_098",
+      "name": "sig_098",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_argmax(delta(close, 252) / (delay(close, 252) + 1e-6), 5)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_099",
+      "name": "sig_099",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_corr(close, open, 20)"
+    },
+    {
+      "id": "gemma4_12b_base_completion_r4_100",
+      "name": "sig_100",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / abs(scale(log(close)))"
+    }
+  ]
+}

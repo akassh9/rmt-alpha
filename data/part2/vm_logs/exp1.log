@@ -1,0 +1,262 @@
+
+[load] Loading Qwen/Qwen3-8B-Base ...
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:41,  3.92it/s]Loading weights:   1%|          | 2/399 [00:00<01:54,  3.48it/s]Loading weights:   4%|▍         | 15/399 [00:00<00:13, 28.96it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:07, 49.23it/s]Loading weights:  11%|█         | 42/399 [00:00<00:05, 69.05it/s]Loading weights:  14%|█▍        | 56/399 [00:01<00:04, 85.21it/s]Loading weights:  17%|█▋        | 68/399 [00:01<00:03, 94.01it/s]Loading weights:  20%|██        | 81/399 [00:01<00:03, 97.67it/s]Loading weights:  23%|██▎       | 93/399 [00:01<00:03, 97.57it/s]Loading weights:  26%|██▌       | 104/399 [00:01<00:03, 95.21it/s]Loading weights:  30%|███       | 120/399 [00:01<00:02, 110.14it/s]Loading weights:  33%|███▎      | 132/399 [00:01<00:02, 111.19it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:02, 114.08it/s]Loading weights:  40%|███▉      | 159/399 [00:01<00:02, 109.13it/s]Loading weights:  43%|████▎     | 171/399 [00:02<00:02, 105.64it/s]Loading weights:  46%|████▋     | 185/399 [00:02<00:01, 114.52it/s]Loading weights:  49%|████▉     | 197/399 [00:02<00:01, 114.03it/s]Loading weights:  53%|█████▎    | 210/399 [00:02<00:01, 116.63it/s]Loading weights:  56%|█████▌    | 224/399 [00:02<00:01, 115.14it/s]Loading weights:  59%|█████▉    | 236/399 [00:02<00:01, 109.80it/s]Loading weights:  62%|██████▏   | 248/399 [00:02<00:01, 106.18it/s]Loading weights:  66%|██████▌   | 263/399 [00:02<00:01, 115.53it/s]Loading weights:  69%|██████▉   | 275/399 [00:02<00:01, 114.55it/s]Loading weights:  73%|███████▎  | 290/399 [00:03<00:00, 116.27it/s]Loading weights:  76%|███████▌  | 302/399 [00:03<00:00, 110.65it/s]Loading weights:  79%|███████▊  | 314/399 [00:03<00:00, 106.68it/s]Loading weights:  82%|████████▏ | 329/399 [00:03<00:00, 115.81it/s]Loading weights:  86%|████████▌ | 342/399 [00:03<00:00, 117.86it/s]Loading weights:  89%|████████▉ | 355/399 [00:03<00:00, 113.23it/s]Loading weights:  92%|█████████▏| 368/399 [00:03<00:00, 111.11it/s]Loading weights:  95%|█████████▌| 380/399 [00:03<00:00, 106.61it/s]Loading weights:  99%|█████████▉| 395/399 [00:04<00:00, 115.55it/s]Loading weights: 100%|██████████| 399/399 [00:04<00:00, 97.93it/s] 
+[load] Loaded Qwen/Qwen3-8B-Base via AutoModelForCausalLM on cuda:0
+[qwen3_8b_base_completion_r1] round  1: +21 unique valid (total 21/100), syntax=21/24 (87.5%), dups=0, fs_copy=0 (5.3s)
+[qwen3_8b_base_completion_r1] round  2: +21 unique valid (total 42/100), syntax=42/48 (87.5%), dups=0, fs_copy=0 (9.7s)
+[qwen3_8b_base_completion_r1] round  3: +22 unique valid (total 64/100), syntax=64/72 (88.9%), dups=0, fs_copy=0 (12.9s)
+[qwen3_8b_base_completion_r1] round  4: +24 unique valid (total 88/100), syntax=88/96 (91.7%), dups=0, fs_copy=0 (16.6s)
+[qwen3_8b_base_completion_r1] round  5: +12 unique valid (total 100/100), syntax=100/109 (91.7%), dups=0, fs_copy=0 (20.1s)
+[saved] out_exp1/qwen3_8b_base_completion_r1.json (100 unique valid signals in 20.1s)
+[qwen3_8b_base_completion_r2] round  1: +23 unique valid (total 23/100), syntax=23/24 (95.8%), dups=0, fs_copy=0 (4.1s)
+[qwen3_8b_base_completion_r2] round  2: +21 unique valid (total 44/100), syntax=44/48 (91.7%), dups=0, fs_copy=0 (8.8s)
+[qwen3_8b_base_completion_r2] round  3: +23 unique valid (total 67/100), syntax=67/72 (93.1%), dups=0, fs_copy=0 (12.8s)
+[qwen3_8b_base_completion_r2] round  4: +23 unique valid (total 90/100), syntax=90/96 (93.8%), dups=0, fs_copy=0 (17.0s)
+[qwen3_8b_base_completion_r2] round  5: +10 unique valid (total 100/100), syntax=100/106 (94.3%), dups=0, fs_copy=0 (21.4s)
+[saved] out_exp1/qwen3_8b_base_completion_r2.json (100 unique valid signals in 21.4s)
+
+[load] Loading Qwen/Qwen3-8B ...
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:57,  3.38it/s]Loading weights:   1%|          | 2/399 [00:00<02:01,  3.27it/s]Loading weights:   4%|▍         | 15/399 [00:00<00:13, 29.09it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:08, 44.98it/s]Loading weights:  10%|▉         | 39/399 [00:00<00:05, 61.40it/s]Loading weights:  14%|█▎        | 54/399 [00:01<00:04, 81.09it/s]Loading weights:  17%|█▋        | 66/399 [00:01<00:03, 89.42it/s]Loading weights:  20%|██        | 80/399 [00:01<00:03, 102.65it/s]Loading weights:  23%|██▎       | 92/399 [00:01<00:03, 101.17it/s]Loading weights:  26%|██▌       | 104/399 [00:01<00:02, 100.16it/s]Loading weights:  29%|██▉       | 116/399 [00:01<00:02, 99.40it/s] Loading weights:  33%|███▎      | 131/399 [00:01<00:02, 110.57it/s]Loading weights:  36%|███▌      | 144/399 [00:01<00:02, 114.01it/s]Loading weights:  39%|███▉      | 156/399 [00:01<00:02, 115.62it/s]Loading weights:  42%|████▏     | 169/399 [00:02<00:02, 112.24it/s]Loading weights:  45%|████▌     | 181/399 [00:02<00:02, 107.69it/s]Loading weights:  48%|████▊     | 193/399 [00:02<00:01, 104.55it/s]Loading weights:  52%|█████▏    | 208/399 [00:02<00:01, 114.25it/s]Loading weights:  55%|█████▌    | 221/399 [00:02<00:01, 116.67it/s]Loading weights:  59%|█████▉    | 235/399 [00:02<00:01, 115.13it/s]Loading weights:  62%|██████▏   | 247/399 [00:02<00:01, 109.55it/s]Loading weights:  65%|██████▍   | 259/399 [00:02<00:01, 106.10it/s]Loading weights:  68%|██████▊   | 273/399 [00:03<00:01, 114.66it/s]Loading weights:  71%|███████▏  | 285/399 [00:03<00:00, 114.25it/s]Loading weights:  75%|███████▍  | 298/399 [00:03<00:00, 116.63it/s]Loading weights:  78%|███████▊  | 310/399 [00:03<00:00, 117.39it/s]Loading weights:  81%|████████  | 322/399 [00:03<00:00, 117.86it/s]Loading weights:  84%|████████▎ | 334/399 [00:03<00:00, 110.33it/s]Loading weights:  87%|████████▋ | 346/399 [00:03<00:00, 105.30it/s]Loading weights:  90%|████████▉ | 358/399 [00:03<00:00, 102.75it/s]Loading weights:  93%|█████████▎| 372/399 [00:03<00:00, 112.62it/s]Loading weights:  96%|█████████▌| 384/399 [00:04<00:00, 112.59it/s]Loading weights:  99%|█████████▉| 397/399 [00:04<00:00, 115.37it/s]Loading weights: 100%|██████████| 399/399 [00:04<00:00, 96.46it/s] 
+[load] Loaded Qwen/Qwen3-8B via AutoModelForCausalLM on cuda:0
+[qwen3_8b_inst_completion_r1] round  1: +24 unique valid (total 24/100), syntax=24/24 (100.0%), dups=0, fs_copy=0 (4.1s)
+[qwen3_8b_inst_completion_r1] round  2: +19 unique valid (total 43/100), syntax=48/48 (100.0%), dups=5, fs_copy=0 (7.2s)
+[qwen3_8b_inst_completion_r1] round  3: +21 unique valid (total 64/100), syntax=71/72 (98.6%), dups=7, fs_copy=0 (10.4s)
+[qwen3_8b_inst_completion_r1] round  4: +20 unique valid (total 84/100), syntax=94/96 (97.9%), dups=10, fs_copy=0 (14.9s)
+[qwen3_8b_inst_completion_r1] round  5: +16 unique valid (total 100/100), syntax=115/118 (97.5%), dups=15, fs_copy=0 (18.4s)
+[saved] out_exp1/qwen3_8b_inst_completion_r1.json (100 unique valid signals in 18.4s)
+[qwen3_8b_inst_completion_r2] round  1: +23 unique valid (total 23/100), syntax=23/24 (95.8%), dups=0, fs_copy=0 (3.7s)
+[qwen3_8b_inst_completion_r2] round  2: +22 unique valid (total 45/100), syntax=47/48 (97.9%), dups=2, fs_copy=0 (7.2s)
+[qwen3_8b_inst_completion_r2] round  3: +22 unique valid (total 67/100), syntax=71/72 (98.6%), dups=4, fs_copy=0 (10.8s)
+[qwen3_8b_inst_completion_r2] round  4: +20 unique valid (total 87/100), syntax=95/96 (99.0%), dups=8, fs_copy=0 (14.3s)
+[qwen3_8b_inst_completion_r2] round  5: +13 unique valid (total 100/100), syntax=111/113 (98.2%), dups=11, fs_copy=0 (18.0s)
+[saved] out_exp1/qwen3_8b_inst_completion_r2.json (100 unique valid signals in 18.0s)
+[qwen3_8b_inst_chat_r1] round  1: +16 unique valid (total 16/100), syntax=23/24 (95.8%), dups=7, fs_copy=0 (3.3s)
+[qwen3_8b_inst_chat_r1] round  2: +14 unique valid (total 30/100), syntax=47/48 (97.9%), dups=17, fs_copy=0 (6.7s)
+[qwen3_8b_inst_chat_r1] round  3: +15 unique valid (total 45/100), syntax=69/72 (95.8%), dups=24, fs_copy=0 (10.0s)
+[qwen3_8b_inst_chat_r1] round  4: +12 unique valid (total 57/100), syntax=93/96 (96.9%), dups=36, fs_copy=0 (13.2s)
+[qwen3_8b_inst_chat_r1] round  5: + 8 unique valid (total 65/100), syntax=117/120 (97.5%), dups=52, fs_copy=0 (17.0s)
+[qwen3_8b_inst_chat_r1] round  6: + 8 unique valid (total 73/100), syntax=140/144 (97.2%), dups=67, fs_copy=0 (20.1s)
+[qwen3_8b_inst_chat_r1] round  7: + 7 unique valid (total 80/100), syntax=163/168 (97.0%), dups=83, fs_copy=0 (23.6s)
+[qwen3_8b_inst_chat_r1] round  8: + 5 unique valid (total 85/100), syntax=186/192 (96.9%), dups=101, fs_copy=0 (26.9s)
+[qwen3_8b_inst_chat_r1] round  9: + 9 unique valid (total 94/100), syntax=210/216 (97.2%), dups=116, fs_copy=0 (30.7s)
+[qwen3_8b_inst_chat_r1] round 10: + 5 unique valid (total 99/100), syntax=221/228 (96.9%), dups=122, fs_copy=0 (34.5s)
+[qwen3_8b_inst_chat_r1] round 11: + 1 unique valid (total 100/100), syntax=222/229 (96.9%), dups=122, fs_copy=0 (37.8s)
+[saved] out_exp1/qwen3_8b_inst_chat_r1.json (100 unique valid signals in 37.8s)
+[qwen3_8b_inst_chat_r2] round  1: +17 unique valid (total 17/100), syntax=24/24 (100.0%), dups=7, fs_copy=0 (3.5s)
+[qwen3_8b_inst_chat_r2] round  2: +15 unique valid (total 32/100), syntax=48/48 (100.0%), dups=16, fs_copy=0 (7.0s)
+[qwen3_8b_inst_chat_r2] round  3: +17 unique valid (total 49/100), syntax=72/72 (100.0%), dups=23, fs_copy=0 (10.7s)
+[qwen3_8b_inst_chat_r2] round  4: +12 unique valid (total 61/100), syntax=94/96 (97.9%), dups=33, fs_copy=0 (14.4s)
+[qwen3_8b_inst_chat_r2] round  5: +13 unique valid (total 74/100), syntax=118/120 (98.3%), dups=44, fs_copy=0 (18.0s)
+[qwen3_8b_inst_chat_r2] round  6: + 9 unique valid (total 83/100), syntax=141/144 (97.9%), dups=58, fs_copy=0 (21.6s)
+[qwen3_8b_inst_chat_r2] round  7: +10 unique valid (total 93/100), syntax=165/168 (98.2%), dups=72, fs_copy=0 (24.7s)
+[qwen3_8b_inst_chat_r2] round  8: + 4 unique valid (total 97/100), syntax=179/182 (98.4%), dups=82, fs_copy=0 (27.3s)
+[qwen3_8b_inst_chat_r2] round  9: + 3 unique valid (total 100/100), syntax=185/188 (98.4%), dups=85, fs_copy=0 (30.4s)
+[saved] out_exp1/qwen3_8b_inst_chat_r2.json (100 unique valid signals in 30.4s)
+
+[load] Loading meta-llama/Llama-3.1-8B ...
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:30<01:30, 30.25s/it]Fetching 4 files:  50%|█████     | 2/4 [00:45<00:42, 21.34s/it]Fetching 4 files: 100%|██████████| 4/4 [00:45<00:00, 11.34s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<02:29,  1.93it/s]Loading weights:   3%|▎         | 10/291 [00:00<00:13, 20.64it/s]Loading weights:   6%|▌         | 18/291 [00:00<00:07, 34.35it/s]Loading weights:   9%|▉         | 26/291 [00:00<00:05, 45.53it/s]Loading weights:  11%|█▏        | 33/291 [00:00<00:05, 50.83it/s]Loading weights:  14%|█▍        | 42/291 [00:01<00:04, 59.64it/s]Loading weights:  18%|█▊        | 51/291 [00:01<00:03, 65.92it/s]Loading weights:  21%|██        | 60/291 [00:01<00:03, 70.54it/s]Loading weights:  24%|██▎       | 69/291 [00:01<00:03, 73.68it/s]Loading weights:  27%|██▋       | 78/291 [00:01<00:02, 75.85it/s]Loading weights:  30%|██▉       | 87/291 [00:01<00:02, 77.15it/s]Loading weights:  33%|███▎      | 96/291 [00:01<00:02, 78.26it/s]Loading weights:  36%|███▌      | 105/291 [00:01<00:02, 78.90it/s]Loading weights:  39%|███▉      | 114/291 [00:01<00:02, 79.20it/s]Loading weights:  42%|████▏     | 123/291 [00:02<00:02, 79.49it/s]Loading weights:  45%|████▌     | 132/291 [00:02<00:01, 79.97it/s]Loading weights:  48%|████▊     | 141/291 [00:02<00:01, 80.00it/s]Loading weights:  52%|█████▏    | 150/291 [00:02<00:01, 79.99it/s]Loading weights:  55%|█████▍    | 159/291 [00:02<00:01, 79.99it/s]Loading weights:  58%|█████▊    | 168/291 [00:02<00:01, 80.19it/s]Loading weights:  61%|██████    | 177/291 [00:02<00:01, 80.32it/s]Loading weights:  64%|██████▍   | 186/291 [00:02<00:01, 80.62it/s]Loading weights:  67%|██████▋   | 195/291 [00:02<00:01, 80.67it/s]Loading weights:  70%|███████   | 204/291 [00:03<00:01, 80.82it/s]Loading weights:  73%|███████▎  | 213/291 [00:03<00:00, 80.97it/s]Loading weights:  76%|███████▋  | 222/291 [00:03<00:00, 80.86it/s]Loading weights:  79%|███████▉  | 231/291 [00:03<00:00, 80.73it/s]Loading weights:  82%|████████▏ | 240/291 [00:03<00:00, 80.52it/s]Loading weights:  86%|████████▌ | 249/291 [00:03<00:00, 80.77it/s]Loading weights:  89%|████████▊ | 258/291 [00:03<00:00, 80.73it/s]Loading weights:  92%|█████████▏| 267/291 [00:03<00:00, 80.72it/s]Loading weights:  95%|█████████▍| 276/291 [00:03<00:00, 80.41it/s]Loading weights:  98%|█████████▊| 285/291 [00:04<00:00, 80.69it/s]Loading weights: 100%|██████████| 291/291 [00:04<00:00, 71.31it/s]
+[load] Loaded meta-llama/Llama-3.1-8B via AutoModelForCausalLM on cuda:0
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[llama31_8b_base_completion_r1] round  1: +21 unique valid (total 21/100), syntax=21/24 (87.5%), dups=0, fs_copy=0 (3.4s)
+[llama31_8b_base_completion_r1] round  2: +19 unique valid (total 40/100), syntax=40/48 (83.3%), dups=0, fs_copy=0 (6.0s)
+[llama31_8b_base_completion_r1] round  3: +19 unique valid (total 59/100), syntax=59/72 (81.9%), dups=0, fs_copy=0 (9.2s)
+[llama31_8b_base_completion_r1] round  4: +20 unique valid (total 79/100), syntax=79/96 (82.3%), dups=0, fs_copy=0 (13.1s)
+[llama31_8b_base_completion_r1] round  5: +16 unique valid (total 95/100), syntax=95/120 (79.2%), dups=0, fs_copy=0 (16.5s)
+[llama31_8b_base_completion_r1] round  6: + 5 unique valid (total 100/100), syntax=100/125 (80.0%), dups=0, fs_copy=0 (19.0s)
+[saved] out_exp1/llama31_8b_base_completion_r1.json (100 unique valid signals in 19.0s)
+[llama31_8b_base_completion_r2] round  1: +21 unique valid (total 21/100), syntax=21/24 (87.5%), dups=0, fs_copy=0 (3.4s)
+[llama31_8b_base_completion_r2] round  2: +16 unique valid (total 37/100), syntax=37/48 (77.1%), dups=0, fs_copy=0 (7.3s)
+[llama31_8b_base_completion_r2] round  3: +20 unique valid (total 57/100), syntax=57/72 (79.2%), dups=0, fs_copy=0 (10.0s)
+[llama31_8b_base_completion_r2] round  4: +16 unique valid (total 73/100), syntax=73/96 (76.0%), dups=0, fs_copy=0 (12.8s)
+[llama31_8b_base_completion_r2] round  5: +19 unique valid (total 92/100), syntax=92/120 (76.7%), dups=0, fs_copy=0 (15.8s)
+[llama31_8b_base_completion_r2] round  6: + 8 unique valid (total 100/100), syntax=100/129 (77.5%), dups=0, fs_copy=0 (18.2s)
+[saved] out_exp1/llama31_8b_base_completion_r2.json (100 unique valid signals in 18.2s)
+
+[load] Loading meta-llama/Llama-3.1-8B-Instruct ...
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:32<01:36, 32.19s/it]Fetching 4 files:  50%|█████     | 2/4 [00:46<00:43, 21.59s/it]Fetching 4 files: 100%|██████████| 4/4 [00:46<00:00, 11.59s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:13,  3.95it/s]Loading weights:   1%|          | 2/291 [00:00<01:15,  3.83it/s]Loading weights:   3%|▎         | 9/291 [00:00<00:14, 19.51it/s]Loading weights:   6%|▌         | 18/291 [00:00<00:07, 37.16it/s]Loading weights:   8%|▊         | 24/291 [00:00<00:06, 43.10it/s]Loading weights:  11%|█▏        | 33/291 [00:00<00:04, 54.22it/s]Loading weights:  14%|█▍        | 42/291 [00:01<00:04, 62.22it/s]Loading weights:  18%|█▊        | 51/291 [00:01<00:03, 67.88it/s]Loading weights:  21%|██        | 60/291 [00:01<00:03, 71.31it/s]Loading weights:  24%|██▎       | 69/291 [00:01<00:02, 74.38it/s]Loading weights:  27%|██▋       | 78/291 [00:01<00:02, 75.87it/s]Loading weights:  30%|██▉       | 87/291 [00:01<00:02, 76.94it/s]Loading weights:  33%|███▎      | 96/291 [00:01<00:02, 77.87it/s]Loading weights:  36%|███▌      | 105/291 [00:01<00:02, 78.61it/s]Loading weights:  39%|███▉      | 114/291 [00:01<00:02, 78.95it/s]Loading weights:  42%|████▏     | 123/291 [00:02<00:02, 79.36it/s]Loading weights:  45%|████▌     | 132/291 [00:02<00:01, 79.75it/s]Loading weights:  48%|████▊     | 141/291 [00:02<00:01, 79.50it/s]Loading weights:  52%|█████▏    | 150/291 [00:02<00:01, 79.30it/s]Loading weights:  55%|█████▍    | 159/291 [00:02<00:01, 79.71it/s]Loading weights:  58%|█████▊    | 168/291 [00:02<00:01, 79.84it/s]Loading weights:  61%|██████    | 177/291 [00:02<00:01, 79.46it/s]Loading weights:  64%|██████▍   | 186/291 [00:02<00:01, 79.95it/s]Loading weights:  67%|██████▋   | 195/291 [00:02<00:01, 80.18it/s]Loading weights:  70%|███████   | 204/291 [00:03<00:01, 80.45it/s]Loading weights:  73%|███████▎  | 213/291 [00:03<00:00, 80.14it/s]Loading weights:  76%|███████▋  | 222/291 [00:03<00:00, 80.17it/s]Loading weights:  79%|███████▉  | 231/291 [00:03<00:00, 80.25it/s]Loading weights:  82%|████████▏ | 240/291 [00:03<00:00, 80.12it/s]Loading weights:  86%|████████▌ | 249/291 [00:03<00:00, 80.39it/s]Loading weights:  89%|████████▊ | 258/291 [00:03<00:00, 80.50it/s]Loading weights:  92%|█████████▏| 267/291 [00:03<00:00, 80.21it/s]Loading weights:  95%|█████████▍| 276/291 [00:03<00:00, 79.45it/s]Loading weights:  98%|█████████▊| 285/291 [00:04<00:00, 79.67it/s]Loading weights: 100%|██████████| 291/291 [00:04<00:00, 70.75it/s]
+[load] Loaded meta-llama/Llama-3.1-8B-Instruct via AutoModelForCausalLM on cuda:0
+[llama31_8b_inst_completion_r1] round  1: +20 unique valid (total 20/100), syntax=20/24 (83.3%), dups=0, fs_copy=0 (2.7s)
+[llama31_8b_inst_completion_r1] round  2: +23 unique valid (total 43/100), syntax=43/48 (89.6%), dups=0, fs_copy=0 (5.8s)
+[llama31_8b_inst_completion_r1] round  3: +22 unique valid (total 65/100), syntax=65/72 (90.3%), dups=0, fs_copy=0 (8.7s)
+[llama31_8b_inst_completion_r1] round  4: +23 unique valid (total 88/100), syntax=88/96 (91.7%), dups=0, fs_copy=0 (12.3s)
+[llama31_8b_inst_completion_r1] round  5: +12 unique valid (total 100/100), syntax=100/110 (90.9%), dups=0, fs_copy=0 (15.3s)
+[saved] out_exp1/llama31_8b_inst_completion_r1.json (100 unique valid signals in 15.3s)
+[llama31_8b_inst_completion_r2] round  1: +21 unique valid (total 21/100), syntax=21/24 (87.5%), dups=0, fs_copy=0 (2.9s)
+[llama31_8b_inst_completion_r2] round  2: +23 unique valid (total 44/100), syntax=44/48 (91.7%), dups=0, fs_copy=0 (5.8s)
+[llama31_8b_inst_completion_r2] round  3: +19 unique valid (total 63/100), syntax=63/72 (87.5%), dups=0, fs_copy=0 (8.4s)
+[llama31_8b_inst_completion_r2] round  4: +22 unique valid (total 85/100), syntax=85/96 (88.5%), dups=0, fs_copy=0 (11.2s)
+[llama31_8b_inst_completion_r2] round  5: +15 unique valid (total 100/100), syntax=100/111 (90.1%), dups=0, fs_copy=0 (15.1s)
+[saved] out_exp1/llama31_8b_inst_completion_r2.json (100 unique valid signals in 15.1s)
+[llama31_8b_inst_chat_r1] round  1: + 8 unique valid (total 8/100), syntax=8/24 (33.3%), dups=0, fs_copy=0 (3.6s)
+[llama31_8b_inst_chat_r1] round  2: + 4 unique valid (total 12/100), syntax=12/48 (25.0%), dups=0, fs_copy=0 (7.6s)
+[llama31_8b_inst_chat_r1] round  3: + 7 unique valid (total 19/100), syntax=19/72 (26.4%), dups=0, fs_copy=0 (11.6s)
+[llama31_8b_inst_chat_r1] round  4: + 8 unique valid (total 27/100), syntax=27/96 (28.1%), dups=0, fs_copy=0 (14.8s)
+[llama31_8b_inst_chat_r1] round  5: + 7 unique valid (total 34/100), syntax=34/120 (28.3%), dups=0, fs_copy=0 (18.8s)
+[llama31_8b_inst_chat_r1] round  6: + 6 unique valid (total 40/100), syntax=40/144 (27.8%), dups=0, fs_copy=0 (22.8s)
+[llama31_8b_inst_chat_r1] round  7: + 7 unique valid (total 47/100), syntax=47/168 (28.0%), dups=0, fs_copy=0 (26.6s)
+[llama31_8b_inst_chat_r1] round  8: + 7 unique valid (total 54/100), syntax=54/192 (28.1%), dups=0, fs_copy=0 (30.7s)
+[llama31_8b_inst_chat_r1] round  9: + 8 unique valid (total 62/100), syntax=62/216 (28.7%), dups=0, fs_copy=0 (34.3s)
+[llama31_8b_inst_chat_r1] round 10: + 5 unique valid (total 67/100), syntax=67/240 (27.9%), dups=0, fs_copy=0 (38.2s)
+[llama31_8b_inst_chat_r1] round 11: + 7 unique valid (total 74/100), syntax=74/264 (28.0%), dups=0, fs_copy=0 (41.9s)
+[llama31_8b_inst_chat_r1] round 12: + 5 unique valid (total 79/100), syntax=79/288 (27.4%), dups=0, fs_copy=0 (45.9s)
+[llama31_8b_inst_chat_r1] round 13: + 9 unique valid (total 88/100), syntax=88/312 (28.2%), dups=0, fs_copy=0 (49.3s)
+[llama31_8b_inst_chat_r1] round 14: + 6 unique valid (total 94/100), syntax=94/336 (28.0%), dups=0, fs_copy=0 (52.0s)
+[llama31_8b_inst_chat_r1] round 15: + 3 unique valid (total 97/100), syntax=97/348 (27.9%), dups=0, fs_copy=0 (55.7s)
+[llama31_8b_inst_chat_r1] round 16: + 3 unique valid (total 100/100), syntax=100/356 (28.1%), dups=0, fs_copy=0 (58.2s)
+[saved] out_exp1/llama31_8b_inst_chat_r1.json (100 unique valid signals in 58.2s)
+[llama31_8b_inst_chat_r2] round  1: + 4 unique valid (total 4/100), syntax=4/24 (16.7%), dups=0, fs_copy=0 (3.5s)
+[llama31_8b_inst_chat_r2] round  2: + 7 unique valid (total 11/100), syntax=11/48 (22.9%), dups=0, fs_copy=0 (6.8s)
+[llama31_8b_inst_chat_r2] round  3: + 9 unique valid (total 20/100), syntax=20/72 (27.8%), dups=0, fs_copy=0 (10.8s)
+[llama31_8b_inst_chat_r2] round  4: +11 unique valid (total 31/100), syntax=31/96 (32.3%), dups=0, fs_copy=0 (14.6s)
+[llama31_8b_inst_chat_r2] round  5: + 6 unique valid (total 37/100), syntax=37/120 (30.8%), dups=0, fs_copy=0 (17.7s)
+[llama31_8b_inst_chat_r2] round  6: + 9 unique valid (total 46/100), syntax=46/144 (31.9%), dups=0, fs_copy=0 (21.7s)
+[llama31_8b_inst_chat_r2] round  7: + 7 unique valid (total 53/100), syntax=53/168 (31.5%), dups=0, fs_copy=0 (25.3s)
+[llama31_8b_inst_chat_r2] round  8: + 7 unique valid (total 60/100), syntax=60/192 (31.2%), dups=0, fs_copy=0 (29.3s)
+[llama31_8b_inst_chat_r2] round  9: + 7 unique valid (total 67/100), syntax=67/216 (31.0%), dups=0, fs_copy=0 (33.3s)
+[llama31_8b_inst_chat_r2] round 10: + 5 unique valid (total 72/100), syntax=72/240 (30.0%), dups=0, fs_copy=0 (36.5s)
+[llama31_8b_inst_chat_r2] round 11: +10 unique valid (total 82/100), syntax=82/264 (31.1%), dups=0, fs_copy=0 (39.6s)
+[llama31_8b_inst_chat_r2] round 12: + 8 unique valid (total 90/100), syntax=90/288 (31.2%), dups=0, fs_copy=0 (42.1s)
+[llama31_8b_inst_chat_r2] round 13: + 8 unique valid (total 98/100), syntax=98/308 (31.8%), dups=0, fs_copy=0 (46.1s)
+[llama31_8b_inst_chat_r2] round 14: + 2 unique valid (total 100/100), syntax=100/311 (32.2%), dups=0, fs_copy=0 (48.2s)
+[saved] out_exp1/llama31_8b_inst_chat_r2.json (100 unique valid signals in 48.2s)
+
+[load] Loading google/gemma-4-12b ...
+Loading weights:   0%|          | 0/677 [00:00<?, ?it/s]Loading weights:   0%|          | 3/677 [00:00<01:33,  7.18it/s]Loading weights:   2%|▏         | 14/677 [00:00<00:20, 33.14it/s]Loading weights:   3%|▎         | 22/677 [00:00<00:14, 45.13it/s]Loading weights:   5%|▌         | 36/677 [00:00<00:09, 67.81it/s]Loading weights:   7%|▋         | 50/677 [00:00<00:07, 83.76it/s]Loading weights:   9%|▉         | 64/677 [00:00<00:06, 94.31it/s]Loading weights:  12%|█▏        | 78/677 [00:01<00:05, 101.53it/s]Loading weights:  13%|█▎        | 91/677 [00:01<00:05, 101.97it/s]Loading weights:  15%|█▌        | 104/677 [00:01<00:05, 104.81it/s]Loading weights:  18%|█▊        | 119/677 [00:01<00:05, 111.19it/s]Loading weights:  20%|█▉        | 133/677 [00:01<00:04, 113.52it/s]Loading weights:  22%|██▏       | 147/677 [00:01<00:04, 116.05it/s]Loading weights:  24%|██▎       | 160/677 [00:01<00:04, 114.20it/s]Loading weights:  26%|██▌       | 174/677 [00:01<00:04, 113.39it/s]Loading weights:  28%|██▊       | 187/677 [00:02<00:04, 112.40it/s]Loading weights:  30%|██▉       | 202/677 [00:02<00:04, 117.55it/s]Loading weights:  32%|███▏      | 216/677 [00:02<00:03, 118.58it/s]Loading weights:  34%|███▍      | 229/677 [00:02<00:03, 115.99it/s]Loading weights:  36%|███▌      | 244/677 [00:02<00:03, 119.75it/s]Loading weights:  38%|███▊      | 257/677 [00:02<00:03, 114.56it/s]Loading weights:  40%|████      | 271/677 [00:02<00:03, 116.45it/s]Loading weights:  42%|████▏     | 285/677 [00:02<00:03, 117.42it/s]Loading weights:  44%|████▍     | 299/677 [00:02<00:03, 118.22it/s]Loading weights:  46%|████▌     | 313/677 [00:03<00:03, 118.33it/s]Loading weights:  48%|████▊     | 327/677 [00:03<00:02, 119.55it/s]Loading weights:  50%|█████     | 340/677 [00:03<00:02, 114.50it/s]Loading weights:  52%|█████▏    | 354/677 [00:03<00:02, 115.92it/s]Loading weights:  54%|█████▍    | 368/677 [00:03<00:02, 116.92it/s]Loading weights:  56%|█████▋    | 382/677 [00:03<00:02, 118.11it/s]Loading weights:  58%|█████▊    | 395/677 [00:03<00:02, 115.33it/s]Loading weights:  60%|██████    | 409/677 [00:03<00:02, 116.62it/s]Loading weights:  62%|██████▏   | 423/677 [00:04<00:02, 114.61it/s]Loading weights:  65%|██████▍   | 437/677 [00:04<00:02, 115.92it/s]Loading weights:  67%|██████▋   | 451/677 [00:04<00:01, 116.79it/s]Loading weights:  69%|██████▊   | 465/677 [00:04<00:01, 117.83it/s]Loading weights:  71%|███████   | 479/677 [00:04<00:01, 117.32it/s]Loading weights:  73%|███████▎  | 493/677 [00:04<00:01, 117.45it/s]Loading weights:  75%|███████▍  | 506/677 [00:04<00:01, 112.97it/s]Loading weights:  77%|███████▋  | 520/677 [00:04<00:01, 115.13it/s]Loading weights:  79%|███████▉  | 534/677 [00:05<00:01, 116.82it/s]Loading weights:  81%|████████  | 548/677 [00:05<00:01, 117.86it/s]Loading weights:  83%|████████▎ | 562/677 [00:05<00:00, 118.26it/s]Loading weights:  85%|████████▍ | 575/677 [00:05<00:00, 114.83it/s]Loading weights:  87%|████████▋ | 588/677 [00:05<00:00, 118.74it/s]Loading weights:  89%|████████▉ | 602/677 [00:05<00:00, 118.59it/s]Loading weights:  91%|█████████ | 616/677 [00:05<00:00, 109.91it/s]Loading weights:  93%|█████████▎| 631/677 [00:05<00:00, 114.55it/s]Loading weights:  95%|█████████▌| 645/677 [00:05<00:00, 115.58it/s]Loading weights:  97%|█████████▋| 659/677 [00:06<00:00, 116.80it/s]Loading weights: 100%|██████████| 677/677 [00:06<00:00, 110.19it/s]
+[load] Loaded google/gemma-4-12b via AutoModelForCausalLM on cuda:0
+[gemma4_12b_base_completion_r1] round  1: +15 unique valid (total 15/100), syntax=15/16 (93.8%), dups=0, fs_copy=0 (10.2s)
+[gemma4_12b_base_completion_r1] round  2: +14 unique valid (total 29/100), syntax=29/32 (90.6%), dups=0, fs_copy=0 (19.2s)
+[gemma4_12b_base_completion_r1] round  3: +14 unique valid (total 43/100), syntax=43/48 (89.6%), dups=0, fs_copy=0 (27.1s)
+[gemma4_12b_base_completion_r1] round  4: +12 unique valid (total 55/100), syntax=55/64 (85.9%), dups=0, fs_copy=0 (37.1s)
+[gemma4_12b_base_completion_r1] round  5: +14 unique valid (total 69/100), syntax=69/80 (86.2%), dups=0, fs_copy=0 (44.1s)
+[gemma4_12b_base_completion_r1] round  6: +14 unique valid (total 83/100), syntax=83/96 (86.5%), dups=0, fs_copy=0 (51.7s)
+[gemma4_12b_base_completion_r1] round  7: +13 unique valid (total 96/100), syntax=96/112 (85.7%), dups=0, fs_copy=0 (60.9s)
+[gemma4_12b_base_completion_r1] round  8: + 4 unique valid (total 100/100), syntax=100/116 (86.2%), dups=0, fs_copy=0 (67.7s)
+[saved] out_exp1/gemma4_12b_base_completion_r1.json (100 unique valid signals in 67.7s)
+[gemma4_12b_base_completion_r2] round  1: +14 unique valid (total 14/100), syntax=14/16 (87.5%), dups=0, fs_copy=0 (7.3s)
+[gemma4_12b_base_completion_r2] round  2: +14 unique valid (total 28/100), syntax=28/32 (87.5%), dups=0, fs_copy=0 (15.3s)
+[gemma4_12b_base_completion_r2] round  3: +15 unique valid (total 43/100), syntax=43/48 (89.6%), dups=0, fs_copy=0 (23.6s)
+[gemma4_12b_base_completion_r2] round  4: +13 unique valid (total 56/100), syntax=56/64 (87.5%), dups=0, fs_copy=0 (31.1s)
+[gemma4_12b_base_completion_r2] round  5: +15 unique valid (total 71/100), syntax=71/80 (88.8%), dups=0, fs_copy=0 (37.7s)
+[gemma4_12b_base_completion_r2] round  6: +12 unique valid (total 83/100), syntax=83/96 (86.5%), dups=0, fs_copy=0 (46.3s)
+[gemma4_12b_base_completion_r2] round  7: +15 unique valid (total 98/100), syntax=98/112 (87.5%), dups=0, fs_copy=0 (54.2s)
+[gemma4_12b_base_completion_r2] round  8: + 2 unique valid (total 100/100), syntax=100/114 (87.7%), dups=0, fs_copy=0 (60.6s)
+[saved] out_exp1/gemma4_12b_base_completion_r2.json (100 unique valid signals in 60.6s)
+
+[load] Loading google/gemma-4-12b-it ...
+Loading weights:   0%|          | 0/677 [00:00<?, ?it/s]Loading weights:   0%|          | 3/677 [00:00<01:35,  7.08it/s]Loading weights:   2%|▏         | 13/677 [00:00<00:21, 30.23it/s]Loading weights:   3%|▎         | 22/677 [00:00<00:14, 45.54it/s]Loading weights:   5%|▌         | 36/677 [00:00<00:09, 67.75it/s]Loading weights:   7%|▋         | 49/677 [00:00<00:07, 80.28it/s]Loading weights:   9%|▉         | 64/677 [00:00<00:06, 94.26it/s]Loading weights:  11%|█▏        | 77/677 [00:01<00:06, 99.21it/s]Loading weights:  13%|█▎        | 90/677 [00:01<00:05, 100.51it/s]Loading weights:  15%|█▌        | 104/677 [00:01<00:05, 104.66it/s]Loading weights:  17%|█▋        | 118/677 [00:01<00:05, 108.85it/s]Loading weights:  19%|█▉        | 132/677 [00:01<00:04, 111.73it/s]Loading weights:  22%|██▏       | 146/677 [00:01<00:04, 113.69it/s]Loading weights:  24%|██▍       | 161/677 [00:01<00:04, 117.62it/s]Loading weights:  26%|██▌       | 174/677 [00:01<00:04, 112.17it/s]Loading weights:  28%|██▊       | 188/677 [00:02<00:04, 114.11it/s]Loading weights:  30%|██▉       | 202/677 [00:02<00:04, 115.33it/s]Loading weights:  32%|███▏      | 216/677 [00:02<00:03, 116.18it/s]Loading weights:  34%|███▍      | 230/677 [00:02<00:03, 116.65it/s]Loading weights:  36%|███▌      | 244/677 [00:02<00:03, 117.02it/s]Loading weights:  38%|███▊      | 257/677 [00:02<00:03, 112.32it/s]Loading weights:  40%|███▉      | 270/677 [00:02<00:03, 111.87it/s]Loading weights:  42%|████▏     | 284/677 [00:02<00:03, 113.94it/s]Loading weights:  44%|████▍     | 299/677 [00:03<00:03, 117.64it/s]Loading weights:  46%|████▌     | 313/677 [00:03<00:03, 118.78it/s]Loading weights:  48%|████▊     | 326/677 [00:03<00:03, 116.72it/s]Loading weights:  50%|█████     | 340/677 [00:03<00:02, 113.98it/s]Loading weights:  52%|█████▏    | 354/677 [00:03<00:02, 115.20it/s]Loading weights:  54%|█████▍    | 367/677 [00:03<00:02, 112.91it/s]Loading weights:  56%|█████▋    | 382/677 [00:03<00:02, 117.25it/s]Loading weights:  58%|█████▊    | 395/677 [00:03<00:02, 114.97it/s]Loading weights:  60%|██████    | 409/677 [00:03<00:02, 116.29it/s]Loading weights:  62%|██████▏   | 422/677 [00:04<00:02, 112.02it/s]Loading weights:  65%|██████▍   | 437/677 [00:04<00:02, 116.82it/s]Loading weights:  66%|██████▋   | 450/677 [00:04<00:01, 115.39it/s]Loading weights:  69%|██████▊   | 465/677 [00:04<00:01, 118.43it/s]Loading weights:  71%|███████   | 479/677 [00:04<00:01, 118.73it/s]Loading weights:  73%|███████▎  | 493/677 [00:04<00:01, 118.36it/s]Loading weights:  75%|███████▍  | 506/677 [00:04<00:01, 112.46it/s]Loading weights:  77%|███████▋  | 520/677 [00:04<00:01, 113.82it/s]Loading weights:  79%|███████▉  | 534/677 [00:05<00:01, 115.74it/s]Loading weights:  81%|████████  | 548/677 [00:05<00:01, 116.87it/s]Loading weights:  83%|████████▎ | 562/677 [00:05<00:00, 116.78it/s]Loading weights:  85%|████████▌ | 576/677 [00:05<00:00, 117.09it/s]Loading weights:  87%|████████▋ | 588/677 [00:05<00:00, 110.50it/s]Loading weights:  89%|████████▉ | 603/677 [00:05<00:00, 115.24it/s]Loading weights:  91%|█████████ | 617/677 [00:05<00:00, 116.84it/s]Loading weights:  93%|█████████▎| 630/677 [00:05<00:00, 114.59it/s]Loading weights:  95%|█████████▌| 645/677 [00:06<00:00, 118.72it/s]Loading weights:  97%|█████████▋| 659/677 [00:06<00:00, 117.98it/s]Loading weights: 100%|██████████| 677/677 [00:06<00:00, 109.37it/s]
+[load] Loaded google/gemma-4-12b-it via AutoModelForCausalLM on cuda:0
+[gemma4_12b_inst_completion_r1] round  1: + 2 unique valid (total 2/100), syntax=6/16 (37.5%), dups=1, fs_copy=3 (10.1s)
+[gemma4_12b_inst_completion_r1] round  2: + 0 unique valid (total 2/100), syntax=10/32 (31.2%), dups=1, fs_copy=7 (20.1s)
+[gemma4_12b_inst_completion_r1] round  3: + 1 unique valid (total 3/100), syntax=18/48 (37.5%), dups=2, fs_copy=13 (30.2s)
+[gemma4_12b_inst_completion_r1] round  4: + 1 unique valid (total 4/100), syntax=29/64 (45.3%), dups=4, fs_copy=21 (36.3s)
+[gemma4_12b_inst_completion_r1] round  5: + 0 unique valid (total 4/100), syntax=36/80 (45.0%), dups=6, fs_copy=26 (46.4s)
+[gemma4_12b_inst_completion_r1] round  6: + 0 unique valid (total 4/100), syntax=43/96 (44.8%), dups=9, fs_copy=30 (52.1s)
+[gemma4_12b_inst_completion_r1] round  7: + 0 unique valid (total 4/100), syntax=50/112 (44.6%), dups=10, fs_copy=36 (62.1s)
+[gemma4_12b_inst_completion_r1] round  8: + 1 unique valid (total 5/100), syntax=59/128 (46.1%), dups=12, fs_copy=42 (72.1s)
+[gemma4_12b_inst_completion_r1] round  9: + 1 unique valid (total 6/100), syntax=68/144 (47.2%), dups=15, fs_copy=47 (78.0s)
+[gemma4_12b_inst_completion_r1] round 10: + 1 unique valid (total 7/100), syntax=76/160 (47.5%), dups=17, fs_copy=52 (84.1s)
+[gemma4_12b_inst_completion_r1] round 11: + 0 unique valid (total 7/100), syntax=81/176 (46.0%), dups=19, fs_copy=55 (94.1s)
+[gemma4_12b_inst_completion_r1] round 12: + 0 unique valid (total 7/100), syntax=89/192 (46.4%), dups=21, fs_copy=61 (100.0s)
+[gemma4_12b_inst_completion_r1] round 13: + 0 unique valid (total 7/100), syntax=100/208 (48.1%), dups=22, fs_copy=71 (106.0s)
+[gemma4_12b_inst_completion_r1] round 14: + 1 unique valid (total 8/100), syntax=110/224 (49.1%), dups=25, fs_copy=77 (111.9s)
+[gemma4_12b_inst_completion_r1] round 15: + 0 unique valid (total 8/100), syntax=115/240 (47.9%), dups=25, fs_copy=82 (117.6s)
+[gemma4_12b_inst_completion_r1] round 16: + 0 unique valid (total 8/100), syntax=124/256 (48.4%), dups=27, fs_copy=89 (123.5s)
+[gemma4_12b_inst_completion_r1] round 17: + 0 unique valid (total 8/100), syntax=133/272 (48.9%), dups=31, fs_copy=94 (129.4s)
+[gemma4_12b_inst_completion_r1] round 18: + 1 unique valid (total 9/100), syntax=142/288 (49.3%), dups=32, fs_copy=101 (139.5s)
+[gemma4_12b_inst_completion_r1] round 19: + 0 unique valid (total 9/100), syntax=148/304 (48.7%), dups=35, fs_copy=104 (149.5s)
+[gemma4_12b_inst_completion_r1] round 20: + 0 unique valid (total 9/100), syntax=157/320 (49.1%), dups=40, fs_copy=108 (155.8s)
+[gemma4_12b_inst_completion_r1] round 21: + 0 unique valid (total 9/100), syntax=167/336 (49.7%), dups=42, fs_copy=116 (165.8s)
+[gemma4_12b_inst_completion_r1] round 22: + 0 unique valid (total 9/100), syntax=173/352 (49.1%), dups=45, fs_copy=119 (175.8s)
+[gemma4_12b_inst_completion_r1] round 23: + 0 unique valid (total 9/100), syntax=183/368 (49.7%), dups=48, fs_copy=126 (181.6s)
+[gemma4_12b_inst_completion_r1] round 24: + 0 unique valid (total 9/100), syntax=189/384 (49.2%), dups=49, fs_copy=131 (187.8s)
+[gemma4_12b_inst_completion_r1] round 25: + 0 unique valid (total 9/100), syntax=197/400 (49.2%), dups=53, fs_copy=135 (193.6s)
+[saved] out_exp1/gemma4_12b_inst_completion_r1.json (9 unique valid signals in 193.6s)
+[gemma4_12b_inst_completion_r2] round  1: + 2 unique valid (total 2/100), syntax=8/16 (50.0%), dups=2, fs_copy=4 (10.0s)
+[gemma4_12b_inst_completion_r2] round  2: + 2 unique valid (total 4/100), syntax=18/32 (56.2%), dups=4, fs_copy=10 (15.9s)
+[gemma4_12b_inst_completion_r2] round  3: + 0 unique valid (total 4/100), syntax=25/48 (52.1%), dups=7, fs_copy=14 (22.9s)
+[gemma4_12b_inst_completion_r2] round  4: + 0 unique valid (total 4/100), syntax=31/64 (48.4%), dups=8, fs_copy=19 (32.8s)
+[gemma4_12b_inst_completion_r2] round  5: + 0 unique valid (total 4/100), syntax=39/80 (48.8%), dups=12, fs_copy=23 (38.7s)
+[gemma4_12b_inst_completion_r2] round  6: + 1 unique valid (total 5/100), syntax=49/96 (51.0%), dups=16, fs_copy=28 (48.7s)
+[gemma4_12b_inst_completion_r2] round  7: + 0 unique valid (total 5/100), syntax=55/112 (49.1%), dups=18, fs_copy=32 (58.7s)
+[gemma4_12b_inst_completion_r2] round  8: + 0 unique valid (total 5/100), syntax=63/128 (49.2%), dups=22, fs_copy=36 (64.3s)
+[gemma4_12b_inst_completion_r2] round  9: + 0 unique valid (total 5/100), syntax=72/144 (50.0%), dups=24, fs_copy=43 (70.0s)
+[gemma4_12b_inst_completion_r2] round 10: + 0 unique valid (total 5/100), syntax=77/160 (48.1%), dups=25, fs_copy=47 (80.0s)
+[gemma4_12b_inst_completion_r2] round 11: + 2 unique valid (total 7/100), syntax=83/176 (47.2%), dups=27, fs_copy=49 (90.0s)
+[gemma4_12b_inst_completion_r2] round 12: + 1 unique valid (total 8/100), syntax=92/192 (47.9%), dups=31, fs_copy=53 (96.1s)
+[gemma4_12b_inst_completion_r2] round 13: + 0 unique valid (total 8/100), syntax=98/208 (47.1%), dups=32, fs_copy=58 (106.1s)
+[gemma4_12b_inst_completion_r2] round 14: + 1 unique valid (total 9/100), syntax=108/224 (48.2%), dups=35, fs_copy=64 (112.0s)
+[gemma4_12b_inst_completion_r2] round 15: + 0 unique valid (total 9/100), syntax=118/240 (49.2%), dups=37, fs_copy=72 (121.9s)
+[gemma4_12b_inst_completion_r2] round 16: + 0 unique valid (total 9/100), syntax=127/256 (49.6%), dups=39, fs_copy=79 (127.6s)
+[gemma4_12b_inst_completion_r2] round 17: + 0 unique valid (total 9/100), syntax=139/272 (51.1%), dups=42, fs_copy=88 (133.5s)
+[gemma4_12b_inst_completion_r2] round 18: + 0 unique valid (total 9/100), syntax=148/288 (51.4%), dups=47, fs_copy=92 (139.4s)
+[gemma4_12b_inst_completion_r2] round 19: + 0 unique valid (total 9/100), syntax=161/304 (53.0%), dups=53, fs_copy=99 (145.2s)
+[gemma4_12b_inst_completion_r2] round 20: + 0 unique valid (total 9/100), syntax=168/320 (52.5%), dups=55, fs_copy=104 (155.2s)
+[gemma4_12b_inst_completion_r2] round 21: + 0 unique valid (total 9/100), syntax=173/336 (51.5%), dups=57, fs_copy=107 (160.8s)
+[gemma4_12b_inst_completion_r2] round 22: + 1 unique valid (total 10/100), syntax=180/352 (51.1%), dups=59, fs_copy=111 (166.7s)
+[gemma4_12b_inst_completion_r2] round 23: + 1 unique valid (total 11/100), syntax=186/368 (50.5%), dups=60, fs_copy=115 (172.3s)
+[gemma4_12b_inst_completion_r2] round 24: + 0 unique valid (total 11/100), syntax=195/384 (50.8%), dups=63, fs_copy=121 (178.1s)
+[gemma4_12b_inst_completion_r2] round 25: + 1 unique valid (total 12/100), syntax=202/400 (50.5%), dups=65, fs_copy=125 (188.1s)
+[saved] out_exp1/gemma4_12b_inst_completion_r2.json (12 unique valid signals in 188.1s)
+[gemma4_12b_inst_chat_r1] round  1: + 0 unique valid (total 0/100), syntax=0/16 (0.0%), dups=0, fs_copy=0 (10.5s)
+[gemma4_12b_inst_chat_r1] round  2: + 3 unique valid (total 3/100), syntax=3/32 (9.4%), dups=0, fs_copy=0 (20.9s)
+[gemma4_12b_inst_chat_r1] round  3: + 2 unique valid (total 5/100), syntax=5/48 (10.4%), dups=0, fs_copy=0 (31.3s)
+[gemma4_12b_inst_chat_r1] round  4: + 1 unique valid (total 6/100), syntax=6/64 (9.4%), dups=0, fs_copy=0 (41.8s)
+[gemma4_12b_inst_chat_r1] round  5: + 1 unique valid (total 7/100), syntax=7/80 (8.8%), dups=0, fs_copy=0 (52.3s)
+[gemma4_12b_inst_chat_r1] round  6: + 0 unique valid (total 7/100), syntax=9/96 (9.4%), dups=2, fs_copy=0 (62.8s)
+[gemma4_12b_inst_chat_r1] round  7: + 0 unique valid (total 7/100), syntax=9/112 (8.0%), dups=2, fs_copy=0 (73.2s)
+[gemma4_12b_inst_chat_r1] round  8: + 2 unique valid (total 9/100), syntax=11/128 (8.6%), dups=2, fs_copy=0 (83.7s)
+[gemma4_12b_inst_chat_r1] round  9: + 0 unique valid (total 9/100), syntax=11/144 (7.6%), dups=2, fs_copy=0 (94.1s)
+[gemma4_12b_inst_chat_r1] round 10: + 1 unique valid (total 10/100), syntax=12/160 (7.5%), dups=2, fs_copy=0 (104.6s)
+[gemma4_12b_inst_chat_r1] round 11: + 2 unique valid (total 12/100), syntax=15/176 (8.5%), dups=3, fs_copy=0 (115.1s)
+[gemma4_12b_inst_chat_r1] round 12: + 0 unique valid (total 12/100), syntax=15/192 (7.8%), dups=3, fs_copy=0 (125.5s)
+[gemma4_12b_inst_chat_r1] round 13: + 0 unique valid (total 12/100), syntax=16/208 (7.7%), dups=4, fs_copy=0 (136.0s)
+[gemma4_12b_inst_chat_r1] round 14: + 0 unique valid (total 12/100), syntax=16/224 (7.1%), dups=4, fs_copy=0 (146.5s)
+[gemma4_12b_inst_chat_r1] round 15: + 1 unique valid (total 13/100), syntax=17/240 (7.1%), dups=4, fs_copy=0 (156.9s)
+[gemma4_12b_inst_chat_r1] round 16: + 2 unique valid (total 15/100), syntax=19/256 (7.4%), dups=4, fs_copy=0 (167.4s)
+[gemma4_12b_inst_chat_r1] round 17: + 0 unique valid (total 15/100), syntax=20/272 (7.4%), dups=5, fs_copy=0 (177.8s)
+[gemma4_12b_inst_chat_r1] round 18: + 0 unique valid (total 15/100), syntax=20/288 (6.9%), dups=5, fs_copy=0 (188.2s)
+[gemma4_12b_inst_chat_r1] round 19: + 1 unique valid (total 16/100), syntax=21/304 (6.9%), dups=5, fs_copy=0 (198.7s)
+[gemma4_12b_inst_chat_r1] round 20: + 3 unique valid (total 19/100), syntax=24/320 (7.5%), dups=5, fs_copy=0 (209.2s)
+[gemma4_12b_inst_chat_r1] round 21: + 0 unique valid (total 19/100), syntax=25/336 (7.4%), dups=6, fs_copy=0 (219.6s)
+[gemma4_12b_inst_chat_r1] round 22: + 1 unique valid (total 20/100), syntax=27/352 (7.7%), dups=7, fs_copy=0 (230.1s)
+[gemma4_12b_inst_chat_r1] round 23: + 0 unique valid (total 20/100), syntax=28/368 (7.6%), dups=8, fs_copy=0 (240.6s)
+[gemma4_12b_inst_chat_r1] round 24: + 1 unique valid (total 21/100), syntax=30/384 (7.8%), dups=9, fs_copy=0 (251.1s)
+[gemma4_12b_inst_chat_r1] round 25: + 2 unique valid (total 23/100), syntax=33/400 (8.2%), dups=10, fs_copy=0 (261.5s)
+[saved] out_exp1/gemma4_12b_inst_chat_r1.json (23 unique valid signals in 261.5s)
+[gemma4_12b_inst_chat_r2] round  1: + 1 unique valid (total 1/100), syntax=1/16 (6.2%), dups=0, fs_copy=0 (10.5s)
+[gemma4_12b_inst_chat_r2] round  2: + 0 unique valid (total 1/100), syntax=1/32 (3.1%), dups=0, fs_copy=0 (21.0s)
+[gemma4_12b_inst_chat_r2] round  3: + 1 unique valid (total 2/100), syntax=2/48 (4.2%), dups=0, fs_copy=0 (31.4s)
+[gemma4_12b_inst_chat_r2] round  4: + 1 unique valid (total 3/100), syntax=3/64 (4.7%), dups=0, fs_copy=0 (41.9s)
+[gemma4_12b_inst_chat_r2] round  5: + 1 unique valid (total 4/100), syntax=4/80 (5.0%), dups=0, fs_copy=0 (52.4s)
+[gemma4_12b_inst_chat_r2] round  6: + 0 unique valid (total 4/100), syntax=4/96 (4.2%), dups=0, fs_copy=0 (62.8s)
+[gemma4_12b_inst_chat_r2] round  7: + 0 unique valid (total 4/100), syntax=4/112 (3.6%), dups=0, fs_copy=0 (73.3s)
+[gemma4_12b_inst_chat_r2] round  8: + 1 unique valid (total 5/100), syntax=7/128 (5.5%), dups=2, fs_copy=0 (83.8s)
+[gemma4_12b_inst_chat_r2] round  9: + 0 unique valid (total 5/100), syntax=7/144 (4.9%), dups=2, fs_copy=0 (94.4s)
+[gemma4_12b_inst_chat_r2] round 10: + 0 unique valid (total 5/100), syntax=7/160 (4.4%), dups=2, fs_copy=0 (104.9s)
+[gemma4_12b_inst_chat_r2] round 11: + 0 unique valid (total 5/100), syntax=7/176 (4.0%), dups=2, fs_copy=0 (115.4s)
+[gemma4_12b_inst_chat_r2] round 12: + 0 unique valid (total 5/100), syntax=7/192 (3.6%), dups=2, fs_copy=0 (126.0s)
+[gemma4_12b_inst_chat_r2] round 13: + 2 unique valid (total 7/100), syntax=9/208 (4.3%), dups=2, fs_copy=0 (136.5s)
+[gemma4_12b_inst_chat_r2] round 14: + 2 unique valid (total 9/100), syntax=12/224 (5.4%), dups=3, fs_copy=0 (146.9s)
+[gemma4_12b_inst_chat_r2] round 15: + 1 unique valid (total 10/100), syntax=13/240 (5.4%), dups=3, fs_copy=0 (157.4s)
+[gemma4_12b_inst_chat_r2] round 16: + 0 unique valid (total 10/100), syntax=13/256 (5.1%), dups=3, fs_copy=0 (167.9s)
+[gemma4_12b_inst_chat_r2] round 17: + 1 unique valid (total 11/100), syntax=14/272 (5.1%), dups=3, fs_copy=0 (178.4s)
+[gemma4_12b_inst_chat_r2] round 18: + 1 unique valid (total 12/100), syntax=15/288 (5.2%), dups=3, fs_copy=0 (188.9s)
+[gemma4_12b_inst_chat_r2] round 19: + 1 unique valid (total 13/100), syntax=16/304 (5.3%), dups=3, fs_copy=0 (199.3s)
+[gemma4_12b_inst_chat_r2] round 20: + 0 unique valid (total 13/100), syntax=17/320 (5.3%), dups=4, fs_copy=0 (209.8s)
+[gemma4_12b_inst_chat_r2] round 21: + 1 unique valid (total 14/100), syntax=18/336 (5.4%), dups=4, fs_copy=0 (220.2s)
+[gemma4_12b_inst_chat_r2] round 22: + 0 unique valid (total 14/100), syntax=19/352 (5.4%), dups=5, fs_copy=0 (230.7s)
+[gemma4_12b_inst_chat_r2] round 23: + 1 unique valid (total 15/100), syntax=22/368 (6.0%), dups=7, fs_copy=0 (241.2s)
+[gemma4_12b_inst_chat_r2] round 24: + 1 unique valid (total 16/100), syntax=23/384 (6.0%), dups=7, fs_copy=0 (251.7s)
+[gemma4_12b_inst_chat_r2] round 25: + 0 unique valid (total 16/100), syntax=24/400 (6.0%), dups=8, fs_copy=0 (262.1s)
+[saved] out_exp1/gemma4_12b_inst_chat_r2.json (16 unique valid signals in 262.1s)
+
+[load] Loading thinkingmachines/Inkling-2-Mini ...
+[transformers] You are using a model of type `inkling2_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[load] AutoModelForCausalLM failed for thinkingmachines/Inkling-2-Mini: ValueError: The checkpoint you are trying to load has model type `inkling2_loop` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, o
+[load] AutoModelForMultimodalLM failed for thinkingmachines/Inkling-2-Mini: ValueError: The checkpoint you are trying to load has model type `inkling2_loop` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, o
+[load] AutoModelForImageTextToText failed for thinkingmachines/Inkling-2-Mini: ValueError: The checkpoint you are trying to load has model type `inkling2_loop` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, o
+[FAILED LOAD] inkling2_mini: RuntimeError: Could not load thinkingmachines/Inkling-2-Mini: The checkpoint you are trying to load has model type `inkling2_loop` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.
+
+You can update T

@@ -1,0 +1,738 @@
+{
+  "pool": "qwen3_8b_inst_chat_r7",
+  "family": "qwen3_8b",
+  "role": "instruct",
+  "mode": "chat",
+  "model": "Qwen/Qwen3-8B",
+  "seed": 707,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 174,
+  "syntax_valid_total": 172,
+  "syntax_valid_rate": 0.9885,
+  "fewshot_copies": 0,
+  "duplicates": 72,
+  "elapsed_sec": 28.2,
+  "top_fail_reasons": [
+    [
+      "scale takes [1] args",
+      1
+    ],
+    [
+      "zscore takes [1] args",
+      1
+    ]
+  ],
+  "fail_samples": [
+    {
+      "raw": "rank(-delta(vwap, 5) * (returns - ts_mean(returns, 20)) * scale(volume, 20))",
+      "reason": "scale takes [1] args"
+    },
+    {
+      "raw": "rank(clip(zscore(delta(ts_corr(returns, ts_mean(vwap, 20), 20)), 20), -2, 2)) * scale(adv20)",
+      "reason": "zscore takes [1] args"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "qwen3_8b_inst_chat_r7_001",
+      "name": "sig_001",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * (ts_std(returns, 60) - ts_std(returns, 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_002",
+      "name": "sig_002",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(returns, 5) * (ts_std(returns, 20) - ts_std(returns, 60)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_003",
+      "name": "sig_003",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( (close - ts_mean(close, 20)) * (volume - ts_mean(volume, 20)) * (returns - ts_mean(returns, 20)) )"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_004",
+      "name": "sig_004",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20)) * (volume / ts_mean(volume, 20)) + (close - ts_mean(close, 20)) * (ts_std(returns, 20) / ts_std(close, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_005",
+      "name": "sig_005",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(returns, 5) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_006",
+      "name": "sig_006",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(vwap, 5) * (ts_rank(returns, 20) - ts_rank(adv20, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_007",
+      "name": "sig_007",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 5) * ts_rank(adv20, 20) + zscore(returns - ts_mean(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_008",
+      "name": "sig_008",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 5) * ts_corr(returns, delta(volume, 10), 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_009",
+      "name": "sig_009",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 5) - ts_mean(delta(close, 5), 20)) * zscore(returns - ts_mean(returns, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_010",
+      "name": "sig_010",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - ts_mean(close, 20)) * (volume / ts_std(volume, 20)) + (delay(returns, 1) - ts_mean(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_011",
+      "name": "sig_011",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 5) - ts_mean(delta(close, 5), 20)) * zscore(adv20 - ts_mean(adv20, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_012",
+      "name": "sig_012",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - ts_mean(close, 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_013",
+      "name": "sig_013",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) - ts_mean(delta(close, 20), 20)) * zscore(returns - ts_mean(returns, 20)) + sector_demean(adv20)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_014",
+      "name": "sig_014",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20)) * (volume / ts_mean(volume, 20)) + (close - ts_mean(close, 20)) * ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_015",
+      "name": "sig_015",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 5) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_016",
+      "name": "sig_016",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(clip(delta(close, 20), -0.1, 0.1) - ts_mean(delta(close, 20), 20))) * (1 + ts_std(returns, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_017",
+      "name": "sig_017",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(returns, 5) * ts_std(returns, 20) + zscore(volume) - sector_demean(adv20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_018",
+      "name": "sig_018",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delay(close, 10) - ts_mean(close, 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20)) * (1 + sign(returns - ts_mean(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_019",
+      "name": "sig_019",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) - ts_mean(delta(close, 20), 20)) * zscore(adv20 - ts_mean(adv20, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_020",
+      "name": "sig_020",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20)) * (1 + sign(adv20 - ts_mean(adv20, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_021",
+      "name": "sig_021",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(ts_corr(returns, ts_std(volume, 20), 10), 5)) - zscore(adv20)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_022",
+      "name": "sig_022",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((close - ts_mean(close, 20)) * (volume - ts_mean(volume, 20)) / (ts_std(volume, 20) ** 2))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_023",
+      "name": "sig_023",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - delay(close, 5)) * ts_std(returns, 20) + sector_demean(log(volume) - ts_mean(log(volume), 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_024",
+      "name": "sig_024",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( (close - ts_mean(close, 20)) * (volume / ts_std(volume, 20)) )"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_025",
+      "name": "sig_025",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(vwap, 5) * (ts_rank(adv20, 20) - ts_rank(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_026",
+      "name": "sig_026",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( (close - ts_mean(close, 20)) * (volume - ts_mean(volume, 20)) )"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_027",
+      "name": "sig_027",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * (ts_rank(adv20, 20) - ts_rank(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_028",
+      "name": "sig_028",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * ts_rank(adv20, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_029",
+      "name": "sig_029",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(delta(close, 5) - ts_mean(delta(close, 5), 20)) * (volume - ts_mean(volume, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_030",
+      "name": "sig_030",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - delay(ts_mean(returns, 20), 1)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_031",
+      "name": "sig_031",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(adv20 - ts_mean(adv20, 20)) * (close - ts_mean(close, 20)) / ts_std(close, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_032",
+      "name": "sig_032",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 5) - delta(close, 20)) * scale(zscore(returns - ts_mean(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_033",
+      "name": "sig_033",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 5) * (ts_std(returns, 20) - ts_mean(returns, 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_034",
+      "name": "sig_034",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(ts_rank(returns, 20), 5) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_035",
+      "name": "sig_035",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((close - ts_mean(close, 20)) * (volume - ts_mean(volume, 20)) / (ts_std(volume, 20) + 1))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_036",
+      "name": "sig_036",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * ts_rank(adv20, 20) + zscore(volume - ts_mean(volume, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_037",
+      "name": "sig_037",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip((delta(returns, 20) - ts_mean(delta(returns, 20), 20)) * ts_std(adv20, 20), -3, 3))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_038",
+      "name": "sig_038",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - delay(returns, 20)) * (volume / ts_mean(volume, 20)) + (close - ts_mean(close, 20)) * ts_std(close, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_039",
+      "name": "sig_039",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((close - ts_mean(close, 20)) * (volume / ts_std(volume, 20)) * (returns - ts_mean(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_040",
+      "name": "sig_040",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(delta(ts_mean(returns, 20), 1) - ts_mean(delta(returns, 1), 20))) * scale(adv20)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_041",
+      "name": "sig_041",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(ts_rank(returns, 20), 1) * ts_std(adv20, 50))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_042",
+      "name": "sig_042",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(ts_corr(returns, delay(close, 20), 20), 1) * scale(zscore(adv20 - ts_mean(adv20, 20))))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_043",
+      "name": "sig_043",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(ts_rank(returns, 20), 1) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_044",
+      "name": "sig_044",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(returns, 5) * (ts_std(returns, 20) - ts_std(returns, 60)) * (volume - ts_mean(volume, 20)) * (close - ts_mean(close, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_045",
+      "name": "sig_045",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) - ts_mean(delta(close, 20), 20)) * zscore(returns - ts_mean(returns, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_046",
+      "name": "sig_046",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 5) * (demean(adv20) + zscore(returns)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_047",
+      "name": "sig_047",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(returns, 5) * (ts_std(returns, 20) - ts_std(returns, 60)) + zscore(adv20) * delay(returns, 1))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_048",
+      "name": "sig_048",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(ts_std(returns, 20), 1) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_049",
+      "name": "sig_049",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * ts_rank(adv20, 20) + zscore(returns - ts_mean(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_050",
+      "name": "sig_050",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) - ts_mean(delta(close, 20), 20)) * zscore(adv20)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_051",
+      "name": "sig_051",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - ts_mean(close, 20)) * scale(adv20 - ts_mean(adv20, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_052",
+      "name": "sig_052",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) - ts_mean(delta(close, 20), 20)) * zscore(adv20) * sector_demean(returns)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_053",
+      "name": "sig_053",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( (delta(close, 5) - ts_mean(delta(close, 5), 20)) * (demean(adv20) + zscore(returns)) )"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_054",
+      "name": "sig_054",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - ts_mean(delta(close, 5), 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_055",
+      "name": "sig_055",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(ts_rank(returns, 20), 1) * (close - ts_mean(close, 20)) / ts_std(close, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_056",
+      "name": "sig_056",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(returns, 2) - ts_mean(delta(returns, 2), 20) + zscore(volume - ts_mean(volume, 20)) * 0.5)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_057",
+      "name": "sig_057",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - ts_mean(returns, 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_058",
+      "name": "sig_058",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip((delta(close, 5) - ts_mean(delta(close, 5), 20)) * (demean(adv20) + zscore(returns)), -2, 2))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_059",
+      "name": "sig_059",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(delta(close, 20) - ts_mean(delta(close, 20), 20)) * (volume - ts_mean(volume, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_060",
+      "name": "sig_060",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - delay(ts_mean(close, 20), 5)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_061",
+      "name": "sig_061",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(adv20, 20) * ts_corr(returns, delta(close, 5), 25))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_062",
+      "name": "sig_062",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * ts_corr(returns, delta(volume, 5), 25))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_063",
+      "name": "sig_063",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - ts_mean(close, 20)) * (volume / ts_std(volume, 20)) + sector_demean(returns))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_064",
+      "name": "sig_064",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20)) * (volume / ts_mean(volume, 20)) + (close - ts_mean(close, 20)) * (ts_std(close, 20) ** -1))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_065",
+      "name": "sig_065",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(ts_mean(returns, 20), 1) - ts_corr(returns, delta(adv20, 1), 10)) * scale(zscore(returns - ts_mean(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_066",
+      "name": "sig_066",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) * ts_corr(returns, volume, 50) + zscore(adv20) * delay(sector_demean(returns), 1))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_067",
+      "name": "sig_067",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 5) * (ts_std(returns, 20) - ts_mean(returns, 20)) * (volume - ts_mean(volume, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_068",
+      "name": "sig_068",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 20) - ts_mean(close, 20)) * (volume / ts_std(volume, 20))) + sector_demean(clip(log(adv20), -5, 5))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_069",
+      "name": "sig_069",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * ts_rank(returns, 20) + zscore(adv20) * sector_demean(delta(vwap, 5)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_070",
+      "name": "sig_070",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(clip(delta(close, 20) - ts_mean(delta(close, 20), 20), -0.1, 0.1))) * (1 + ts_rank(adv20, 20) / 252)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_071",
+      "name": "sig_071",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20)) * (volume / ts_mean(volume, 20)) + (close - ts_mean(close, 20)) / ts_std(close, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_072",
+      "name": "sig_072",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 5) * ts_corr(returns, delay(returns, 5), 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_073",
+      "name": "sig_073",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20) + delta(vwap, 1) - delay(vwap, 1))) * scale(adv20 - ts_mean(adv20, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_074",
+      "name": "sig_074",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * ts_std(returns, 20) + zscore(adv20) * delay(sector_demean(returns), 5))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_075",
+      "name": "sig_075",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(ts_corr(returns, ts_sum(volume, 20), 20), 10) * zscore(adv20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_076",
+      "name": "sig_076",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((close - delay(close, 5)) * (ts_std(returns, 20) - ts_std(returns, 60)) * (volume - ts_mean(volume, 20)) / (adv20 + ts_std(adv20, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_077",
+      "name": "sig_077",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_078",
+      "name": "sig_078",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(ts_rank(returns, 20), 1) * ts_std(adv20, 50) + zscore(vwap - ts_mean(vwap, 25)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_079",
+      "name": "sig_079",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(delta(close, 20) - ts_mean(delta(close, 20), 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_080",
+      "name": "sig_080",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip((delta(close, 20) - ts_mean(delta(close, 20), 20)) * ts_std(returns, 20), -3, 3))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_081",
+      "name": "sig_081",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip(delta(close, 20) - ts_mean(delta(close, 20), 20), -1, 1) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_082",
+      "name": "sig_082",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(returns, 5) - ts_mean(delta(returns, 5), 20)) * scale(zscore(adv20 - ts_mean(adv20, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_083",
+      "name": "sig_083",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) - ts_mean(delta(close, 20), 20)) * zscore(adv20) * sign(delta(returns, 1))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_084",
+      "name": "sig_084",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(returns, 5) * ts_std(returns, 20) + zscore(volume - ts_mean(volume, 20)) * sector_demean(adv20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_085",
+      "name": "sig_085",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 5) - delta(close, 20) - ts_mean(delta(close, 5), 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_086",
+      "name": "sig_086",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20)) * scale(volume - ts_mean(volume, 20)) + sector_demean(delta(close, 1)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_087",
+      "name": "sig_087",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(ts_corr(returns, delay(close, 10), 20), 5)) * zscore(adv20)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_088",
+      "name": "sig_088",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - ts_mean(close, 20)) * (volume / ts_std(volume, 20))) + sector_demean(adv20)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_089",
+      "name": "sig_089",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) - ts_mean(delta(close, 20), 20)) * zscore(returns - ts_mean(returns, 20)) * (volume / ts_mean(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_090",
+      "name": "sig_090",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(returns - ts_mean(returns, 20)) * (volume / ts_mean(volume, 20)) + (close - ts_mean(close, 20)) * (1 - ts_rank(adv20, 20) / 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_091",
+      "name": "sig_091",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 20) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_092",
+      "name": "sig_092",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(adv20, 5) * (close - ts_mean(close, 20)) / ts_std(close, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_093",
+      "name": "sig_093",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(ts_rank(returns, 20), 5) * ts_std(adv20, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_094",
+      "name": "sig_094",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(close, 20) - ts_mean(delta(close, 20), 20)) * zscore(returns - ts_mean(returns, 20)) * sector_demean(volume)"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_095",
+      "name": "sig_095",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(returns, 5) - ts_mean(delta(returns, 5), 20) + zscore(volume - ts_mean(volume, 20)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_096",
+      "name": "sig_096",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delta(ts_rank(returns, 20), 1) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_097",
+      "name": "sig_097",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(ts_corr(returns, delay(close, 10), 20), 5) * scale(adv20) + zscore(delta(open, 1)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_098",
+      "name": "sig_098",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-delta(close, 5) * ts_std(returns, 20) + zscore(adv20) * sector_demean(delta(vwap, 1)))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_099",
+      "name": "sig_099",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 20) - ts_mean(close, 20)) * (volume - ts_mean(volume, 20)) / ts_std(volume, 20))"
+    },
+    {
+      "id": "qwen3_8b_inst_chat_r7_100",
+      "name": "sig_100",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(rank(delta(close, 5) - ts_mean(close, 20)) * (volume / ts_std(volume, 20))) + sector_demean(returns)"
+    }
+  ]
+}

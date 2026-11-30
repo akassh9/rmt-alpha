@@ -1,0 +1,802 @@
+{
+  "pool": "qwen3_8b_base_completion_r5",
+  "family": "qwen3_8b",
+  "role": "base",
+  "mode": "completion",
+  "model": "Qwen/Qwen3-8B-Base",
+  "seed": 505,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 113,
+  "syntax_valid_total": 100,
+  "syntax_valid_rate": 0.885,
+  "fewshot_copies": 0,
+  "duplicates": 0,
+  "elapsed_sec": 22.3,
+  "top_fail_reasons": [
+    [
+      "no market variable used",
+      3
+    ],
+    [
+      "invalid call",
+      2
+    ],
+    [
+      "zscore takes [1] args",
+      2
+    ],
+    [
+      "syntax: unexpected character after line continuation character",
+      1
+    ],
+    [
+      "syntax: invalid syntax",
+      1
+    ],
+    [
+      "rank takes [1] args",
+      1
+    ],
+    [
+      "unknown symbol: rets",
+      1
+    ],
+    [
+      "ts_rank expects 2 args",
+      1
+    ]
+  ],
+  "fail_samples": [
+    {
+      "raw": "0.1 * sum(delta(close, 5) / delay(close, 5), 20)\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "3*rank(delta(close, 5) / (delay(close, 5) + 1e-6)) - \\\n",
+      "reason": "syntax: unexpected character after line continuation character"
+    },
+    {
+      "raw": "1 - sector_demean(abs(zscore(close, 20) / (rank(close, 20) + 1e-6)))\n\n",
+      "reason": "zscore takes [1] args"
+    },
+    {
+      "raw": "0.9 * zscore(log(volume * close / (adv20 + 1e-6) + 1e-6)) +\n",
+      "reason": "syntax: invalid syntax"
+    },
+    {
+      "raw": "1 - sector_demean(rank(ts_rank(close, 10), 10) ** (1 + rank(ts_rank(close, 10), 10)))\n\n",
+      "reason": "rank takes [1] args"
+    },
+    {
+      "raw": "2 * scale(-demean(rets))\n\n",
+      "reason": "unknown symbol: rets"
+    },
+    {
+      "raw": "1 - ts_rank(ts_rank(returns, 20, 1), 10, 1)\n\n",
+      "reason": "ts_rank expects 2 args"
+    },
+    {
+      "raw": "0\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "0\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "2 - ts_rank(zscore(delta(close, 4) / (ts_std(close, 20) + 1e-6), 20), 15)\n",
+      "reason": "zscore takes [1] args"
+    },
+    {
+      "raw": "0.25 * scale(sign(cross(demean(close), -0.01)) + 0.5)\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "0.0\n",
+      "reason": "no market variable used"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "qwen3_8b_base_completion_r5_001",
+      "name": "sig_001",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * log(1 + close) + 0.5 * log(1 + volume)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_002",
+      "name": "sig_002",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.2 * zscore(log(adv20 * close / (delay(adv20, 20) + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_003",
+      "name": "sig_003",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(ts_corr(returns, ts_sum(volume, 10), 20), 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_004",
+      "name": "sig_004",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * log(volume) - 0.5 * (close - open) + 1e-6 - rank(ts_corr(close, volume, 5) * ts_sum(close, 5))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_005",
+      "name": "sig_005",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - decay_linear(rank(zscore(delay(close, 1) - delay(close, 20))), 10)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_006",
+      "name": "sig_006",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - decay_linear(ts_rank(close, 20), 6)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_007",
+      "name": "sig_007",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.8 * decay_linear(rank(close), 4) + 0.2 * decay_linear(rank(close), 13)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_008",
+      "name": "sig_008",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (delay(close, 5) + delay(close, 10)) / delay(close, 5) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_009",
+      "name": "sig_009",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - rank(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_010",
+      "name": "sig_010",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * zscore(rank(ts_corr(volume, close, 5)) - ts_rank(rank(returns), 5))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_011",
+      "name": "sig_011",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * rank((close - delay(close, 20)) / delay(close, 20) + 1e-6) + 0.5 * rank((close - delay(close, 20)) / delay(close, 20) + 1e-6)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_012",
+      "name": "sig_012",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * rank(ts_corr(close, volume, 5) - rank(ts_sum(close, 10))) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_013",
+      "name": "sig_013",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(ts_corr(open, returns, 20), 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_014",
+      "name": "sig_014",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(zscore(log(volume * close / (adv20 + 1e-6) + 1e-6)), 10) ** 0.75"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_015",
+      "name": "sig_015",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * zscore((delay(close, 5) - close) / (open + 1e-6)) + 0.5 * zscore((delay(close, 20) - close) / (open + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_016",
+      "name": "sig_016",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * scale(close) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_017",
+      "name": "sig_017",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - (volume / adv20 + 1e-6) ** 2"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_018",
+      "name": "sig_018",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 - zscore(close)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_019",
+      "name": "sig_019",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (1 + sign(close - delay(close, 5)) * sign(close - delay(close, 10)))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_020",
+      "name": "sig_020",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (1 + sign(delay(close, 1) - delay(close, 2)))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_021",
+      "name": "sig_021",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * delta(close, 5) + 0.5 * sign(delta(close, 5))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_022",
+      "name": "sig_022",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - rank(ts_corr(zscore(delta(close, 5)), zscore(delta(high, 5)), 252))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_023",
+      "name": "sig_023",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(ts_corr(returns, volume, 5), 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_024",
+      "name": "sig_024",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - delay(demean(close), 5) / delay(close, 5)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_025",
+      "name": "sig_025",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * rank(-ts_corr(close, volume, 10)) + 0.5 * zscore((close - open) / (high - low + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_026",
+      "name": "sig_026",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (1 + ts_std(close, 20))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_027",
+      "name": "sig_027",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * rank(ts_corr(delay(close, 10), delay(returns, 10), 250))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_028",
+      "name": "sig_028",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * rank(delay(close, 5) / (ts_mean(close, 20) + 1e-6)) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_029",
+      "name": "sig_029",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - sign(close - open)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_030",
+      "name": "sig_030",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.2 * sector_demean(zscore(delta(close, 5)) + zscore(delta(close, 20)))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_031",
+      "name": "sig_031",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (ts_corr(ts_mean(close, 20), close, 10) - 0.5)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_032",
+      "name": "sig_032",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 + scale(-(high - low) / (close + 1e-6)) / 10"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_033",
+      "name": "sig_033",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delay(ts_corr(close, adv20, 20), 5)) + 0.5 * zscore(ts_corr(close, vwap, 20))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_034",
+      "name": "sig_034",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - rank((adv20 + 1e-6) * close)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_035",
+      "name": "sig_035",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - sector_demean(ts_corr(returns, close, 5))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_036",
+      "name": "sig_036",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (1 + ts_rank(returns, 60) / ts_std(returns, 210))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_037",
+      "name": "sig_037",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (sector_demean(rank(close) + rank(volume)) + scale(rank(returns)))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_038",
+      "name": "sig_038",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.6 * ts_corr(returns, close, 10) + 0.4 * ts_corr(close, open, 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_039",
+      "name": "sig_039",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * log(volume * close / (adv20 + 1e-6) + 1e-6) - 0.5 * rank(ts_corr(delay(close, 10), close, 10))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_040",
+      "name": "sig_040",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (ts_std(high, 20) + 1e-6)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_041",
+      "name": "sig_041",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * rank(delay((returns + 1) ** 2, 3)) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_042",
+      "name": "sig_042",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * zscore(log(volume / (adv20 + 1e-6) + 1e-6)) - zscore(rank(delta(returns, 20)))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_043",
+      "name": "sig_043",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_044",
+      "name": "sig_044",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - signed_power((1 + delta(close, 5) / (delay(close, 5) + 1e-6)), 2)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_045",
+      "name": "sig_045",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "100 * (close - delay(close, 20)) / delay(close, 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_046",
+      "name": "sig_046",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - rank(decay_linear(ts_corr(close, volume, 252), 2))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_047",
+      "name": "sig_047",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_corr(returns, delay(returns, 2), 250)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_048",
+      "name": "sig_048",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (close - open) / (high - low + 1e-6) + 0.5 * ts_rank(ts_corr(close, volume, 10), 10)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_049",
+      "name": "sig_049",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * sign(scale(close - ts_mean(close, 20)) / (ts_std(close, 20) + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_050",
+      "name": "sig_050",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - zscore(sqrt(volume + 1e-6)) ** 2"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_051",
+      "name": "sig_051",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(volume) + 0.5 * zscore(rank(close))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_052",
+      "name": "sig_052",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - sign(delta(returns, 5)) * 0.05"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_053",
+      "name": "sig_053",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - signed_power(1 + delay(close, 5) * ts_mean(ts_rank(close, 10), 10), 2)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_054",
+      "name": "sig_054",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 + 0.2 * delta(close, 5) + 0.2 * delta(close, 10) + 0.2 * delta(close, 15) + 0.2 * delta(close, 20) + 0.2 * delta(close, 25)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_055",
+      "name": "sig_055",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 * (ts_mean(delta(close, 20) / (delay(close, 20) + 1e-6), 10) - 0.01)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_056",
+      "name": "sig_056",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - delay(ts_argmax(rank(high), 20), 2)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_057",
+      "name": "sig_057",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.3 * scale(ts_corr(ts_argmax(delta(close, 1), 10), ts_rank(ts_mean(close, 20), 20), 10)) - 0.7 * scale(ts_corr(ts_rank(close, 10), ts_rank(volume, 5), 5))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_058",
+      "name": "sig_058",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(delta(vwap, 2) / (delta(delay(vwap, 10), 10) + 1e-6), 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_059",
+      "name": "sig_059",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - rank(zscore(close / delay(close, 1)))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_060",
+      "name": "sig_060",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - zscore(max(returns, 20))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_061",
+      "name": "sig_061",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * zscore(volume / (adv20 + 1e-6)) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_062",
+      "name": "sig_062",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(abs(ts_min(close, 50) - close), 30)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_063",
+      "name": "sig_063",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - scale(1 / (ts_std(close, 30) + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_064",
+      "name": "sig_064",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * ts_rank(ts_corr(close, delay(close, 5), 10), 10)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_065",
+      "name": "sig_065",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "20 * sector_demean(ts_rank(sign(delta(close, 10)) + 1, 30)) + 12 * ts_corr(close, ts_sum(ts_mean(close, 10), 10), 12) - sector_demean(ts_mean(close, 20))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_066",
+      "name": "sig_066",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "10 * zscore(ts_corr(returns, close, 20)) + sector_demean(log(1 + abs(returns)))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_067",
+      "name": "sig_067",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * (delay(returns, 1) > 0) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_068",
+      "name": "sig_068",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.8 * delta(close, 5) / (delay(close, 5) + 1e-6) + 0.2 * sector_demean(close)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_069",
+      "name": "sig_069",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * zscore(delta(close, 20) / (delay(close, 20) + 1e-6)) + 1.5 * zscore(close - ts_mean(close, 20))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_070",
+      "name": "sig_070",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * ts_std(close, 20) + 0.5 * ts_std(returns, 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_071",
+      "name": "sig_071",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * sector_demean((vwap - open) / (high - low + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_072",
+      "name": "sig_072",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - sign(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_073",
+      "name": "sig_073",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (sqrt(log(volume + 1e-6)) + ts_std(close, 10))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_074",
+      "name": "sig_074",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 - zscore(clip(ts_rank(delta(volume, 3), 5), 1, 4)) - zscore(close / ts_mean(close, 5))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_075",
+      "name": "sig_075",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * (sector_demean(close) - close) * sector_demean(close)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_076",
+      "name": "sig_076",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 * rank(returns - delay(returns, 5)) * rank(rank(returns) - rank(rank(rank(returns))))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_077",
+      "name": "sig_077",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * -scale(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_078",
+      "name": "sig_078",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * ts_rank(-returns, 6) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_079",
+      "name": "sig_079",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / (1 + zscore(close / delay(close, 1) - 1))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_080",
+      "name": "sig_080",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 * (demean(rank(returns)) + zscore(returns))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_081",
+      "name": "sig_081",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (close - open) / (high - low + 1e-6) + 0.5 * (close - delay(close, 1)) / (delay(close, 1) + 1e-6)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_082",
+      "name": "sig_082",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (close + delay(close, 1)) * sign(close - delay(close, 1)) - open"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_083",
+      "name": "sig_083",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * sign(delta(close, 20)) * (2 * zscore(close) + 1) - 0.5"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_084",
+      "name": "sig_084",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 - signed_power(sign(returns), 2)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_085",
+      "name": "sig_085",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - decay_linear(ts_corr(returns, adv20, 20), 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_086",
+      "name": "sig_086",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (zscore(sign(delta(close, 1)) * 10.0) + 0.5)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_087",
+      "name": "sig_087",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.25 * zscore(close - delay(close, 5) - delay(close, 10) - delay(close, 15))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_088",
+      "name": "sig_088",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 + 0.5 * scale((close - delay(close, 5)) / (ts_std(close, 5) + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_089",
+      "name": "sig_089",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * scale((close - open) / (high - low + 1e-6)) + 0.5 * (returns + 1)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_090",
+      "name": "sig_090",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (ts_rank(abs(rank(delta(close, 7))), 60) * (-1 * sign(delta(close, 7))))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_091",
+      "name": "sig_091",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - sector_demean(1 / (ts_mean(close, 30) + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_092",
+      "name": "sig_092",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "3 * ts_rank(-ts_corr(rank(close), rank(returns), 14), 12)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_093",
+      "name": "sig_093",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "2 * (rank(returns) > 0) - 1"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_094",
+      "name": "sig_094",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * scale(close) + 0.5 * scale(open) - scale(volume)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_095",
+      "name": "sig_095",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.01 + scale((close - open) / (high - low + 1e-6))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_096",
+      "name": "sig_096",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 / ts_std(close, 20) - ts_std(close, 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_097",
+      "name": "sig_097",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 * zscore(returns) + 0.5 * ts_corr(returns, delay(returns, 20), 20)"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_098",
+      "name": "sig_098",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * (ts_rank(close, 10) + rank(close - delay(close, 5)))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_099",
+      "name": "sig_099",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(ts_corr(volume, close, 10)) + 0.5 * zscore(ts_corr(open, adv20, 10))"
+    },
+    {
+      "id": "qwen3_8b_base_completion_r5_100",
+      "name": "sig_100",
+      "family": "base",
+      "hypothesis": "",
+      "expression": "1 - sector_demean(rank(ts_corr(returns, volume, 20)))"
+    }
+  ]
+}

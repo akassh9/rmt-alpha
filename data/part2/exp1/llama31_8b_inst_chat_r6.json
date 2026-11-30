@@ -1,0 +1,802 @@
+{
+  "pool": "llama31_8b_inst_chat_r6",
+  "family": "llama31_8b",
+  "role": "instruct",
+  "mode": "chat",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "seed": 606,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 309,
+  "syntax_valid_total": 101,
+  "syntax_valid_rate": 0.3269,
+  "fewshot_copies": 0,
+  "duplicates": 1,
+  "elapsed_sec": 44.3,
+  "top_fail_reasons": [
+    [
+      "syntax: '(' was never closed",
+      101
+    ],
+    [
+      "delay expects 2 args",
+      26
+    ],
+    [
+      "ts_rank expects 2 args",
+      13
+    ],
+    [
+      "ts_std expects 2 args",
+      10
+    ],
+    [
+      "invalid call",
+      9
+    ],
+    [
+      "unknown symbol: ret",
+      5
+    ],
+    [
+      "keyword args not supported",
+      4
+    ],
+    [
+      "ts_max expects 2 args",
+      4
+    ]
+  ],
+  "fail_samples": [
+    {
+      "raw": "rank(signed_power(abs(delay(ts_std(vwap, 7) - delay(ts_mean(vwap, 7), 7)), 0.5)) - signed_power(abs(delay(vwap, 1) - delay(delay(vwap, 1), 7)), 0.5))",
+      "reason": "signed_power takes [2] args"
+    },
+    {
+      "raw": "(ts_std(delay(close, 1) - delay(delay(close, 1), 1)) / delay(delay(close, 1), 1)) * rank(delay(close, 1))",
+      "reason": "ts_std expects 2 args"
+    },
+    {
+      "raw": "scale(rank(delay(ts_rank(delay(log(cl), 1), 1) + delay(ts_rank(delay(log(cl), 1), 1), 1), 1) - ts_rank(ts_mean(log(cl), 20))) / ts_std(ts_std(log(cl), 20)))",
+      "reason": "ts_std expects 2 args"
+    },
+    {
+      "raw": "rank(sign(log(ts_corr(close, close, 20) - ts_corr(delay(close, 1, 1), delay(close, 1, 2))))).",
+      "reason": "syntax: invalid syntax"
+    },
+    {
+      "raw": "rank(log(ts_std(delay(close, 7) / delay(close, 1)))",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "demean(rank(ts_rank(abs(delay(close, 7) - delay(close, 1))))",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "scale(rank(log(abs(clip(close, 0.5, 200) / close_lag1) + sign(close_lag1 - close_lag2)))",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "rank(clip(log(1 + delay(ts_std(log(close), 30) - ts_mean(log(close), 30)), -1, 1) - log(adv20), 0, 1))",
+      "reason": "log takes [1] args"
+    },
+    {
+      "raw": "scale(abs(demean(ret) - ts_mean(demean(ret), 30)))",
+      "reason": "unknown symbol: ret"
+    },
+    {
+      "raw": "demean(rank(abs(log(abs(log(cross-sectional(scale(close), delay(ts_mean(vwap, 30)))) - cross-sectional(ts_mean(delay(log(vwap), 30))))) + delay(ts_std(delay(log(vwap), 30), 30)))",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "scale(delay(ts_rank(vwap, 10) - delay(vwap, 10), d=1) - delay(ts_rank(vwap, 10) - delay(vwap, 10), d=1))",
+      "reason": "keyword args not supported"
+    },
+    {
+      "raw": "rank((delay(delay(ts_argmin(delay(log(close), 5), 1), 1) + delay(ts_argmax(delay(log(close), 5), 1), 1)) / delay(log(close), 1) - 1) * delay(adv20, 1))",
+      "reason": "delay expects 2 args"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "llama31_8b_inst_chat_r6_001",
+      "name": "sig_001",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((log(scale(adv20)) - log(delay(adv20, 1))) / ts_std(log(delay(adv20, 1)), 21))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_002",
+      "name": "sig_002",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale((abs(returns) / (ts_std(abs(returns), 10) + 1e-8)) - ts_mean(abs(returns), 10))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_003",
+      "name": "sig_003",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(1 + delay(log(adv20), 1) / delay(log(adv20), 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_004",
+      "name": "sig_004",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(scale(ts_corr(delay(close, 1), delay(close, 2), 20) - ts_mean(ts_corr(delay(close, 1), delay(close, 2), 20), 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_005",
+      "name": "sig_005",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delay(adv20, 1) / ts_mean(adv20, 20) - sector_demean(close))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_006",
+      "name": "sig_006",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "ts_rank(adv20, 5) - ts_rank(ts_mean(adv20, 20), 5)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_007",
+      "name": "sig_007",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(where(close > ts_max(delay(close, 20), 20) * 1.2, 1, 0))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_008",
+      "name": "sig_008",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "(rank(log(close/delay(open, 1)) - rank(log(delay(open, 1)/delay(open, 3))) - 0.5) * (1 - delta(adv20, 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_009",
+      "name": "sig_009",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_std(returns, 30) / ts_std(returns, 120) - ts_std(vwap, 120)) / ts_std(vwap, 120))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_010",
+      "name": "sig_010",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sign(delay(close, 1) - delay(close, 5)) * log(delay(volume, 1) / delay(volume, 5)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_011",
+      "name": "sig_011",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_mean(close, 20) - close) / (ts_std(close, 20)) + ts_mean(close, 20) * ts_std(close, 20) / ts_mean(adv20, 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_012",
+      "name": "sig_012",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(scale(delta(delay(adv20, 1) / delay(adv20, 2) - 1, 20)) - scale(delta(delay(adv20, 1) / delay(adv20, 3) - 1, 20)) - 1)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_013",
+      "name": "sig_013",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((delay(vwap, 1) * delay(volume, 1) - close) / delay(vwap, 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_014",
+      "name": "sig_014",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(demean(signed_power((ts_max(volume, 21) / volume) - 1, 2)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_015",
+      "name": "sig_015",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip(log(ts_mean(vwap, 30) / (ts_mean(vwap, 10) + 1e-7) - 1), 0, 2))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_016",
+      "name": "sig_016",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_corr(high, low, 2) - ts_mean(ts_corr(high, low, 2), 252) * 2) * demean(returns))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_017",
+      "name": "sig_017",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale((delay(open, 1) + (delay(open, 1) - close) * delta(log(volume), 1)) / delay(open, 1) - 1)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_018",
+      "name": "sig_018",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delay(log(close), 10) - ts_mean(delay(log(close), 10) + delay(log(vwap), 10), 10))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_019",
+      "name": "sig_019",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delay(sqrt(delta(close, 10)), 5) - delay(sqrt(delta(close, 50)), 5))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_020",
+      "name": "sig_020",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(1 - (delay(log(returns), 1) / ts_std(log(returns), 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_021",
+      "name": "sig_021",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((delay(log(volume), 1) + delay(log(vwap), 1) - ts_mean(log(vwap), 20) - ts_std(log(volume), 20)) / ts_std(log(vwap), 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_022",
+      "name": "sig_022",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(((delay(log(adv20), 1) - ts_mean(log(adv20), 252)) / ts_std(log(adv20), 252)) * ts_std(delay(adv20, 1), 252))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_023",
+      "name": "sig_023",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "demean(clip(-2 * delay(ts_rank(log(adv20), 5), 1), -5, 0))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_024",
+      "name": "sig_024",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "ts_rank(ts_mean(log(close), 10) - ts_rank(log(close), 60), 1)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_025",
+      "name": "sig_025",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(demean(delay(adv20, 5) - delay(adv20, 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_026",
+      "name": "sig_026",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(-clip(sqrt(ts_corr(vwap, delay(close, 10), 10) - 1), -0.1, 0))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_027",
+      "name": "sig_027",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "sign(scale(decay_linear(vwap, 20) - ts_mean(vwap, 20)) - sign(scale(decay_linear(vwap, 50) - ts_mean(vwap, 50))) * 2)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_028",
+      "name": "sig_028",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((log(delay(close, 1) / close) - ts_mean(log(delay(close, 1) / close), 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_029",
+      "name": "sig_029",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delay(log(adv20), 5) - delay(log(adv20), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_030",
+      "name": "sig_030",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(ts_argmin(delay(log(delay(close, 1) / close), 1) - delay(log(delay(close, 1) / close), 2), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_031",
+      "name": "sig_031",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "(scale(1 - 0.1 * (ts_corr(rank(close), rank(adv20), 60) + ts_corr(rank(close), rank(vwap), 60)) / 2))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_032",
+      "name": "sig_032",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(demean(ts_rank(adv20, 30) - ts_rank(vwap, 30)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_033",
+      "name": "sig_033",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(log(delta(returns, 1) + delta(delta(returns, 1), 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_034",
+      "name": "sig_034",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((1/decay_linear(ts_std(ts_mean(close, 5), 3) + ts_std(ts_std(close, 5), 3), 1)) * ts_rank(delta(adv20, 1), 30))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_035",
+      "name": "sig_035",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_corr(vwap, delta(log(close), 1), 20) - ts_mean(ts_corr(vwap, delta(log(close), 1), 20), 20)) / ts_std(ts_corr(vwap, delta(log(close), 1), 20), 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_036",
+      "name": "sig_036",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(log(close / delay(vwap, 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_037",
+      "name": "sig_037",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "sign(rank(demean((sign(close - delay(close, 1)) ** 2 + delay(close, 1) - delay(close, 2)))) - ts_rank(abs(delay(close, 1) - delay(close, 2)), 21))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_038",
+      "name": "sig_038",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale(demean(rank(log(abs(delay(close,1)/delay(close,5)))) - demean(rank(log(abs(delay(close,1)/delay(close,5)))))**2))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_039",
+      "name": "sig_039",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip(log(1 + rank(vwap) / rank(abs(volume)) - 1), 0, 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_040",
+      "name": "sig_040",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale((1 - ts_corr(rank(delay(close, 1) / close), adv20, 3)) * 2)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_041",
+      "name": "sig_041",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((delay(log(close), 1) - ts_mean(log(close), 20)) * ts_std(delay(log(close), 1), 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_042",
+      "name": "sig_042",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_max(adv20, 10) / ts_mean(adv20, 10) - 1) / ts_std(adv20, 10))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_043",
+      "name": "sig_043",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sign(vwap - delay(close, 1)) * delay(sqrt(delay(volume, 1) / ts_mean(volume, 20)), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_044",
+      "name": "sig_044",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sqrt(delay(adv20, 1) / adv20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_045",
+      "name": "sig_045",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_argmax(log(volume), 5) - log(volume)) / ts_std(log(volume), 5))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_046",
+      "name": "sig_046",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale(zscore(log(close) - ts_mean(log(close), 20) + delay(log(volume), 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_047",
+      "name": "sig_047",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale(rank(delay(log(vwap), 1) + delay(log(adv20), 1) - delay(log(volume), 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_048",
+      "name": "sig_048",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip((close - ts_mean(close, 100)) / (ts_std(close, 100) + 1e-10), -2, 2))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_049",
+      "name": "sig_049",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale(abs(ts_corr(delay(vwap, 1), ts_mean(delay(close, 1), 10) - ts_mean(close, 10), 10)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_050",
+      "name": "sig_050",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale((delay(vwap, 1) - delay(vwap, 10)) / delay(ts_std(vwap, 10), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_051",
+      "name": "sig_051",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(log(delay(vwap, 7) - delay(close, 7)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_052",
+      "name": "sig_052",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((delay(log(volume), 1) - ts_mean(log(volume), 6)) / ts_std(log(volume), 6))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_053",
+      "name": "sig_053",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(log(adv20) - scale(log(vwap) - ts_mean(log(vwap), 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_054",
+      "name": "sig_054",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(log((close/delay(close, 1)-delay(vwap, 1))/delay(vwap, 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_055",
+      "name": "sig_055",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "demean(log(close / delay(vwap, 1) * delay(volume, 1) ** 0.5))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_056",
+      "name": "sig_056",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(signed_power(ts_corr(delay(vwap, 20) / delay(vwap, 1), delay(vwap, 21) / delay(vwap, 2), 1) - 1, 3))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_057",
+      "name": "sig_057",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "sign((ts_rank(close, 5) - delay(ts_rank(close, 5), 1) - rank(adv20)) / ts_std(adv20, 5))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_058",
+      "name": "sig_058",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sign(delta(vwap, 1) * -1 + ts_std(vwap, 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_059",
+      "name": "sig_059",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_std(log(close), 10) - 0.05 * ts_mean(log(close), 10)) / ts_std(log(close), 10))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_060",
+      "name": "sig_060",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((delay(close, 1) - close) - ts_mean(delay(close, 1) - close, 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_061",
+      "name": "sig_061",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale(0.1 * log(demean(volume) / scale(delay(log(delay(volume, 1)), 1))))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_062",
+      "name": "sig_062",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(abs(log(close / delay(delay(close, 1), 1) - delay(delay(ts_mean(close, 20), 20), 1))) + delay(delay(ts_std(close, 20), 20), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_063",
+      "name": "sig_063",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(where(close > delay(ts_max(delay(close, 20), 1), 20), close, 0))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_064",
+      "name": "sig_064",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale(delay(adv20, 1) - delay(ts_mean(adv20, 21), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_065",
+      "name": "sig_065",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_corr(volume, delay(close, 1), 7) - ts_mean(delay(close, 1), 252)) / ts_std(delay(close, 1), 252))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_066",
+      "name": "sig_066",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(delay(log(volume),1) + delay(log(close),1) - delay(adv20,1) - ts_mean(log(adv20), 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_067",
+      "name": "sig_067",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(scale((ts_std(close, 20) - ts_mean(close, 20)) / ts_std(close, 20)) * demean(adv20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_068",
+      "name": "sig_068",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sqrt(clip(log(close), 0, 10) - delay(log(vwap), 1) + ts_mean(log(vwap), 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_069",
+      "name": "sig_069",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(((delay(close, 1) - close) / delay(close, 1) * ts_std(close, 10)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_070",
+      "name": "sig_070",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(abs(log(decay_linear(close, 100) - close) / delay(adv20, 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_071",
+      "name": "sig_071",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_corr(delay(close, 1), delay(adv20, 1), 1) + 1) * adv20)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_072",
+      "name": "sig_072",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(delay((rank(vwap) * delay(log(delay(close, 1) / close), 1) - ts_mean(rank(vwap), 10)), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_073",
+      "name": "sig_073",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((delay(log(close), 1) - delay(log(close), 10)) * demean(delay(log(close), 5)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_074",
+      "name": "sig_074",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_std(adv20, 30) + ts_corr(volume, ts_sum(volume, 30), 30) - ts_corr(returns, ts_sum(returns, 30), 30)) * sign(adv20 - ts_mean(adv20, 30)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_075",
+      "name": "sig_075",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((where(volume > ts_mean(volume, 20) * 1.2, 1, 0)) - where(volume < ts_mean(volume, 20) / 1.2, 1, 0))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_076",
+      "name": "sig_076",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "(ts_mean(close, 21) / ts_std(close, 21) - ts_mean(ts_std(close, 21), 21)) * sector_demean(rank(adv20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_077",
+      "name": "sig_077",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(ts_argmax(delay(close, 20) - delay(close, 50), 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_078",
+      "name": "sig_078",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((delay(close, 10) - close) / ts_std(close, 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_079",
+      "name": "sig_079",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(log(ts_std(decay_linear(adv20, 30) / ts_mean(adv20, 30), 30)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_080",
+      "name": "sig_080",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(adv20 - (ts_mean(adv20, 30) - ts_std(adv20, 30)) - close)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_081",
+      "name": "sig_081",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "sign(ts_rank(adv20, 7) - 1) * delay(rank(vwap - ts_mean(vwap, 30)), 1)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_082",
+      "name": "sig_082",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "(demean((delay(adv20, 1) - ts_mean(adv20, 20)) / ts_std(adv20, 20)) - demean(delay(adv20, 1) / ts_std(adv20, 20)) - demean(ts_mean(adv20, 20) / ts_std(adv20, 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_083",
+      "name": "sig_083",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(log(close) - log(delay(close, 1) * (1 + delay(log(close) - ts_mean(log(close), 90), 89))) / ts_std(log(close), 90))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_084",
+      "name": "sig_084",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "scale(zscore(demean(delay(adv20, 5) - delay(adv20, 1))) * 100)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_085",
+      "name": "sig_085",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(log(abs(delay(vwap, 1) / vwap - delay(vwap, 3) / vwap)) * delay(open, 1) / open)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_086",
+      "name": "sig_086",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_corr(abs(delta(open, 1)), abs(delta(open, 7)), 7) - ts_corr(abs(delta(open, 1)), abs(delta(open, 7)), 63)) * -1)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_087",
+      "name": "sig_087",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(scale(-delay(vwap, 1) / delay(open, 1)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_088",
+      "name": "sig_088",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((ts_std(close, 10) + ts_mean(delay(close, 20) - close, 20)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_089",
+      "name": "sig_089",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delay(scale(delta(adv20, 1)), 3) - delay(adv20, 3) + delay(adv20, 1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_090",
+      "name": "sig_090",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(decay_linear((ts_std(adv20, 60) - ts_mean(adv20, 60)) / ts_std(adv20, 60), 10))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_091",
+      "name": "sig_091",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(1 / (1 + ts_std(vwap, 30) / ts_mean(volume, 30)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_092",
+      "name": "sig_092",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delay(log(vwap), 1) + delay(log(vwap), 2) - ts_mean(log(vwap), 20))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_093",
+      "name": "sig_093",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(ts_rank(adv20, 10) + ts_rank(vwap - ts_mean(vwap, 10), 10))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_094",
+      "name": "sig_094",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(scale(clip(log(adv20) / ts_std(adv20, 20) - 0.5, -10, 10)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_095",
+      "name": "sig_095",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "demean(((delay(close, 1) - close) / close) - ts_mean(delay(close, 1) - close, 50))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_096",
+      "name": "sig_096",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip((delay(vwap,1)-vwap+delay(log(adv20),1)-log(adv20))/ts_std(log(adv20),30),0,1))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_097",
+      "name": "sig_097",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(((min(1, 1 + (ts_std(vwap, 10) - ts_mean(vwap, 10)) / ts_std(vwap, 10)) ** 2) * log(volume)) * adv20)"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_098",
+      "name": "sig_098",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(min(1 - (log(vwap) / close), 1 - rank(close)))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_099",
+      "name": "sig_099",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(abs(log(delay(vwap, 1) / close) - delay(vwap, 1) / close))"
+    },
+    {
+      "id": "llama31_8b_inst_chat_r6_100",
+      "name": "sig_100",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(delay(adv20, 5) - delay(adv20, 1))"
+    }
+  ]
+}

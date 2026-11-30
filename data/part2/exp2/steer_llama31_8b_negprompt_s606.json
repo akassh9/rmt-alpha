@@ -1,0 +1,712 @@
+{
+  "pool": "steer_llama31_8b_negprompt_s606",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "alpha": 0.0,
+  "total_trials": 347,
+  "syntax_valid_total": 100,
+  "syntax_valid_rate": 0.2882,
+  "duplicates": 0,
+  "elapsed_sec": 62.5,
+  "accepted": [
+    {
+      "id": "steer_llama31_8b_negprompt_s606_001",
+      "name": "sig_001",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "(ts_std(vwap - close, 7) - ts_std(vwap, 63) - delay(abs(vwap - close), 7)) * rank(ts_std(vwap, 63))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_002",
+      "name": "sig_002",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "sector_demean(scale(1 - (ts_std(adv20, 5) / delay(ts_mean(adv20, 5), 1) - 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_003",
+      "name": "sig_003",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(1 + (1 / where(adv20 < 200000000, 1 - ts_corr(close, close, 90), 1 + ts_corr(close, close, 90))) * (log(1 + abs(delta(close, 1))) / ts_std(close, 90)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_004",
+      "name": "sig_004",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(scale(ts_corr(delay(close, 7), delay(close, 14) - delay(close, 21) - delay(close, 63), 7)) * delay(adv20, 1) / adv20)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_005",
+      "name": "sig_005",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(delay(sqrt(abs(1 - ts_corr(vwap, close, 30)) + 1), 1) / sqrt(delay(ts_std(vwap, 30) * ts_std(close, 30), 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_006",
+      "name": "sig_006",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_std(adv20, 20) * delta(log(close), 1) - delta(log(vwap), 1)) - sector_demean(delay(log(close), 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_007",
+      "name": "sig_007",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(delta(rank(close), 1) - ts_mean(delta(rank(close), 1), 30))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_008",
+      "name": "sig_008",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((delay(adv20, 1) - ts_mean(adv20, 20)) + delay(log(adv20), 1) - sector_demean(log(adv20)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_009",
+      "name": "sig_009",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(sign(ts_corr(delay(volume, 1), delay(log(vwap), 1), 1) - ts_corr(delay(volume, 1), delay(close, 1), 1)) * delay(adv20, 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_010",
+      "name": "sig_010",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(sign(volume - ts_mean(volume, 20)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_011",
+      "name": "sig_011",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(-ts_corr(close, vwap, 5) + ts_corr(adv20, vwap, 5) + abs(ts_mean(close, 10) - ts_mean(close, 20)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_012",
+      "name": "sig_012",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(rank(abs(log((delay(close, 1) / delay(close, 2) - (delta(log(close), 1))))) - 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_013",
+      "name": "sig_013",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_mean(log(close), 10) - ts_mean(log(close), 50)) / ts_std(log(close), 10))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_014",
+      "name": "sig_014",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(-delay(log(adv20), 10) + delay(log(vwap), 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_015",
+      "name": "sig_015",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "(rank(scale(ts_max(ts_corr(close, vwap, 5) - ts_corr(close, ts_mean(close, 10), 10), 10) * ts_std(adv20, 10)) + 5) - 1)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_016",
+      "name": "sig_016",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(1 / (abs(volume) * scale(ts_std(delay(vwap, 1), 1))) - scale(ts_std(delay(close, 1), 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_017",
+      "name": "sig_017",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(sign(1 - ts_corr(vwap, delay(close, 1) - close, 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_018",
+      "name": "sig_018",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(-ts_rank(close, 5) + demean(delta(vwap, 1) + delta(volume, 1) + ts_mean(delta(close, 1), 5)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_019",
+      "name": "sig_019",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(demean(rank((where(close < ts_mean(close, 5), close / ts_std(close, 5), close)))) - 0.5)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_020",
+      "name": "sig_020",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(demean(clip(sign(returns)-sign(delay(delay(returns, 1), 1)), -1, 0)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_021",
+      "name": "sig_021",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(delta(abs(close - ts_min(close, 5)), 5) - demean(vwap - sector_demean(vwap)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_022",
+      "name": "sig_022",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(-(ts_rank(vwap, 10) - delay(log(close), 1) + ts_mean(log(close), 50) - ts_std(log(close), 50)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_023",
+      "name": "sig_023",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_max(delay(close, 50) - close, 50) - delay(close, 1)) / ts_std(close, 50))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_024",
+      "name": "sig_024",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(clip(abs(log(volume) - ts_mean(log(volume), 20)) - 0.3 * ts_std(log(volume), 20), 0, 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_025",
+      "name": "sig_025",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(decay_linear(delay(close, 60) - close, 20) - delay(adv20, 20) / ts_std(adv20, 20))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_026",
+      "name": "sig_026",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(-sign(sqrt(delay(log(vwap), 5) + delay(log(volume), 5))) * sign(delay(vwap, 5) + delay(log(volume), 5)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_027",
+      "name": "sig_027",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(demean(delay(adv20, 1) - delay(adv20, 5)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_028",
+      "name": "sig_028",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "ts_corr(delay(vwap, 1), delay(log(delay(vwap, 1) / delay(vwap, 2)), 1) - 1, 5)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_029",
+      "name": "sig_029",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(ts_corr(rank(-adv20), ts_std(log(close), 30), 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_030",
+      "name": "sig_030",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(sign(volume * (log(close / delay(close, 7)) - log(delay(close, 7) / delay(delay(close, 7), 7)))) / ts_std(volume, 63) - demean(ts_argmin(volume, 7)) + 2)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_031",
+      "name": "sig_031",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((sign(delta(adv20, 1) - delta(adv20, 10)) * scale((delay(vwap, 1) / ts_mean(vwap, 10) - ts_std(vwap, 20))) - delta(vwap, 1)) / ts_std(adv20, 20))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_032",
+      "name": "sig_032",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(-(delay(log(delay(volume, 20) / delay(volume, 1)), 20)) - delay(log(delay(volume, 20) / delay(volume, 1)), 20))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_033",
+      "name": "sig_033",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(sign(vwap - close))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_034",
+      "name": "sig_034",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(delay(log(adv20), 1) * delay(log(vwap), 1) * ts_corr(returns, delay(adv20, 1), 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_035",
+      "name": "sig_035",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "(ts_rank(log(close), 252) - delay(zscore(log(close)), 1)) * (rank(adv20) - demean(adv20))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_036",
+      "name": "sig_036",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(((ts_rank(close, 30) - delay(ts_mean(vwap, 10), 20)) / ts_std(vwap, 30) - delta(volume, 1)) * (ts_rank(adv20, 60) - 0.5))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_037",
+      "name": "sig_037",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(sign(log(ts_mean(adv20, 10) / ts_mean(adv20, 20) - 1) - (delta(vwap, 1) / ts_mean(vwap, 20) - 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_038",
+      "name": "sig_038",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "zscore(ts_rank(volume, 20) - ts_rank(adv20, 20) - ts_rank(adv20, 5))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_039",
+      "name": "sig_039",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_mean(volume, 5) / ts_std(volume, 5) - ts_rank(log(adv20), 10)) - ts_mean(log(adv20), 20))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_040",
+      "name": "sig_040",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(1 / abs(1 + log(delta(close, 20) / ts_mean(close, 20) - 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_041",
+      "name": "sig_041",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(delay(adv20, 1) - delay(adv20, 3))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_042",
+      "name": "sig_042",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale((1 - where(adv20 > ts_mean(adv20, 30), sector_demean(adv20), 0)) - rank(vwap))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_043",
+      "name": "sig_043",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(rank((ts_std(adv20, 10) - ts_mean(adv20, 10))) - demean(volume))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_044",
+      "name": "sig_044",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "sign(-delta(close, 21) * ts_std(returns, 21) * sector_demean(volume))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_045",
+      "name": "sig_045",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((delay(ts_rank(delay(vwap, 1), 1), 1) + delay(delay(vwap, 1), 1) - vwap) - delay(delay(vwap, 1), 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_046",
+      "name": "sig_046",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(rank(delta(log(volume), 7) - ts_mean(log(volume), 90) - demean(adv20)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_047",
+      "name": "sig_047",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "sector_demean(log(volume / delay(adv20, 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_048",
+      "name": "sig_048",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(abs(log(close/vwap) - delay(log(close/vwap), 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_049",
+      "name": "sig_049",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "sign((ts_rank(adv20, 5) - ts_mean(adv20, 5)) * ts_rank(volume, 5) * ts_std(adv20, 5) / ts_std(volume, 5))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_050",
+      "name": "sig_050",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "sign(ts_std(adv20, 21) - ts_std(adv20, 50))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_051",
+      "name": "sig_051",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((1+returns) / (scale(vwap) + ts_std(volume, 30)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_052",
+      "name": "sig_052",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(-1 * (ts_corr(adv20, returns, 10) - ts_corr(adv20, log(volume), 10)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_053",
+      "name": "sig_053",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "(scale(-delta(log(vwap), 3)) + where(adv20 > ts_mean(adv20, 100), ts_std(log(vwap), 3), ts_corr(log(vwap), ts_std(log(vwap), 3), 100)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_054",
+      "name": "sig_054",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_corr(open, close, 5) - ts_corr(open, close, 30) - sector_demean(ts_std(adv20, 21))) / (ts_std(adv20, 21) + 1e-6))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_055",
+      "name": "sig_055",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(demean(rank(log(abs(close / delay(close, 7) / delay(close, 14) + delay(close, 21) + delay(close, 28))))))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_056",
+      "name": "sig_056",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(clip((close - 200 * delay(log(close), 20)), 0, 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_057",
+      "name": "sig_057",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale((sector_demean(delay(log(adv20), 14)) - delay(log(adv20), 14)) - delay(sector_demean(delay(log(adv20), 14)), 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_058",
+      "name": "sig_058",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(clip(1 / (delta(adv20, 3) / (1 + delta(adv20, 3)) - ts_mean(adv20, 30) - 1), 0, 1) * rank(clip(1 / (ts_std(adv20, 30) + 0.01) - 1, 0, 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_059",
+      "name": "sig_059",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_max(vwap - close, 10) - (ts_mean(close, 30) - ts_mean(close, 20))) * delay(volume, 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_060",
+      "name": "sig_060",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "zscore((log((delay(adv20, 1) - adv20) / adv20)) - demean(log(delay(adv20, 1) / adv20)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_061",
+      "name": "sig_061",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(-log(ts_std(adv20, 30)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_062",
+      "name": "sig_062",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(sign(delta(adv20, 14) - ts_mean(adv20, 90)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_063",
+      "name": "sig_063",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(sign((ts_corr(adv20, returns, 20) - 1) - demean(ts_std(adv20, 20))) * adv20)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_064",
+      "name": "sig_064",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((delta(open, 1) / (ts_std(volume, 20) * sqrt(ts_mean(log(close), 20))) - ts_rank(delta(open, 1), 20)) * -1)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_065",
+      "name": "sig_065",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(zscore(delay(close, 1) / close)) * sign(adv20 - ts_mean(adv20, 21))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_066",
+      "name": "sig_066",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(abs(log((delay(vwap, 1) - delay(close, 1)) / (delay(close, 1) - delay(adv20, 1)))) * sign(delta(vwap, 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_067",
+      "name": "sig_067",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank( where(close > ts_max(close, 20), log(close / ts_max(close, 20)) , 0) )"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_068",
+      "name": "sig_068",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(scale(-delta(close, 1) + decay_linear(delta(adv20, 7), 14)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_069",
+      "name": "sig_069",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "(ts_std(delay(close, 10) * delay(ts_rank(delay(close, 10), 5), 5), 5) * delay(adv20, 5) * abs(rank(delay(returns, 5) - 1) / (rank(delay(returns, 5)) + 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_070",
+      "name": "sig_070",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(abs(log(-returns)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_071",
+      "name": "sig_071",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "ts_rank(ts_std(adv20, 7) - ts_mean(adv20, 7), 1)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_072",
+      "name": "sig_072",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(scale(1 - ts_corr(delay(adv20, 1), delay(close, 1), 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_073",
+      "name": "sig_073",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "zscore((ts_corr(close, delay(close, 30) - delay(close, 15), 10) - ts_corr(close, delay(close, 30), 10)) * delay(close, 15) - delay(close, 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_074",
+      "name": "sig_074",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "ts_corr(abs(open - vwap), abs(open - close), 7)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_075",
+      "name": "sig_075",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(abs(log(close / (close - delay(delay(adv20, 1), 1)))))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_076",
+      "name": "sig_076",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(1 - ts_corr(close, delay(close, 21) - delay(close, 1), 21))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_077",
+      "name": "sig_077",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(demean((delay(adv20, 3) / ts_mean(adv20, 10) - delay(adv20, 3) / ts_mean(adv20, 10) - 1) ** 2))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_078",
+      "name": "sig_078",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(-(ts_std(ts_corr(delay(close, 1), delay(close, 2), 2) - 1, 2)))*rank(delay(adv20, 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_079",
+      "name": "sig_079",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(abs(log(1 + returns) / ts_std(adv20, 21)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_080",
+      "name": "sig_080",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_corr(adv20, vwap, 7) + ts_corr(vwap, close, 1) + ts_cov(ts_corr(open, close, 3), delta(vwap, 1), 1)) / 3)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_081",
+      "name": "sig_081",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "zscore(delay(close, 1) / delay(vwap, 1) - delay(close, 2) / delay(vwap, 2))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_082",
+      "name": "sig_082",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_corr(-1, vwap, 5) - ts_corr(-5, vwap, 5)) * ts_corr(-1, adv20, 20))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_083",
+      "name": "sig_083",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "sign(demean(abs((ts_rank(open, 5) - ts_rank(close, 5)) / ts_std(adv20, 20))) - 1)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_084",
+      "name": "sig_084",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(-1 * ((ts_mean(close, 7) / close) - 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_085",
+      "name": "sig_085",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(rank(-ts_std(adv20, 21)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_086",
+      "name": "sig_086",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(clip(where(close > ts_mean(close, 30), (ts_mean(close, 30) - close) / ts_std(close, 30), 0)) - where(close < ts_mean(close, 30), (ts_mean(close, 30) - close) / ts_std(close, 30), 0))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_087",
+      "name": "sig_087",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(scale(delay(abs(log(close)-log(vwap)), 5) - delay(log(close)-log(vwap), 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_088",
+      "name": "sig_088",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_mean(volume, 5) / ts_std(volume, 5) - ts_mean(volume, 5)) * scale(adv20))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_089",
+      "name": "sig_089",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(scale((ts_std(close, 60) - ts_std(close, 30)) / ts_std(close, 30)) * -sign(ts_mean(volume, 60) - ts_mean(volume, 30)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_090",
+      "name": "sig_090",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(clip(sign(volume - ts_mean(volume, 60)) * (signed_power(volume, 0.5) - delay(log(close), 1)), -3, 0))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_091",
+      "name": "sig_091",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "abs((ts_rank(adv20, 7) - ts_rank(volume, 7)) - (ts_rank(adv20, 21) - ts_rank(volume, 21)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_092",
+      "name": "sig_092",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(rank(abs(log((close / ts_mean(close, 30) - delay(vwap, 1))))) - rank(delay(adv20, 1)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_093",
+      "name": "sig_093",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(-abs(ts_rank(log(close), 10) - ts_rank(log(vwap), 10)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_094",
+      "name": "sig_094",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(-zscore(delay(log(volume), 20)))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_095",
+      "name": "sig_095",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "(rank(log(abs(open / close - delay(delay(volume, 1), 1))) + ts_rank(decay_linear(ts_std(volume, 20), 20) - ts_rank(delay(delta(volume, 1), 1), 20), 20)) * delay(-delay(volume, 1), 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_096",
+      "name": "sig_096",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank(abs(log(abs(close / delay(close, 21) - delay(delay(close, 21) / delay(close, 42), 21)))) * delay(adv20, 21))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_097",
+      "name": "sig_097",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale((sign(delta(adv20, 21) - delta(adv20, 22)) * abs(log(scale(delta(vwap, 1) - ts_mean(vwap, 21))))) * -1)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_098",
+      "name": "sig_098",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "(ts_corr(open, delay(close, 20) - close, 1) - ts_corr(delay(close, 20), close, 1)) * -sign(ts_corr(open, delay(close, 20) - close, 1) - ts_corr(delay(close, 20), close, 1)) * rank(delay(adv20, 1) / adv20)"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_099",
+      "name": "sig_099",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "scale(delay(adv20, 2) - delay(adv20, 1))"
+    },
+    {
+      "id": "steer_llama31_8b_negprompt_s606_100",
+      "name": "sig_100",
+      "family": "steered",
+      "hypothesis": "",
+      "expression": "rank((ts_mean(vwap, 7) - ts_std(vwap, 7) - close) * sign(delta(close, 1)) - ts_mean(adv20, 30))"
+    }
+  ]
+}
