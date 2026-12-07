@@ -1,6 +1,6 @@
 # Part II: Where does the shared prior come from?
 
-*Run 2026-11-29 on one Colab A100 (40 GB), about 30 Colab compute units; Inkling 2 Mini added 2026-12-07 on Thinking Machines' Tinker service (free tier). Part I's results are in [NOTES.md](NOTES.md).*
+*Run 2026-11-29 on one Colab A100 (40 GB), about 30 Colab compute units; Inkling 2 Mini added 2026-12-07 on Thinking Machines' Tinker service (free tier). Part I's results are in [NOTES.md](NOTES.md); Part III (training Inkling 2 Mini with reinforcement learning) is in [NOTES_PART3.md](NOTES_PART3.md).*
 
 Part I found that frontier models from Anthropic, Google and OpenAI place the same bets before seeing any data: long 60-day momentum, long low volatility, short 20-day reversal. Part II asks where that comes from, using open-weight models you can look inside.
 

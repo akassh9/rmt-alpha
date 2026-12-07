@@ -1,0 +1,4 @@
+{"kind": "state", "step": 2, "path": "tinker://6f5da43c-ef36-5f8e-9589-0a2411d4c071:train:0/weights/smoke2-s002"}
+{"kind": "sampler", "step": 2, "path": "tinker://6f5da43c-ef36-5f8e-9589-0a2411d4c071:train:0/sampler_weights/smoke2-s002-sampler"}
+{"kind": "state", "step": 3, "path": "tinker://93380272-85a8-52e8-85c0-a22f25721631:train:0/weights/smoke2-s003"}
+{"kind": "sampler", "step": 3, "path": "tinker://93380272-85a8-52e8-85c0-a22f25721631:train:0/sampler_weights/smoke2-s003-sampler"}

@@ -1,0 +1,93 @@
+[config] run=pilot2_s1 seed=1 lr=1.08e-04 batch=64
+[pilot2_s1 step   0] reward -0.350 valid 0.81 uniq 1.00 train-Sharpe med -0.06 novelty med -0.06 max +1.17 share 2.0 crowd 0.8151 archive 2 (+2) (80.5s)
+[pilot2_s1 step   1] reward -0.317 valid 0.75 uniq 1.00 train-Sharpe med -0.11 novelty med +0.22 max +0.87 share 2.75 crowd 0.8026 archive 4 (+2) (38.0s)
+[pilot2_s1 step   2] reward -0.196 valid 0.91 uniq 1.00 train-Sharpe med +0.31 novelty med -0.07 max +0.64 share 2.03 crowd 0.8144 archive 6 (+2) (35.2s)
+[pilot2_s1 step   3] reward -0.132 valid 0.92 uniq 1.00 train-Sharpe med -0.15 novelty med -0.02 max +0.42 share 1.81 crowd 0.8521 archive 6 (+0) (30.8s)
+[pilot2_s1 step   4] reward -0.202 valid 0.89 uniq 1.00 train-Sharpe med +0.04 novelty med -0.02 max +0.39 share 2.23 crowd 0.8601 archive 6 (+0) (29.8s)
+[ckpt] pilot2_s1 step 5: tinker://b70ec311-b23c-5715-9af0-db03d706b877:train:0/sampler_weights/pilot2_s1-s005-sampler
+[pilot2_s1 step   5] reward -0.069 valid 0.97 uniq 1.00 train-Sharpe med -0.05 novelty med -0.01 max +0.42 share 1.77 crowd 0.8708 archive 6 (+0) (51.9s)
+[pilot2_s1 step   6] reward -0.088 valid 0.95 uniq 0.98 train-Sharpe med +0.13 novelty med -0.01 max +0.52 share 1.89 crowd 0.8297 archive 7 (+1) (56.3s)
+[pilot2_s1 step   7] reward -0.127 valid 0.91 uniq 0.98 train-Sharpe med +0.07 novelty med -0.01 max +0.56 share 1.83 crowd 0.8287 archive 9 (+2) (33.2s)
+[pilot2_s1 step   8] reward -0.101 valid 0.95 uniq 0.95 train-Sharpe med +0.13 novelty med -0.00 max +0.27 share 1.72 crowd 0.8632 archive 9 (+0) (27.7s)
+[pilot2_s1 step   9] reward -0.061 valid 0.97 uniq 1.00 train-Sharpe med +0.02 novelty med -0.03 max +0.60 share 1.45 crowd 0.8103 archive 10 (+1) (34.4s)
+[ckpt] pilot2_s1 step 10: tinker://b70ec311-b23c-5715-9af0-db03d706b877:train:0/sampler_weights/pilot2_s1-s010-sampler
+[pilot2_s1 step  10] reward -0.081 valid 0.97 uniq 0.95 train-Sharpe med +0.34 novelty med -0.02 max +0.35 share 2.03 crowd 0.877 archive 10 (+0) (32.6s)
+[pilot2_s1 step  11] reward -0.034 valid 0.98 uniq 0.97 train-Sharpe med +0.22 novelty med +0.03 max +0.37 share 2.59 crowd 0.8662 archive 10 (+0) (32.8s)
+[pilot2_s1 step  12] reward -0.038 valid 0.98 uniq 0.95 train-Sharpe med +0.16 novelty med +0.03 max +0.37 share 4.81 crowd 0.9188 archive 10 (+0) (28.9s)
+[pilot2_s1 step  13] reward +0.019 valid 0.98 uniq 0.81 train-Sharpe med +0.18 novelty med +0.08 max +0.43 share 6.52 crowd 0.9097 archive 10 (+0) (31.0s)
+[pilot2_s1 step  14] reward +0.027 valid 1.00 uniq 0.81 train-Sharpe med +0.26 novelty med +0.07 max +0.64 share 7.47 crowd 0.9254 archive 11 (+1) (50.0s)
+[ckpt] pilot2_s1 step 15: tinker://b70ec311-b23c-5715-9af0-db03d706b877:train:0/sampler_weights/pilot2_s1-s015-sampler
+[pilot2_s1 step  15] reward -0.019 valid 1.00 uniq 0.88 train-Sharpe med +0.29 novelty med +0.02 max +0.46 share 7.41 crowd 0.955 archive 11 (+0) (33.8s)
+[pilot2_s1 step  16] reward +0.004 valid 1.00 uniq 0.72 train-Sharpe med +0.29 novelty med +0.04 max +0.38 share 11.09 crowd 0.9517 archive 11 (+0) (33.0s)
+[pilot2_s1 step  17] reward -0.012 valid 1.00 uniq 0.80 train-Sharpe med +0.30 novelty med +0.05 max +0.46 share 10.97 crowd 0.9628 archive 11 (+0) (37.0s)
+[pilot2_s1 step  18] reward -0.012 valid 1.00 uniq 0.75 train-Sharpe med +0.40 novelty med +0.08 max +0.32 share 12.09 crowd 0.9514 archive 11 (+0) (43.9s)
+[pilot2_s1 step  19] reward +0.009 valid 1.00 uniq 0.56 train-Sharpe med +0.56 novelty med +0.26 max +0.46 share 22.94 crowd 0.9666 archive 11 (+0) (44.0s)
+[ckpt] pilot2_s1 step 20: tinker://b70ec311-b23c-5715-9af0-db03d706b877:train:0/sampler_weights/pilot2_s1-s020-sampler
+[pilot2_s1 step  20] reward +0.012 valid 1.00 uniq 0.67 train-Sharpe med +0.49 novelty med +0.19 max +0.46 share 20.66 crowd 0.9901 archive 11 (+0) (34.8s)
+[pilot2_s1 step  21] reward +0.015 valid 1.00 uniq 0.72 train-Sharpe med +0.52 novelty med +0.20 max +0.47 share 15.59 crowd 0.9816 archive 11 (+0) (36.0s)
+[pilot2_s1 step  22] reward +0.003 valid 1.00 uniq 0.62 train-Sharpe med +0.51 novelty med +0.23 max +0.46 share 13.84 crowd 0.9754 archive 11 (+0) (35.0s)
+[pilot2_s1 step  23] reward +0.029 valid 1.00 uniq 0.48 train-Sharpe med +0.56 novelty med +0.24 max +0.46 share 17.81 crowd 0.9843 archive 11 (+0) (34.7s)
+[pilot2_s1 step  24] reward +0.034 valid 1.00 uniq 0.50 train-Sharpe med +0.57 novelty med +0.23 max +0.36 share 14.25 crowd 0.9853 archive 11 (+0) (26.3s)
+Traceback (most recent call last):
+  File "~/rmt-alpha-interp/train/rl_pilot2.py", line 180, in <module>
+    main()
+    ~~~~^^
+  File "~/rmt-alpha-interp/train/rl_pilot2.py", line 173, in main
+    sw = tc.save_weights_for_sampler(name=f"{args.run}-s{done:03d}-sampler", ttl_seconds=CKPT_TTL).result()
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.14.9-macos-aarch64-none/lib/python3.14/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "~/.local/share/uv/python/cpython-3.14.9-macos-aarch64-none/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/public_interfaces/training_client.py", line 1039, in _save_weights_for_sampler_async
+    result = await self._save_weights_for_sampler_impl(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        name, ttl_seconds, user_metadata, "snapshot"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/public_interfaces/api_future.py", line 156, in result_async
+    return await asyncio.wrap_future(self._future)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/public_interfaces/training_client.py", line 990, in _save_weights_for_sampler_async
+    result = await _APIFuture(
+             ^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/api_future_impl.py", line 635, in result_async
+    return await asyncio.wait_for(self._future, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.14.9-macos-aarch64-none/lib/python3.14/asyncio/tasks.py", line 486, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/public_interfaces/api_future.py", line 156, in result_async
+    return await asyncio.wrap_future(self._future)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/api_future_impl.py", line 288, in _result_async
+    result = await self._handle_outcome(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        fetched, state, stack, iteration, start_time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "~/tinker-first-session/.venv/lib/python3.14/site-packages/tinker/lib/api_future_impl.py", line 558, in _handle_outcome
+    raise RequestFailedError(
+    ...<4 lines>...
+    )
+tinker.RequestFailedError: Request failed: This TrainingClient is poisoned. We cannot run further operations against it. Please create a new TrainingClient from a checkpoint if you wish to continue. Failure reason: training run b70ec311-b23c-5715-9af0-db03d706b877:train:0 failed with user error: Training checkpoint saved. Free checkpoint storage limit reached (bytes or checkpoint count); this training client is closed. Delete checkpoints or switch to paid storage, then resume from the checkpoint with a new ServiceClient and training client.. for self.request_id='b70ec311-b23c-5715-9af0-db03d706b877:train:0:85' and expected type self.model_cls=<class 'tinker.types._pydantic_types.save_weights_for_sampler_response.SaveWeightsForSamplerResponseInternal'>
+[resume] from tinker://b70ec311-b23c-5715-9af0-db03d706b877:train:0/weights/pilot2_s1-s025 at step 25, archive 11
+[ckpt] pilot2_s1 step 25 (on resume): tinker://fead62a4-048c-578f-9c5e-a74b5d1215b0:train:0/sampler_weights/pilot2_s1-s025-sampler
+[config] run=pilot2_s1 seed=1 lr=1.08e-04 batch=64
+[pilot2_s1 step  25] reward +0.053 valid 1.00 uniq 0.58 train-Sharpe med +0.56 novelty med +0.23 max +0.65 share 15.31 crowd 0.9743 archive 12 (+1) (31.7s)
+[pilot2_s1 step  26] reward -0.105 valid 1.00 uniq 0.61 train-Sharpe med +0.50 novelty med -0.09 max +0.19 share 9.47 crowd 0.9665 archive 12 (+0) (30.0s)
+[pilot2_s1 step  27] reward -0.062 valid 1.00 uniq 0.67 train-Sharpe med +0.61 novelty med -0.08 max +0.27 share 7.66 crowd 0.9624 archive 12 (+0) (30.1s)
+[pilot2_s1 step  28] reward -0.053 valid 1.00 uniq 0.66 train-Sharpe med +0.63 novelty med -0.04 max +0.22 share 5.03 crowd 0.9657 archive 12 (+0) (31.1s)
+[pilot2_s1 step  29] reward -0.056 valid 1.00 uniq 0.61 train-Sharpe med +0.63 novelty med -0.07 max +0.22 share 4.34 crowd 0.9649 archive 12 (+0) (35.8s)
+[ckpt] pilot2_s1 step 30: tinker://fead62a4-048c-578f-9c5e-a74b5d1215b0:train:0/sampler_weights/pilot2_s1-s030-sampler

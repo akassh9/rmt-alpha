@@ -1,0 +1,5 @@
+{"added_step": 0, "expr": "2.0 * rank(delta(vwap - close, 1)) - rank(ts_std(delta(close, 1), 10))", "novelty": 0.895}
+{"added_step": 0, "expr": "0.5 * rank(delta(vwap, 10) / (delay(vwap, 10) + 1e-6)) + 0.5 * rank(ts_std(returns, 10))", "novelty": 0.9042}
+{"added_step": 1, "expr": "0.7 * ts_rank(ts_mean(delta(volume, 1), 10), 20) + 0.3 * rank(vwap / (close + 1e-6))", "novelty": 1.0711}
+{"added_step": 1, "expr": "0.6 * rank(log(returns * -1 + 0.001)) + 0.4 * rank(ts_std(returns, 10))", "novelty": 0.5147}
+{"added_step": 2, "expr": "0.5 * rank(ts_mean(delta(close, 1), 10)) + 0.5 * rank(-ts_std(delta(close, 1), 10))", "novelty": 0.7961}

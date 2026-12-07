@@ -1,0 +1,34 @@
+[config] lr=1.08e-04 rank=32 batch=64 crowd_lam=2.0
+[step   0] reward -0.620 valid 0.73 unique 0.98 IS-Sharpe med -0.20 pos 0.40 crowd 0.8092 copy 0.00 (162.7s) best +1.14 5 * zscore(log(volume * close / (adv20 + 1e-6) + 1e-6)) - zscore((close - open) / (high - 
+[step   1] reward -0.547 valid 0.83 unique 1.00 IS-Sharpe med -0.12 pos 0.45 crowd 0.8314 copy 0.00 (42.8s) best +1.38 0.5 * rank((high - low) / (close + 1e-6)) + 0.5 * zscore(log(volume * close / (adv20 + 1e-
+[step   2] reward -0.541 valid 0.89 unique 1.00 IS-Sharpe med -0.14 pos 0.46 crowd 0.8542 copy 0.00 (37.6s) best +1.22 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(-delta(close, 2) / (delay(close, 2) + 1e-
+[step   3] reward -0.301 valid 0.95 unique 1.00 IS-Sharpe med +0.06 pos 0.56 crowd 0.8335 copy 0.00 (24.3s) best +1.28 0.6 * rank(ts_std(close, 10) / (delay(close, 10) + 1e-6)) + 0.4 * rank(delta(volume, 5) / 
+[step   4] reward -0.209 valid 0.91 unique 1.00 IS-Sharpe med +0.32 pos 0.60 crowd 0.7932 copy 0.00 (27.4s) best +1.34 0.6 * ts_corr(close, vwap, 10) + 0.4 * rank(volume / (adv20 + 1e-6))
+[step   5] reward -0.046 valid 0.95 unique 0.98 IS-Sharpe med +0.51 pos 0.70 crowd 0.8528 copy 0.00 (32.2s) best +1.23 0.5 * rank(vwap - close) + 0.5 * zscore(volume / (adv20 + 1e-6))
+[step   6] reward -0.290 valid 0.91 unique 1.00 IS-Sharpe med +0.12 pos 0.60 crowd 0.816 copy 0.00 (26.7s) best +1.16 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * zscore(vwap - close)
+[step   7] reward +0.079 valid 0.97 unique 1.00 IS-Sharpe med +0.42 pos 0.77 crowd 0.8064 copy 0.00 (30.7s) best +1.51 0.5 * ts_argmax(volume, 10) - 0.5 * ts_argmin(volume, 10)
+[step   8] reward +0.027 valid 0.95 unique 1.00 IS-Sharpe med +0.36 pos 0.70 crowd 0.8156 copy 0.00 (33.8s) best +1.63 0.5 * zscore(volume * close / (adv20 + 1e-6)) + 0.5 * zscore(abs(close - vwap) / (vwap + 1
+[step   9] reward +0.038 valid 0.94 unique 1.00 IS-Sharpe med +0.58 pos 0.78 crowd 0.8534 copy 0.00 (25.3s) best +1.39 0.5 * (rank((high - low) / (close + 1e-6)) + rank(log(volume * close / (adv20 + 1e-6) + 1e
+[ckpt] step 10: state tinker://bdd88ff9-8602-51e7-93df-ae08320a4b67:train:0/weights/pilot_b-s010 sampler tinker://bdd88ff9-8602-51e7-93df-ae08320a4b67:train:0/sampler_weights/pilot_b-s010-sampler
+[step  10] reward +0.044 valid 0.91 unique 1.00 IS-Sharpe med +0.68 pos 0.83 crowd 0.8345 copy 0.00 (39.1s) best +1.27 0.5 * zscore(volume / (adv20 + 1e-6)) + 0.5 * delta(log(volume * close + 1e-6), 5)
+[step  11] reward +0.264 valid 0.95 unique 1.00 IS-Sharpe med +0.88 pos 0.87 crowd 0.8731 copy 0.00 (32.8s) best +1.39 0.5 * rank(volume * (high - low) / (close + 1e-6)) + 0.5 * rank(abs(vwap - close) / (close
+[step  12] reward +0.431 valid 0.97 unique 1.00 IS-Sharpe med +1.03 pos 0.95 crowd 0.8989 copy 0.00 (37.2s) best +1.36 0.5 * zscore(volume * volume / (adv20 + volume)) + 0.5 * zscore(ts_std(volume, 5) / (adv20
+[step  13] reward +0.492 valid 0.97 unique 0.92 IS-Sharpe med +1.09 pos 0.98 crowd 0.9115 copy 0.00 (40.3s) best +1.54 0.5 * (zscore(volume / (adv20 + 1e-6)) + zscore(abs(vwap - close) / close))
+[step  14] reward +0.613 valid 0.98 unique 0.97 IS-Sharpe med +1.23 pos 0.97 crowd 0.919 copy 0.00 (39.7s) best +1.81 0.5 * zscore(volume / (adv20 + 1e-6)) + 0.5 * zscore(abs((close - open) / (high - low + 1e
+[step  15] reward +0.532 valid 0.98 unique 0.97 IS-Sharpe med +1.23 pos 0.97 crowd 0.938 copy 0.00 (40.3s) best +1.64 0.5 * zscore(volume * close / (adv20 + 1e-6)) + 0.5 * zscore(abs(close - vwap) / (low + 1e
+[step  16] reward +0.640 valid 1.00 unique 0.91 IS-Sharpe med +1.23 pos 1.00 crowd 0.9493 copy 0.00 (30.8s) best +1.61 0.5 * (zscore(volume / (adv20 + 1e-6)) + rank(abs((close - open) / (high - low + 1e-6))))
+[step  17] reward +0.636 valid 0.95 unique 0.92 IS-Sharpe med +1.26 pos 1.00 crowd 0.9469 copy 0.00 (28.4s) best +1.74 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * zscore(abs((close - open) / (high - low + 1e-6
+[step  18] reward +0.659 valid 0.97 unique 0.77 IS-Sharpe med +1.28 pos 1.00 crowd 0.9496 copy 0.00 (46.9s) best +1.83 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(volume * abs(close - open) / (adv20 + 1e-
+[step  19] reward +0.788 valid 0.98 unique 0.71 IS-Sharpe med +1.42 pos 1.00 crowd 0.9782 copy 0.00 (24.9s) best +1.59 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(abs(vwap - close) / close)
+[ckpt] step 20: state tinker://bdd88ff9-8602-51e7-93df-ae08320a4b67:train:0/weights/pilot_b-s020 sampler tinker://bdd88ff9-8602-51e7-93df-ae08320a4b67:train:0/sampler_weights/pilot_b-s020-sampler
+[step  20] reward +0.856 valid 1.00 unique 0.56 IS-Sharpe med +1.49 pos 0.98 crowd 0.9665 copy 0.00 (27.2s) best +1.86 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(abs(close - open) / (high - low + 1e-6))
+[step  21] reward +0.856 valid 1.00 unique 0.42 IS-Sharpe med +1.49 pos 1.00 crowd 0.9964 copy 0.00 (26.4s) best +1.86 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(abs(close - open) / (high - low + 1e-6))
+[step  22] reward +0.845 valid 0.98 unique 0.43 IS-Sharpe med +1.49 pos 1.00 crowd 0.9822 copy 0.00 (28.3s) best +1.84 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * zscore(abs(close - open) / (close + 1e-6))
+[step  23] reward +0.899 valid 1.00 unique 0.38 IS-Sharpe med +1.49 pos 1.00 crowd 0.9886 copy 0.00 (24.4s) best +1.86 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(abs(close - open) / (high - low + 1e-6))
+[step  24] reward +0.902 valid 1.00 unique 0.44 IS-Sharpe med +1.53 pos 1.00 crowd 0.9934 copy 0.00 (27.9s) best +1.86 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(abs(close - open) / (high - low + 1e-6))
+[step  25] reward +0.905 valid 1.00 unique 0.45 IS-Sharpe med +1.55 pos 1.00 crowd 0.994 copy 0.00 (37.7s) best +1.84 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * zscore(abs(close - open) / close)
+[step  26] reward +0.906 valid 1.00 unique 0.38 IS-Sharpe med +1.55 pos 1.00 crowd 0.9949 copy 0.00 (29.3s) best +1.86 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(abs(close - open) / (high - low + 1e-6))
+[step  27] reward +0.897 valid 1.00 unique 0.36 IS-Sharpe med +1.58 pos 1.00 crowd 0.9952 copy 0.00 (33.7s) best +1.86 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(abs(close - open) / (high - low + 1e-6))
+[step  28] reward +0.907 valid 1.00 unique 0.39 IS-Sharpe med +1.62 pos 1.00 crowd 0.9923 copy 0.00 (27.6s) best +1.84 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * zscore(abs(close - open) / close)
+[step  29] reward +0.910 valid 1.00 unique 0.41 IS-Sharpe med +1.64 pos 1.00 crowd 0.9934 copy 0.00 (38.5s) best +1.89 0.5 * rank(volume / (adv20 + 1e-6)) + 0.5 * rank(abs(close - open))
+[ckpt] step 30: state tinker://bdd88ff9-8602-51e7-93df-ae08320a4b67:train:0/weights/pilot_b-s030 sampler tinker://bdd88ff9-8602-51e7-93df-ae08320a4b67:train:0/sampler_weights/pilot_b-s030-sampler

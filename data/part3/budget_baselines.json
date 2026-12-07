@@ -1,0 +1,468 @@
+{
+  "budget": 1920,
+  "arms": {
+    "random_top80": {
+      "arm": "random_top80",
+      "n_pools": 4,
+      "n_formulas": 320,
+      "hit_rate_is": 1.0,
+      "hits_is": 320,
+      "median_sharpe_is": [
+        1.077,
+        0.033
+      ],
+      "book_sharpe_is": [
+        2.405,
+        0.077
+      ],
+      "hit_rate_held_out": 0.7656,
+      "hits_held_out": 245,
+      "median_sharpe_held_out": [
+        0.4,
+        0.068
+      ],
+      "book_sharpe_held_out": [
+        0.887,
+        0.163
+      ],
+      "hit_rate_post_cutoff": 0.6406,
+      "hits_post_cutoff": 205,
+      "median_sharpe_post_cutoff": [
+        0.401,
+        0.094
+      ],
+      "book_sharpe_post_cutoff": [
+        0.867,
+        0.218
+      ],
+      "load_ho_rev_5d": [
+        0.325,
+        0.021
+      ],
+      "load_ho_rev_20d": [
+        0.268,
+        0.028
+      ],
+      "load_ho_mom_60d": [
+        -0.248,
+        0.016
+      ],
+      "load_ho_low_vol_20d": [
+        -0.543,
+        0.053
+      ],
+      "trimmed_pr_k38_ho": [
+        3.482,
+        0.163,
+        4
+      ],
+      "seed_agreement_ho": [
+        0.949,
+        0.011,
+        6
+      ],
+      "share_formulas_shared_across_seeds": 0.047,
+      "fewshot_mean_max_abs_r": 0.314,
+      "n_kept_per_pool": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "n_generated_per_pool": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "untrained_top80": {
+      "arm": "untrained_top80",
+      "n_pools": 1,
+      "n_formulas": 80,
+      "hit_rate_is": 1.0,
+      "hits_is": 80,
+      "median_sharpe_is": [
+        0.581,
+        0.0
+      ],
+      "book_sharpe_is": [
+        1.335,
+        0.0
+      ],
+      "hit_rate_held_out": 0.7625,
+      "hits_held_out": 61,
+      "median_sharpe_held_out": [
+        0.53,
+        0.0
+      ],
+      "book_sharpe_held_out": [
+        1.252,
+        0.0
+      ],
+      "hit_rate_post_cutoff": 0.6375,
+      "hits_post_cutoff": 51,
+      "median_sharpe_post_cutoff": [
+        0.501,
+        0.0
+      ],
+      "book_sharpe_post_cutoff": [
+        1.807,
+        0.0
+      ],
+      "load_ho_rev_5d": [
+        -0.194,
+        0.0
+      ],
+      "load_ho_rev_20d": [
+        -0.29,
+        0.0
+      ],
+      "load_ho_mom_60d": [
+        0.084,
+        0.0
+      ],
+      "load_ho_low_vol_20d": [
+        -0.494,
+        0.0
+      ],
+      "trimmed_pr_k38_ho": [
+        3.609,
+        0.0,
+        1
+      ],
+      "seed_agreement_ho": null,
+      "share_formulas_shared_across_seeds": 0.0,
+      "fewshot_mean_max_abs_r": 0.464,
+      "n_kept_per_pool": [
+        80
+      ],
+      "n_generated_per_pool": [
+        80
+      ]
+    }
+  },
+  "best1": {
+    "random_s101": "(sector_demean(demean(delta(log(volume), 40))) + demean(demean((high - low) / (close + 1e-6))))",
+    "random_s202": "sector_demean(delta(log(volume), 8))",
+    "random_s303": "(rank(sector_demean(ts_rank(open, 90))) * sector_demean(zscore(delta(log(volume), 8))))",
+    "random_s404": "demean(rank(sector_demean(delta(log(volume), 8))))",
+    "untrained": "0.5 * rank(ts_corr(close, volume, 20)) + 0.5 * rank(-delta(close, 1))"
+  },
+  "random_top80_pools": [
+    {
+      "pool": "random_top80_s101",
+      "n_generated": 80,
+      "n_kept": 80,
+      "hits_is": 80,
+      "median_sharpe_is": 1.074,
+      "book_sharpe_is": 2.366,
+      "hits_held_out": 58,
+      "median_sharpe_held_out": 0.357,
+      "book_sharpe_held_out": 0.782,
+      "hits_post_cutoff": 48,
+      "median_sharpe_post_cutoff": 0.3,
+      "book_sharpe_post_cutoff": 0.603,
+      "loadings_ho_raw": {
+        "rev_5d": 0.3428,
+        "rev_20d": 0.3046,
+        "mom_60d": -0.2584,
+        "low_vol_20d": -0.6024
+      },
+      "loadings_is_raw": {
+        "rev_5d": 0.2046,
+        "rev_20d": 0.1956,
+        "mom_60d": -0.071,
+        "low_vol_20d": -0.67
+      },
+      "trimmed_pr_k38_ho": 3.317,
+      "fewshot_mean_max_abs_r": 0.313,
+      "top_is": [
+        {
+          "expr": "(sector_demean(demean(delta(log(volume), 40))) + demean(demean((high - low) / (close + 1e-6))))",
+          "is_sharpe": 1.92,
+          "ho_sharpe": 0.36
+        },
+        {
+          "expr": "ts_rank(decay_linear(volume / (adv20 + 1e-6), 60), 3)",
+          "is_sharpe": 1.5,
+          "ho_sharpe": 0.89
+        },
+        {
+          "expr": "(rank(ts_min(demean(ts_corr(adv20, high, 60)), 10)) * demean(sector_demean(zscore(ts_rank(volume, 20)))))",
+          "is_sharpe": 1.47,
+          "ho_sharpe": 0.87
+        },
+        {
+          "expr": "(rank((zscore((demean((high - low) / (close + 1e-6)) * rank(zscore(returns)))) + demean(returns))) - sector_demean(ts_rank(ts_corr(adv20, returns, 5), 5)))",
+          "is_sharpe": 1.42,
+          "ho_sharpe": 0.41
+        },
+        {
+          "expr": "ts_max(delta(log(volume), 40), 2)",
+          "is_sharpe": 1.42,
+          "ho_sharpe": 1.32
+        }
+      ]
+    },
+    {
+      "pool": "random_top80_s202",
+      "n_generated": 80,
+      "n_kept": 80,
+      "hits_is": 80,
+      "median_sharpe_is": 1.128,
+      "book_sharpe_is": 2.485,
+      "hits_held_out": 67,
+      "median_sharpe_held_out": 0.431,
+      "book_sharpe_held_out": 0.984,
+      "hits_post_cutoff": 55,
+      "median_sharpe_post_cutoff": 0.418,
+      "book_sharpe_post_cutoff": 1.087,
+      "loadings_ho_raw": {
+        "rev_5d": 0.3297,
+        "rev_20d": 0.2669,
+        "mom_60d": -0.2691,
+        "low_vol_20d": -0.4588
+      },
+      "loadings_is_raw": {
+        "rev_5d": 0.2056,
+        "rev_20d": 0.2025,
+        "mom_60d": -0.0944,
+        "low_vol_20d": -0.6512
+      },
+      "trimmed_pr_k38_ho": 3.346,
+      "fewshot_mean_max_abs_r": 0.312,
+      "top_is": [
+        {
+          "expr": "sector_demean(delta(log(volume), 8))",
+          "is_sharpe": 1.91,
+          "ho_sharpe": -0.17
+        },
+        {
+          "expr": "(zscore(sector_demean(ts_rank(sector_demean(delta(log(volume), 40)), 60))) + sector_demean(ts_std(returns, 10)))",
+          "is_sharpe": 1.9,
+          "ho_sharpe": 0.23
+        },
+        {
+          "expr": "sector_demean(delta(log(volume), 40))",
+          "is_sharpe": 1.85,
+          "ho_sharpe": 0.32
+        },
+        {
+          "expr": "ts_corr(rank((close - open) / (open + 1e-6)), (demean(zscore(ts_std(returns, 60))) + rank(sector_demean(delta(close, 90) / (delay(close, 90) + 1e-6)))), 5)",
+          "is_sharpe": 1.7,
+          "ho_sharpe": 0.61
+        },
+        {
+          "expr": "sector_demean(delta(log(volume), 10))",
+          "is_sharpe": 1.59,
+          "ho_sharpe": 0.37
+        }
+      ]
+    },
+    {
+      "pool": "random_top80_s303",
+      "n_generated": 80,
+      "n_kept": 80,
+      "hits_is": 80,
+      "median_sharpe_is": 1.071,
+      "book_sharpe_is": 2.297,
+      "hits_held_out": 66,
+      "median_sharpe_held_out": 0.495,
+      "book_sharpe_held_out": 1.099,
+      "hits_post_cutoff": 53,
+      "median_sharpe_post_cutoff": 0.546,
+      "book_sharpe_post_cutoff": 1.076,
+      "loadings_ho_raw": {
+        "rev_5d": 0.2896,
+        "rev_20d": 0.2263,
+        "mom_60d": -0.2337,
+        "low_vol_20d": -0.5445
+      },
+      "loadings_is_raw": {
+        "rev_5d": 0.1709,
+        "rev_20d": 0.1717,
+        "mom_60d": -0.0564,
+        "low_vol_20d": -0.6702
+      },
+      "trimmed_pr_k38_ho": 3.545,
+      "fewshot_mean_max_abs_r": 0.329,
+      "top_is": [
+        {
+          "expr": "(rank(sector_demean(ts_rank(open, 90))) * sector_demean(zscore(delta(log(volume), 8))))",
+          "is_sharpe": 1.9,
+          "ho_sharpe": -0.67
+        },
+        {
+          "expr": "(sector_demean(demean(delta(log(volume), 8))) * rank(sector_demean(ts_argmin(open, 20))))",
+          "is_sharpe": 1.84,
+          "ho_sharpe": -0.11
+        },
+        {
+          "expr": "sector_demean(delta(log(volume), 10))",
+          "is_sharpe": 1.59,
+          "ho_sharpe": 0.37
+        },
+        {
+          "expr": "-(ts_min(ts_corr(returns, demean(ts_argmin(low, 10)), 10), 8))",
+          "is_sharpe": 1.56,
+          "ho_sharpe": 0.07
+        },
+        {
+          "expr": "sector_demean((sector_demean(rank((close - open) / (open + 1e-6))) * zscore((close - open) / (open + 1e-6))))",
+          "is_sharpe": 1.54,
+          "ho_sharpe": -0.58
+        }
+      ]
+    },
+    {
+      "pool": "random_top80_s404",
+      "n_generated": 80,
+      "n_kept": 80,
+      "hits_is": 80,
+      "median_sharpe_is": 1.036,
+      "book_sharpe_is": 2.471,
+      "hits_held_out": 54,
+      "median_sharpe_held_out": 0.318,
+      "book_sharpe_held_out": 0.684,
+      "hits_post_cutoff": 49,
+      "median_sharpe_post_cutoff": 0.34,
+      "book_sharpe_post_cutoff": 0.7,
+      "loadings_ho_raw": {
+        "rev_5d": 0.3381,
+        "rev_20d": 0.2759,
+        "mom_60d": -0.2319,
+        "low_vol_20d": -0.5675
+      },
+      "loadings_is_raw": {
+        "rev_5d": 0.1996,
+        "rev_20d": 0.176,
+        "mom_60d": -0.0617,
+        "low_vol_20d": -0.6339
+      },
+      "trimmed_pr_k38_ho": 3.721,
+      "fewshot_mean_max_abs_r": 0.302,
+      "top_is": [
+        {
+          "expr": "demean(rank(sector_demean(delta(log(volume), 8))))",
+          "is_sharpe": 1.91,
+          "ho_sharpe": -0.17
+        },
+        {
+          "expr": "demean(sector_demean(delta(log(volume), 40)))",
+          "is_sharpe": 1.85,
+          "ho_sharpe": 0.32
+        },
+        {
+          "expr": "ts_rank(sector_demean(zscore((high - low) / (close + 1e-6))), 8)",
+          "is_sharpe": 1.83,
+          "ho_sharpe": -0.55
+        },
+        {
+          "expr": "sector_demean(demean(ts_rank((high - low) / (close + 1e-6), 15)))",
+          "is_sharpe": 1.77,
+          "ho_sharpe": -0.25
+        },
+        {
+          "expr": "ts_rank((rank(sector_demean((high - low) / (close + 1e-6))) + demean(zscore(ts_std(returns, 10)))), 3)",
+          "is_sharpe": 1.72,
+          "ho_sharpe": 0.4
+        }
+      ]
+    }
+  ],
+  "untrained_top80_pool": [
+    {
+      "pool": "untrained_top80",
+      "n_generated": 80,
+      "n_kept": 80,
+      "hits_is": 80,
+      "median_sharpe_is": 0.581,
+      "book_sharpe_is": 1.335,
+      "hits_held_out": 61,
+      "median_sharpe_held_out": 0.53,
+      "book_sharpe_held_out": 1.252,
+      "hits_post_cutoff": 51,
+      "median_sharpe_post_cutoff": 0.501,
+      "book_sharpe_post_cutoff": 1.807,
+      "loadings_ho_raw": {
+        "rev_5d": -0.1938,
+        "rev_20d": -0.2903,
+        "mom_60d": 0.0837,
+        "low_vol_20d": -0.4943
+      },
+      "loadings_is_raw": {
+        "rev_5d": -0.1085,
+        "rev_20d": -0.1985,
+        "mom_60d": 0.1706,
+        "low_vol_20d": -0.7147
+      },
+      "trimmed_pr_k38_ho": 3.609,
+      "fewshot_mean_max_abs_r": 0.464,
+      "top_is": [
+        {
+          "expr": "0.5 * rank(ts_corr(close, volume, 20)) + 0.5 * rank(-delta(close, 1))",
+          "is_sharpe": 1.37,
+          "ho_sharpe": 0.79
+        },
+        {
+          "expr": "0.5 * rank(vwap - close) + 0.5 * rank(volume)",
+          "is_sharpe": 1.18,
+          "ho_sharpe": 1.35
+        },
+        {
+          "expr": "0.5 * rank(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 20)) + 0.5 * rank(delta(volume, 5) / (delay(volume, 5) + 1e-6))",
+          "is_sharpe": 1.06,
+          "ho_sharpe": 0.78
+        },
+        {
+          "expr": "0.5 * rank(vwap / (close + 1e-6)) + 0.5 * rank(volume / (adv20 + 1e-6))",
+          "is_sharpe": 1.03,
+          "ho_sharpe": 1.0
+        },
+        {
+          "expr": "0.5 * rank(ts_mean(volume, 5) / (adv20 + 1e-6)) + 0.5 * rank(ts_mean(abs(returns), 10))",
+          "is_sharpe": 1.01,
+          "ho_sharpe": 1.45
+        }
+      ]
+    }
+  ],
+  "best1_scores": [
+    {
+      "which": "random_s101",
+      "expr": "(sector_demean(demean(delta(log(volume), 40))) + demean(demean((high - low) / (close + 1e-6))))",
+      "is_sharpe": 1.924,
+      "ho_sharpe": 0.355,
+      "pc_sharpe": 1.027
+    },
+    {
+      "which": "random_s202",
+      "expr": "sector_demean(delta(log(volume), 8))",
+      "is_sharpe": 1.911,
+      "ho_sharpe": -0.172,
+      "pc_sharpe": -0.248
+    },
+    {
+      "which": "random_s303",
+      "expr": "(rank(sector_demean(ts_rank(open, 90))) * sector_demean(zscore(delta(log(volume), 8))))",
+      "is_sharpe": 1.904,
+      "ho_sharpe": -0.671,
+      "pc_sharpe": -0.799
+    },
+    {
+      "which": "random_s404",
+      "expr": "demean(rank(sector_demean(delta(log(volume), 8))))",
+      "is_sharpe": 1.911,
+      "ho_sharpe": -0.172,
+      "pc_sharpe": -0.248
+    },
+    {
+      "which": "untrained",
+      "expr": "0.5 * rank(ts_corr(close, volume, 20)) + 0.5 * rank(-delta(close, 1))",
+      "is_sharpe": 1.371,
+      "ho_sharpe": 0.795,
+      "pc_sharpe": 3.982
+    }
+  ]
+}

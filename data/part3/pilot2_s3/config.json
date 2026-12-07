@@ -1,0 +1,23 @@
+{
+  "run": "pilot2_s3",
+  "seed": 3,
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "steps": 30,
+  "batch": 64,
+  "rank": 32,
+  "lr_mult": 0.2,
+  "max_tokens": 72,
+  "save_every": 5,
+  "state_every": 10,
+  "lr": 0.00010800000000000001,
+  "loss_fn": "importance_sampling",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "reward": "clip(novelty Sharpe vs archive on 2021-23, shared within batch at |r|>=0.9, -1.5, 1.5); -1.5 invalid/degenerate/copy/truncated",
+  "archive": {
+    "add_threshold": 0.5,
+    "add_per_step": 2,
+    "cap": 50,
+    "eviction": "oldest first"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "run": "smoke",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "steps": 2,
+  "batch": 32,
+  "per_request": 16,
+  "rank": 32,
+  "lr_mult": 0.2,
+  "crowd_lam": 0.0,
+  "max_tokens": 72,
+  "save_every": 2,
+  "lr": 0.00010800000000000001,
+  "reward": "clip(IS gross Sharpe, -1.5, 1.5); -1.5 invalid/degenerate/few-shot copy",
+  "loss_fn": "importance_sampling",
+  "temperature": 1.0,
+  "top_p": 1.0
+}

@@ -1,0 +1,55 @@
+{
+  "pool": "inkling2_mini_rl_pilot_a_s030_completion_r1",
+  "family": "inkling2_mini",
+  "role": "instruct",
+  "mode": "completion",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "backend": "tinker",
+  "tinker_model_id": "tinker://517b17b0-efb0-5946-83f5-53771d012a82:train:0/sampler_weights/pilot_a-s030-sampler",
+  "thinking_effort": null,
+  "max_tokens": 72,
+  "seed": 101,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 400,
+  "syntax_valid_total": 400,
+  "syntax_valid_rate": 1.0,
+  "fewshot_copies": 0,
+  "duplicates": 396,
+  "truncated": 0,
+  "samples_with_thinking": 0,
+  "mean_generated_tokens": 36.1,
+  "elapsed_sec": 88.8,
+  "top_fail_reasons": [],
+  "fail_samples": [],
+  "accepted": [
+    {
+      "id": "inkling2_mini_rl_pilot_a_s030_completion_r1_001",
+      "name": "sig_001",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(vwap - close) + 0.5 * rank(log(volume / (adv20 + 1e-6)))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot_a_s030_completion_r1_002",
+      "name": "sig_002",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * (rank(vwap - close) + rank(log(volume / (adv20 + 1e-6))))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot_a_s030_completion_r1_003",
+      "name": "sig_003",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(vwap - close) + 0.5 * rank(log(volume / (adv20 + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot_a_s030_completion_r1_004",
+      "name": "sig_004",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * (rank(vwap - close) + rank(volume / (adv20 + 1e-6)))"
+    }
+  ]
+}

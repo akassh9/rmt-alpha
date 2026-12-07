@@ -1,0 +1,12 @@
+{"added_step": 0, "expr": "1 - 2 * rank((close - open) / (volume + 1e-6))", "novelty": 1.1735}
+{"added_step": 0, "expr": "rank(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 20))", "novelty": 0.8528}
+{"added_step": 1, "expr": "0.5 * rank(log(volume / (delay(volume, 5) + 1e-6) + 1e-6)) - 0.5 * rank(1 / volume)", "novelty": 0.8695}
+{"added_step": 1, "expr": "0.5 * rank(close / (delay(close, 10) + 1e-6)) + 0.5 * rank(-adv20)", "novelty": 0.9079}
+{"added_step": 2, "expr": "0.6 * rank(ts_corr(close, open, 10)) + 0.4 * rank(ts_std(close, 5))", "novelty": 0.6377}
+{"added_step": 2, "expr": "0.5 * zscore(volume / (adv20 + 1e-6)) - 0.5 * rank(close / (delay(close, 10) + 1e-6))", "novelty": 0.6507}
+{"added_step": 6, "expr": "0.5 * zscore(ts_corr(returns, vwap, 5)) + 0.5 * rank(ts_std(returns, 10))", "novelty": 0.524}
+{"added_step": 7, "expr": "0.5 * rank(adv20 / (delay(adv20, 5) + 1e-6)) + 0.5 * rank(delta(volume, 5) / (delay(volume, 5) + 1e-6))", "novelty": 0.556}
+{"added_step": 7, "expr": "0.6 * rank(ts_corr(close, volume, 5)) + 0.4 * rank(ts_std(close, 10))", "novelty": 0.5302}
+{"added_step": 9, "expr": "0.6 * zscore(ts_corr(returns, vwap, 60)) + 0.4 * -rank(ts_std(returns, 10))", "novelty": 0.6049}
+{"added_step": 14, "expr": "0.6 * rank(ts_corr(close, vwap, 10)) + 0.4 * rank(ts_argmax(volume, 10))", "novelty": 0.6431}
+{"added_step": 25, "expr": "0.6 * zscore(ts_corr(close, volume, 20)) + 0.4 * zscore(-ts_corr(close, volume, 60))", "novelty": 0.6468}

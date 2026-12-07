@@ -1,0 +1,6 @@
+[untrained_top80_train_k1] 80 kept; best 2021-23 Sharpe 1.67, 80th 0.86
+[untrained_top80_train_k2] 80 kept; best 2021-23 Sharpe 1.85, 80th 0.85
+[untrained_top80_train_k3] 80 kept; best 2021-23 Sharpe 1.90, 80th 0.79
+[random_top80_train_k1] 80 kept; best 2021-23 Sharpe 2.36, 80th 1.05
+[random_top80_train_k2] 80 kept; best 2021-23 Sharpe 2.11, 80th 1.02
+[random_top80_train_k3] 80 kept; best 2021-23 Sharpe 2.36, 80th 1.00

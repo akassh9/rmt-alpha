@@ -1,0 +1,22 @@
+{"added_step": 0, "expr": "0.5 * rank(abs(delta(close, 5)) / (delay(close, 5) + 1e-6)) + 0.5 * rank(volume / (adv20 + 1e-6))", "novelty": 1.4152}
+{"added_step": 0, "expr": "0.6 * rank(ts_corr(close, vwap, 10)) + 0.4 * rank(delta(volume, 1))", "novelty": 0.818}
+{"added_step": 1, "expr": "0.5 * rank((close - open) / (high + 1e-6)) - 0.5 * zscore(returns)", "novelty": 0.8588}
+{"added_step": 1, "expr": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * rank(log(volume / (delay(volume, 5) + 1e-6) + 1e-6))", "novelty": 0.5915}
+{"added_step": 2, "expr": "0.5 * rank(delta(high, 5) - delta(low, 5)) + 0.5 * zscore(volume / (delay(volume, 10) + 1e-6))", "novelty": 0.6626}
+{"added_step": 2, "expr": "0.5 * rank(delta(close, 10)) - 0.5 * rank(delta(close, 60))", "novelty": 0.6978}
+{"added_step": 3, "expr": "0.5 * rank(ts_mean(volume / (adv20 + 1e-6), 10)) + 0.5 * rank(-abs(delta(close, 5) / (delay(close, 5) + 1e-6)))", "novelty": 0.6417}
+{"added_step": 4, "expr": "0.5 * rank(vwap - close) + 0.5 * rank(delta(volume, 5))", "novelty": 0.6161}
+{"added_step": 5, "expr": "0.6 * rank((high - low) / (delay(close, 1) + 1e-6)) + 0.4 * ts_corr(volume, close, 10)", "novelty": 0.61}
+{"added_step": 9, "expr": "0.5 * rank(ts_max(volume, 5) / adv20) - 0.5 * rank(ts_min(volume, 5) / adv20)", "novelty": 0.7373}
+{"added_step": 12, "expr": "0.5 * rank(volume / adv20) + 0.5 * rank(abs(vwap - close))", "novelty": 0.6644}
+{"added_step": 13, "expr": "0.5 * rank(ts_corr(vwap, volume, 20)) - 0.5 * rank(delta(volume, 20))", "novelty": 0.5826}
+{"added_step": 14, "expr": "0.5 * rank(volume - ts_mean(volume, 20)) - 0.5 * rank(vwap - open)", "novelty": 0.5277}
+{"added_step": 18, "expr": "0.5 * rank(ts_corr(volume, vwap, 20)) - 0.5 * rank(delta(returns, 10))", "novelty": 0.5245}
+{"added_step": 18, "expr": "0.5 * rank(vwap - ts_mean(vwap, 5)) - 0.5 * rank(vwap - ts_mean(vwap, 20))", "novelty": 0.6432}
+{"added_step": 19, "expr": "0.5 * rank(ts_corr(vwap, close, 10)) - 0.5 * rank(ts_corr(vwap, open, 10))", "novelty": 0.5913}
+{"added_step": 21, "expr": "0.5 * rank(ts_rank(volume, 20) - ts_rank(vwap, 5)) - 0.5 * rank(abs(returns))", "novelty": 0.5791}
+{"added_step": 21, "expr": "0.5 * rank(ts_rank(vwap, 20)) - 0.5 * rank(ts_corr(volume, vwap, 10))", "novelty": 0.5511}
+{"added_step": 22, "expr": "0.5 * rank(ts_corr(vwap, close, 20)) - 0.5 * rank(ts_corr(volume, returns, 20))", "novelty": 0.5241}
+{"added_step": 24, "expr": "0.5 * rank(ts_corr(vwap - ts_mean(vwap, 20), volume, 10)) - 0.5 * rank(ts_corr(vwap - ts_mean(vwap, 20), returns, 10))", "novelty": 0.723}
+{"added_step": 27, "expr": "0.5 * rank(-ts_corr(vwap, adv20, 20)) - 0.5 * rank(ts_rank(volume, 10))", "novelty": 0.5152}
+{"added_step": 27, "expr": "0.5 * rank(ts_corr(vwap, close, 10)) - 0.5 * rank(ts_corr(volume, adv20, 20))", "novelty": 0.5039}

@@ -1,0 +1,649 @@
+{
+  "pool": "random_top80_train_k2",
+  "family": "random_top80_train",
+  "mode": "completion",
+  "total_trials": 1920,
+  "n_valid_distinct": 1537,
+  "accepted": [
+    {
+      "id": "random_top80_train_k2_001",
+      "name": "sig_001",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((sector_demean((close - vwap) / (vwap + 1e-6)) - sector_demean(delta(log(volume), 30))))",
+      "train_sharpe_2021_23": 2.1114
+    },
+    {
+      "id": "random_top80_train_k2_002",
+      "name": "sig_002",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(delta(log(volume), 3))",
+      "train_sharpe_2021_23": 2.0982
+    },
+    {
+      "id": "random_top80_train_k2_003",
+      "name": "sig_003",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(zscore(ts_rank(volume, 90)))",
+      "train_sharpe_2021_23": 2.0268
+    },
+    {
+      "id": "random_top80_train_k2_004",
+      "name": "sig_004",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(delta(log(volume), 10))",
+      "train_sharpe_2021_23": 1.9993
+    },
+    {
+      "id": "random_top80_train_k2_005",
+      "name": "sig_005",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-(ts_corr(ts_min(zscore(ts_std(returns, 15)), 5), rank(ts_corr(low, returns, 20)), 40))",
+      "train_sharpe_2021_23": 1.9741
+    },
+    {
+      "id": "random_top80_train_k2_006",
+      "name": "sig_006",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(sector_demean((zscore(ts_rank(volume / (adv20 + 1e-6), 8)) - zscore(ts_corr(volume / (adv20 + 1e-6), (close - vwap) / (vwap + 1e-6), 60)))) + demean((demean(rank((high - low) / (close + 1e-6))) + zscore(rank(volume / (adv20 + 1e-6))))))",
+      "train_sharpe_2021_23": 1.8836
+    },
+    {
+      "id": "random_top80_train_k2_007",
+      "name": "sig_007",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(delta(log(volume), 120))",
+      "train_sharpe_2021_23": 1.7562
+    },
+    {
+      "id": "random_top80_train_k2_008",
+      "name": "sig_008",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-(sector_demean((demean(delay(ts_corr(high, returns, 20), 3)) - rank(demean((high - low) / (close + 1e-6))))))",
+      "train_sharpe_2021_23": 1.7419
+    },
+    {
+      "id": "random_top80_train_k2_009",
+      "name": "sig_009",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "zscore(sector_demean((high - low) / (close + 1e-6)))",
+      "train_sharpe_2021_23": 1.7367
+    },
+    {
+      "id": "random_top80_train_k2_010",
+      "name": "sig_010",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_corr(demean(delta(close, 10) / (delay(close, 10) + 1e-6)), demean(returns), 60)",
+      "train_sharpe_2021_23": 1.7319
+    },
+    {
+      "id": "random_top80_train_k2_011",
+      "name": "sig_011",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((rank((sector_demean((close - low) / (high - low + 1e-6)) - sector_demean(rank(ts_std(returns, 5))))) - zscore(ts_rank(sector_demean(ts_std(returns, 200)), 3))))",
+      "train_sharpe_2021_23": 1.7102
+    },
+    {
+      "id": "random_top80_train_k2_012",
+      "name": "sig_012",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((demean(sector_demean((close - low) / (high - low + 1e-6))) - sector_demean(demean(delta(log(volume), 3)))))",
+      "train_sharpe_2021_23": 1.7101
+    },
+    {
+      "id": "random_top80_train_k2_013",
+      "name": "sig_013",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_std(zscore(volume / (adv20 + 1e-6)), 5)",
+      "train_sharpe_2021_23": 1.6055
+    },
+    {
+      "id": "random_top80_train_k2_014",
+      "name": "sig_014",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank((high - low) / (close + 1e-6), 3)",
+      "train_sharpe_2021_23": 1.5993
+    },
+    {
+      "id": "random_top80_train_k2_015",
+      "name": "sig_015",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank(sector_demean((high - low) / (close + 1e-6)), 3)",
+      "train_sharpe_2021_23": 1.5352
+    },
+    {
+      "id": "random_top80_train_k2_016",
+      "name": "sig_016",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank(sector_demean((sector_demean(volume / (adv20 + 1e-6)) + rank(delta(log(volume), 8)))), 8)",
+      "train_sharpe_2021_23": 1.5302
+    },
+    {
+      "id": "random_top80_train_k2_017",
+      "name": "sig_017",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((sector_demean(delay(ts_mean(volume / (adv20 + 1e-6), 40), 20)) - demean(sector_demean(volume / (adv20 + 1e-6)))))",
+      "train_sharpe_2021_23": 1.5162
+    },
+    {
+      "id": "random_top80_train_k2_018",
+      "name": "sig_018",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(ts_std(returns, 3))",
+      "train_sharpe_2021_23": 1.5057
+    },
+    {
+      "id": "random_top80_train_k2_019",
+      "name": "sig_019",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(rank(volume / (adv20 + 1e-6)))",
+      "train_sharpe_2021_23": 1.4968
+    },
+    {
+      "id": "random_top80_train_k2_020",
+      "name": "sig_020",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((sector_demean(ts_corr(delta(close, 60) / (delay(close, 60) + 1e-6), zscore(delta(close, 5) / (delay(close, 5) + 1e-6)), 10)) - zscore(sector_demean(zscore(delta(log(volume), 15))))))",
+      "train_sharpe_2021_23": 1.4804
+    },
+    {
+      "id": "random_top80_train_k2_021",
+      "name": "sig_021",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank(volume / (adv20 + 1e-6), 60)",
+      "train_sharpe_2021_23": 1.4735
+    },
+    {
+      "id": "random_top80_train_k2_022",
+      "name": "sig_022",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(sector_demean(ts_min(sector_demean(delta(close, 8) / (delay(close, 8) + 1e-6)), 3)) + rank(ts_rank(volume / (adv20 + 1e-6), 40)))",
+      "train_sharpe_2021_23": 1.4709
+    },
+    {
+      "id": "random_top80_train_k2_023",
+      "name": "sig_023",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((sector_demean((close - open) / (open + 1e-6)) - rank(zscore(rank((high - low) / (close + 1e-6))))))",
+      "train_sharpe_2021_23": 1.4649
+    },
+    {
+      "id": "random_top80_train_k2_024",
+      "name": "sig_024",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(zscore((high - low) / (close + 1e-6)) * rank(ts_rank(close, 3)))",
+      "train_sharpe_2021_23": 1.4206
+    },
+    {
+      "id": "random_top80_train_k2_025",
+      "name": "sig_025",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(ts_rank(ts_std(returns, 120), 30))",
+      "train_sharpe_2021_23": 1.3984
+    },
+    {
+      "id": "random_top80_train_k2_026",
+      "name": "sig_026",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank((zscore(sector_demean(ts_corr(returns, close, 40))) + zscore(zscore(ts_corr(close, adv20, 40)))), 3)",
+      "train_sharpe_2021_23": 1.3847
+    },
+    {
+      "id": "random_top80_train_k2_027",
+      "name": "sig_027",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank((high - low) / (close + 1e-6), 15)",
+      "train_sharpe_2021_23": 1.3651
+    },
+    {
+      "id": "random_top80_train_k2_028",
+      "name": "sig_028",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-(ts_min(demean(ts_rank(returns, 8)), 5))",
+      "train_sharpe_2021_23": 1.3646
+    },
+    {
+      "id": "random_top80_train_k2_029",
+      "name": "sig_029",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "decay_linear((rank(rank(ts_argmax(volume, 10))) - demean((sector_demean(ts_std(returns, 8)) - sector_demean(ts_argmin(vwap, 30))))), 2)",
+      "train_sharpe_2021_23": 1.3589
+    },
+    {
+      "id": "random_top80_train_k2_030",
+      "name": "sig_030",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank((high - low) / (close + 1e-6), 20)",
+      "train_sharpe_2021_23": 1.3494
+    },
+    {
+      "id": "random_top80_train_k2_031",
+      "name": "sig_031",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(volume / (adv20 + 1e-6))",
+      "train_sharpe_2021_23": 1.3492
+    },
+    {
+      "id": "random_top80_train_k2_032",
+      "name": "sig_032",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_std(demean(ts_std(returns, 200)), 10)",
+      "train_sharpe_2021_23": 1.3413
+    },
+    {
+      "id": "random_top80_train_k2_033",
+      "name": "sig_033",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_max(volume / (adv20 + 1e-6), 5)",
+      "train_sharpe_2021_23": 1.3351
+    },
+    {
+      "id": "random_top80_train_k2_034",
+      "name": "sig_034",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "demean(rank(volume / (adv20 + 1e-6)))",
+      "train_sharpe_2021_23": 1.3281
+    },
+    {
+      "id": "random_top80_train_k2_035",
+      "name": "sig_035",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((rank(returns) - zscore(demean(ts_rank(volume, 10)))))",
+      "train_sharpe_2021_23": 1.2956
+    },
+    {
+      "id": "random_top80_train_k2_036",
+      "name": "sig_036",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(zscore(ts_argmax(volume, 8)) - rank(zscore((close - low) / (high - low + 1e-6))))",
+      "train_sharpe_2021_23": 1.277
+    },
+    {
+      "id": "random_top80_train_k2_037",
+      "name": "sig_037",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "sector_demean(ts_rank(volume, 3))",
+      "train_sharpe_2021_23": 1.2723
+    },
+    {
+      "id": "random_top80_train_k2_038",
+      "name": "sig_038",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_mean(delta(log(volume), 15), 2)",
+      "train_sharpe_2021_23": 1.2515
+    },
+    {
+      "id": "random_top80_train_k2_039",
+      "name": "sig_039",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(zscore(ts_mean((close - vwap) / (vwap + 1e-6), 40)) * demean(ts_std((close - open) / (open + 1e-6), 3)))",
+      "train_sharpe_2021_23": 1.2445
+    },
+    {
+      "id": "random_top80_train_k2_040",
+      "name": "sig_040",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(rank(sector_demean((demean(rank(volume / (adv20 + 1e-6))) - demean(ts_argmin(open, 200))))) * sector_demean(zscore(delta(log(volume), 5))))",
+      "train_sharpe_2021_23": 1.2216
+    },
+    {
+      "id": "random_top80_train_k2_041",
+      "name": "sig_041",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "delta(log(volume), 5)",
+      "train_sharpe_2021_23": 1.2169
+    },
+    {
+      "id": "random_top80_train_k2_042",
+      "name": "sig_042",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "rank(zscore(delta(log(volume), 8)))",
+      "train_sharpe_2021_23": 1.2151
+    },
+    {
+      "id": "random_top80_train_k2_043",
+      "name": "sig_043",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_std(sector_demean(ts_std(returns, 3)), 3)",
+      "train_sharpe_2021_23": 1.2049
+    },
+    {
+      "id": "random_top80_train_k2_044",
+      "name": "sig_044",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_mean(zscore(ts_corr(rank((close - low) / (high - low + 1e-6)), demean((close - low) / (high - low + 1e-6)), 10)), 15)",
+      "train_sharpe_2021_23": 1.2029
+    },
+    {
+      "id": "random_top80_train_k2_045",
+      "name": "sig_045",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "rank(zscore(delta(log(volume), 90)))",
+      "train_sharpe_2021_23": 1.2026
+    },
+    {
+      "id": "random_top80_train_k2_046",
+      "name": "sig_046",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "decay_linear(rank(volume / (adv20 + 1e-6)), 5)",
+      "train_sharpe_2021_23": 1.2024
+    },
+    {
+      "id": "random_top80_train_k2_047",
+      "name": "sig_047",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank(demean(ts_corr(ts_rank(returns, 5), ts_std(returns, 5), 60)), 8)",
+      "train_sharpe_2021_23": 1.2001
+    },
+    {
+      "id": "random_top80_train_k2_048",
+      "name": "sig_048",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "delta(log(volume), 10)",
+      "train_sharpe_2021_23": 1.1915
+    },
+    {
+      "id": "random_top80_train_k2_049",
+      "name": "sig_049",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_std(demean((close - open) / (open + 1e-6)), 20)",
+      "train_sharpe_2021_23": 1.1889
+    },
+    {
+      "id": "random_top80_train_k2_050",
+      "name": "sig_050",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "decay_linear((rank(rank(zscore(ts_corr(vwap, high, 5)))) + rank((zscore(ts_argmax(returns, 5)) * demean(demean(ts_argmin(vwap, 120)))))), 60)",
+      "train_sharpe_2021_23": 1.1862
+    },
+    {
+      "id": "random_top80_train_k2_051",
+      "name": "sig_051",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(sector_demean(rank(delta(log(volume), 15))) * rank(ts_corr((high - low) / (close + 1e-6), sector_demean((close - vwap) / (vwap + 1e-6)), 10)))",
+      "train_sharpe_2021_23": 1.1841
+    },
+    {
+      "id": "random_top80_train_k2_052",
+      "name": "sig_052",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "delay((high - low) / (close + 1e-6), 8)",
+      "train_sharpe_2021_23": 1.1836
+    },
+    {
+      "id": "random_top80_train_k2_053",
+      "name": "sig_053",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((zscore((demean(ts_corr(adv20, open, 20)) - rank(demean((high - low) / (close + 1e-6))))) - sector_demean(rank(ts_std(returns, 120)))))",
+      "train_sharpe_2021_23": 1.1799
+    },
+    {
+      "id": "random_top80_train_k2_054",
+      "name": "sig_054",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_max(volume / (adv20 + 1e-6), 8)",
+      "train_sharpe_2021_23": 1.1794
+    },
+    {
+      "id": "random_top80_train_k2_055",
+      "name": "sig_055",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(zscore(demean((high - low) / (close + 1e-6))) + sector_demean((demean((close - vwap) / (vwap + 1e-6)) + zscore(sector_demean(ts_std(returns, 200))))))",
+      "train_sharpe_2021_23": 1.1607
+    },
+    {
+      "id": "random_top80_train_k2_056",
+      "name": "sig_056",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(zscore(ts_rank(volume, 90)) + sector_demean(ts_corr(sector_demean((close - open) / (open + 1e-6)), ts_argmax(vwap, 10), 60)))",
+      "train_sharpe_2021_23": 1.1477
+    },
+    {
+      "id": "random_top80_train_k2_057",
+      "name": "sig_057",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "demean(delta(log(volume), 40))",
+      "train_sharpe_2021_23": 1.1386
+    },
+    {
+      "id": "random_top80_train_k2_058",
+      "name": "sig_058",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_min(delta(ts_argmax(open, 3), 30), 8)",
+      "train_sharpe_2021_23": 1.1383
+    },
+    {
+      "id": "random_top80_train_k2_059",
+      "name": "sig_059",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_min(volume / (adv20 + 1e-6), 15)",
+      "train_sharpe_2021_23": 1.1283
+    },
+    {
+      "id": "random_top80_train_k2_060",
+      "name": "sig_060",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-(ts_corr(rank((high - low) / (close + 1e-6)), sector_demean(zscore(ts_corr(high, volume, 20))), 40))",
+      "train_sharpe_2021_23": 1.1248
+    },
+    {
+      "id": "random_top80_train_k2_061",
+      "name": "sig_061",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(rank(ts_mean(rank(volume / (adv20 + 1e-6)), 30)) + rank(ts_corr((close - low) / (high - low + 1e-6), sector_demean((close - open) / (open + 1e-6)), 60)))",
+      "train_sharpe_2021_23": 1.1216
+    },
+    {
+      "id": "random_top80_train_k2_062",
+      "name": "sig_062",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_corr(zscore((close - low) / (high - low + 1e-6)), sector_demean(zscore(ts_corr(returns, volume, 20))), 40)",
+      "train_sharpe_2021_23": 1.1115
+    },
+    {
+      "id": "random_top80_train_k2_063",
+      "name": "sig_063",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-(rank(rank(ts_rank(close, 3))))",
+      "train_sharpe_2021_23": 1.105
+    },
+    {
+      "id": "random_top80_train_k2_064",
+      "name": "sig_064",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_std(zscore((close - vwap) / (vwap + 1e-6)), 40)",
+      "train_sharpe_2021_23": 1.105
+    },
+    {
+      "id": "random_top80_train_k2_065",
+      "name": "sig_065",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "delta(volume / (adv20 + 1e-6), 40)",
+      "train_sharpe_2021_23": 1.0947
+    },
+    {
+      "id": "random_top80_train_k2_066",
+      "name": "sig_066",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "demean(ts_rank(volume, 200))",
+      "train_sharpe_2021_23": 1.0902
+    },
+    {
+      "id": "random_top80_train_k2_067",
+      "name": "sig_067",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "delta(log(volume), 15)",
+      "train_sharpe_2021_23": 1.0888
+    },
+    {
+      "id": "random_top80_train_k2_068",
+      "name": "sig_068",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_corr((zscore(sector_demean(returns)) - rank(delta(zscore(ts_rank(adv20, 10)), 15))), (zscore((close - low) / (high - low + 1e-6)) - rank(decay_linear(ts_std(returns, 90), 30))), 40)",
+      "train_sharpe_2021_23": 1.0888
+    },
+    {
+      "id": "random_top80_train_k2_069",
+      "name": "sig_069",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((rank(ts_rank((zscore((close - open) / (open + 1e-6)) + demean(rank(delta(log(volume), 40)))), 10)) - rank((zscore(demean(ts_std(returns, 30))) - sector_demean(zscore(zscore(ts_std(returns, 10))))))))",
+      "train_sharpe_2021_23": 1.0826
+    },
+    {
+      "id": "random_top80_train_k2_070",
+      "name": "sig_070",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(zscore(volume / (adv20 + 1e-6)) * rank(ts_argmin(adv20, 30)))",
+      "train_sharpe_2021_23": 1.0823
+    },
+    {
+      "id": "random_top80_train_k2_071",
+      "name": "sig_071",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "delay(volume / (adv20 + 1e-6), 2)",
+      "train_sharpe_2021_23": 1.0809
+    },
+    {
+      "id": "random_top80_train_k2_072",
+      "name": "sig_072",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_mean(zscore(ts_corr(returns, vwap, 5)), 30)",
+      "train_sharpe_2021_23": 1.0761
+    },
+    {
+      "id": "random_top80_train_k2_073",
+      "name": "sig_073",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(rank((close - low) / (high - low + 1e-6)) * demean(demean(delta(log(volume), 8))))",
+      "train_sharpe_2021_23": 1.0617
+    },
+    {
+      "id": "random_top80_train_k2_074",
+      "name": "sig_074",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_min(ts_mean(zscore(volume / (adv20 + 1e-6)), 10), 3)",
+      "train_sharpe_2021_23": 1.0603
+    },
+    {
+      "id": "random_top80_train_k2_075",
+      "name": "sig_075",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_mean(ts_corr(high, close, 5), 30)",
+      "train_sharpe_2021_23": 1.0602
+    },
+    {
+      "id": "random_top80_train_k2_076",
+      "name": "sig_076",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_rank(zscore(delta(log(volume), 15)), 30)",
+      "train_sharpe_2021_23": 1.0479
+    },
+    {
+      "id": "random_top80_train_k2_077",
+      "name": "sig_077",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_std(delta(log(volume), 60), 3)",
+      "train_sharpe_2021_23": 1.0363
+    },
+    {
+      "id": "random_top80_train_k2_078",
+      "name": "sig_078",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "(zscore(ts_std(returns, 15)) + sector_demean(ts_corr((close - low) / (high - low + 1e-6), demean(delta(log(volume), 40)), 20)))",
+      "train_sharpe_2021_23": 1.0288
+    },
+    {
+      "id": "random_top80_train_k2_079",
+      "name": "sig_079",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "ts_std(returns, 20)",
+      "train_sharpe_2021_23": 1.0251
+    },
+    {
+      "id": "random_top80_train_k2_080",
+      "name": "sig_080",
+      "family": "random_top80_train",
+      "hypothesis": "",
+      "expression": "-((rank((close - vwap) / (vwap + 1e-6)) - rank(zscore(ts_corr(close, vwap, 5)))))",
+      "train_sharpe_2021_23": 1.0215
+    }
+  ]
+}

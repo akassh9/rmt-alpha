@@ -1,0 +1,11 @@
+{"kind": "state", "step": 5, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/weights/pilot2_s2-s005"}
+{"kind": "sampler", "step": 5, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/sampler_weights/pilot2_s2-s005-sampler"}
+{"kind": "state", "step": 10, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/weights/pilot2_s2-s010"}
+{"kind": "sampler", "step": 10, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/sampler_weights/pilot2_s2-s010-sampler"}
+{"kind": "state", "step": 15, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/weights/pilot2_s2-s015"}
+{"kind": "sampler", "step": 15, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/sampler_weights/pilot2_s2-s015-sampler"}
+{"kind": "state", "step": 20, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/weights/pilot2_s2-s020"}
+{"kind": "sampler", "step": 20, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/sampler_weights/pilot2_s2-s020-sampler"}
+{"kind": "state", "step": 25, "path": "tinker://53b1638d-be51-5663-945e-1b5f696a2f25:train:0/weights/pilot2_s2-s025"}
+{"kind": "sampler", "step": 25, "path": "tinker://294da67c-3e92-53a9-a97a-fdef386b4df9:train:0/sampler_weights/pilot2_s2-s025-sampler"}
+{"kind": "sampler", "step": 30, "path": "tinker://294da67c-3e92-53a9-a97a-fdef386b4df9:train:0/sampler_weights/pilot2_s2-s030-sampler"}

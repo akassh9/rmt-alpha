@@ -1,0 +1,727 @@
+{
+  "pool": "inkling2_mini_rl_pilot2_s3_s030_completion_r2",
+  "family": "inkling2_mini",
+  "role": "instruct",
+  "mode": "completion",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "backend": "tinker",
+  "tinker_model_id": "tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/sampler_weights/pilot2_s3-s030-sampler",
+  "thinking_effort": null,
+  "max_tokens": 72,
+  "seed": 202,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 207,
+  "syntax_valid_total": 207,
+  "syntax_valid_rate": 1.0,
+  "fewshot_copies": 0,
+  "duplicates": 107,
+  "truncated": 0,
+  "samples_with_thinking": 0,
+  "mean_generated_tokens": 48.6,
+  "elapsed_sec": 58.6,
+  "top_fail_reasons": [],
+  "fail_samples": [],
+  "accepted": [
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_001",
+      "name": "sig_001",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_002",
+      "name": "sig_002",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 15) / (delay(adv20, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_003",
+      "name": "sig_003",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) - 0.25 * zscore(delta(volume, 60) / (delay(volume, 60) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_004",
+      "name": "sig_004",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * zscore(delta(volume, 12) / (delay(volume, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_005",
+      "name": "sig_005",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) - 0.25 * demean(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_006",
+      "name": "sig_006",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * zscore(delta(volume, 10) / (delay(volume, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_007",
+      "name": "sig_007",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 10) + 1e-6)) - 0.25 * zscore(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_008",
+      "name": "sig_008",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 40) / (delay(adv20, 40) + 1e-6)) - 0.25 * rank(delta(returns, 12))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_009",
+      "name": "sig_009",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_010",
+      "name": "sig_010",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * demean(log(volume + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_011",
+      "name": "sig_011",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(volume, 12) / (delay(volume, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_012",
+      "name": "sig_012",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(returns, 15)) - 0.25 * zscore(delta(volume, 30) / (adv20 + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_013",
+      "name": "sig_013",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_014",
+      "name": "sig_014",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 15) + 1e-6)) - 0.25 * zscore(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_015",
+      "name": "sig_015",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(returns, 30)) - 0.5 * zscore(delta(volume, 10) / (adv20 + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_016",
+      "name": "sig_016",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) - 0.25 * zscore(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_017",
+      "name": "sig_017",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(returns, 30) * 2) + zscore(adv20 / (delay(adv20, 15) + 1e-6) - 1)"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_018",
+      "name": "sig_018",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 10) / (delay(adv20, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_019",
+      "name": "sig_019",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 30) / (delay(adv20, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_020",
+      "name": "sig_020",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * zscore(delta(returns, 10))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_021",
+      "name": "sig_021",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(returns, 10))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_022",
+      "name": "sig_022",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + zscore(delta(returns, 8))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_023",
+      "name": "sig_023",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 40) + 1e-6)) - 0.25 * demean(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_024",
+      "name": "sig_024",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 10) / (delay(adv20, 10) + 1e-6)) - 0.5 * zscore(delta(volume, 40) / (delay(volume, 40) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_025",
+      "name": "sig_025",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 40) / (delay(adv20, 40) + 1e-6)) + zscore(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_026",
+      "name": "sig_026",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 40) / (delay(adv20, 40) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_027",
+      "name": "sig_027",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 40) / (delay(adv20, 40) + 1e-6)) - 0.25 * zscore(delta(volume, 12) / (delay(volume, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_028",
+      "name": "sig_028",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * rank(delta(volume, 10) / (delay(volume, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_029",
+      "name": "sig_029",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) - 0.25 * zscore(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_030",
+      "name": "sig_030",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_031",
+      "name": "sig_031",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 12) / (delay(adv20, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_032",
+      "name": "sig_032",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * zscore(delta(returns, 15))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_033",
+      "name": "sig_033",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * demean(returns)"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_034",
+      "name": "sig_034",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 12) / (delay(adv20, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_035",
+      "name": "sig_035",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 10) / (delay(adv20, 10) + 1e-6)) - 0.5 * zscore(delta(close, 8) / (delay(close, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_036",
+      "name": "sig_036",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 10) / (delay(adv20, 10) + 1e-6)) + 0.25 * zscore(delta(returns, 30))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_037",
+      "name": "sig_037",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 40) / (delay(adv20, 40) + 1e-6)) - 0.25 * zscore(delta(returns, 8))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_038",
+      "name": "sig_038",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 15) + 1e-6)) + 0.25 * zscore(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_039",
+      "name": "sig_039",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) + zscore(delta(returns, 10))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_040",
+      "name": "sig_040",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * zscore(delta(volume, 10) / (delay(volume, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_041",
+      "name": "sig_041",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(close, 7) / (delay(close, 7) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_042",
+      "name": "sig_042",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * zscore(delta(returns, 12))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_043",
+      "name": "sig_043",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 10) / (delay(adv20, 10) + 1e-6)) - 0.5 * demean(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_044",
+      "name": "sig_044",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 12) / (delay(adv20, 12) + 1e-6)) - 0.25 * zscore(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_045",
+      "name": "sig_045",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) + 0.25 * zscore(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_046",
+      "name": "sig_046",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 10) / (delay(adv20, 10) + 1e-6)) + 0.5 * demean(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_047",
+      "name": "sig_047",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 40) / (delay(adv20, 40) + 1e-6)) + 0.25 * zscore(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_048",
+      "name": "sig_048",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * zscore(delta(returns, 10))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_049",
+      "name": "sig_049",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + zscore(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_050",
+      "name": "sig_050",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) + 0.5 * demean(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_051",
+      "name": "sig_051",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) - 0.25 * demean(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_052",
+      "name": "sig_052",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 12) / (delay(adv20, 12) + 1e-6)) - 0.25 * rank(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_053",
+      "name": "sig_053",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(volume, 10) / (delay(volume, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_054",
+      "name": "sig_054",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 12) / (delay(adv20, 12) + 1e-6)) + 0.25 * demean(delta(close, 40) / (delay(close, 40) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_055",
+      "name": "sig_055",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 12) / (delay(adv20, 12) + 1e-6)) + 0.5 * zscore(delta(returns, 30))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_056",
+      "name": "sig_056",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(returns)"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_057",
+      "name": "sig_057",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * rank(delta(returns, 10))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_058",
+      "name": "sig_058",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.5 * zscore(delta(volume, 12) / (delay(volume, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_059",
+      "name": "sig_059",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_060",
+      "name": "sig_060",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 12) / (delay(adv20, 12) + 1e-6)) + zscore(delta(volume, 30) / (delay(volume, 30) + 1e-6)) / 2"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_061",
+      "name": "sig_061",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * zscore(delta(close, 15) / (delay(close, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_062",
+      "name": "sig_062",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * demean(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_063",
+      "name": "sig_063",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * zscore(delta(volume, 40) / (delay(volume, 40) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_064",
+      "name": "sig_064",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) + 0.25 * rank(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_065",
+      "name": "sig_065",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * demean(delta(returns, 12))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_066",
+      "name": "sig_066",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * zscore(delta(returns, 12))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_067",
+      "name": "sig_067",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(close, 12) / (delay(close, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_068",
+      "name": "sig_068",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * demean(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_069",
+      "name": "sig_069",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 12) / (delay(adv20, 12) + 1e-6)) - 0.25 * zscore(delta(volume, 9) / (delay(volume, 9) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_070",
+      "name": "sig_070",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(returns, 30) / (delay(returns, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_071",
+      "name": "sig_071",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 12) + 1e-6)) - 0.25 * zscore(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_072",
+      "name": "sig_072",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(returns, 8))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_073",
+      "name": "sig_073",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 10) + 1e-6)) - 0.25 * zscore(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_074",
+      "name": "sig_074",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 10) / (delay(adv20, 10) + 1e-6)) - 0.25 * zscore(delta(close, 30) / (delay(close, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_075",
+      "name": "sig_075",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) + 0.5 * zscore(delta(returns, 8))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_076",
+      "name": "sig_076",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 10) / (delay(adv20, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_077",
+      "name": "sig_077",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 12) / (delay(adv20, 12) + 1e-6)) - 0.3 * zscore(delta(returns, 8))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_078",
+      "name": "sig_078",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 10) / (delay(adv20, 10) + 1e-6)) - 0.25 * rank(delta(close, 30) / (delay(close, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_079",
+      "name": "sig_079",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * rank(delta(volume, 12) / (delay(volume, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_080",
+      "name": "sig_080",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) + 0.25 * zscore(delta(volume, 40) / (delay(volume, 40) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_081",
+      "name": "sig_081",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * scale(delta(adv20, 40) / (delay(adv20, 40) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_082",
+      "name": "sig_082",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.5 * zscore(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_083",
+      "name": "sig_083",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * demean(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_084",
+      "name": "sig_084",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * demean(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_085",
+      "name": "sig_085",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * zscore(delta(returns, 8))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_086",
+      "name": "sig_086",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * zscore(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_087",
+      "name": "sig_087",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 40) + 1e-6)) - 0.25 * demean(delta(volume, 12) / (delay(volume, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_088",
+      "name": "sig_088",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) + 0.5 * zscore(delta(volume, 8) / (delay(volume, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_089",
+      "name": "sig_089",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 12) / (delay(adv20, 12) + 1e-6)) - 0.25 * zscore(delta(returns, 8))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_090",
+      "name": "sig_090",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.5 * zscore(delta(close, 12) / (delay(close, 12) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_091",
+      "name": "sig_091",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(returns, 10) * 10)"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_092",
+      "name": "sig_092",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 30) + 1e-6)) - 0.5 * zscore(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_093",
+      "name": "sig_093",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(adv20 / (delay(adv20, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_094",
+      "name": "sig_094",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * demean(delta(volume, 10) / (delay(volume, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_095",
+      "name": "sig_095",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.5 * zscore(delta(returns, 15))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_096",
+      "name": "sig_096",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(close, 8) / (delay(close, 8) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_097",
+      "name": "sig_097",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) + 0.5 * zscore(delta(volume, 30) / (delay(volume, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_098",
+      "name": "sig_098",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) - 0.25 * zscore(delta(volume, 60) / (delay(volume, 60) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_099",
+      "name": "sig_099",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 30) / (delay(adv20, 30) + 1e-6)) + 0.25 * zscore(delta(volume, 15) / (delay(volume, 15) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_rl_pilot2_s3_s030_completion_r2_100",
+      "name": "sig_100",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(adv20, 15) / (delay(adv20, 15) + 1e-6)) - 0.3 * zscore(delta(volume, 40) / (delay(volume, 40) + 1e-6))"
+    }
+  ]
+}

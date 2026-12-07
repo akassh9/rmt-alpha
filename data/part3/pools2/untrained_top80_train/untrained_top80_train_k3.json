@@ -1,0 +1,649 @@
+{
+  "pool": "untrained_top80_train_k3",
+  "family": "untrained_top80_train",
+  "mode": "completion",
+  "total_trials": 1920,
+  "n_valid_distinct": 1204,
+  "accepted": [
+    {
+      "id": "untrained_top80_train_k3_001",
+      "name": "sig_001",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "rank(ts_corr(close, volume, 10) * sign(delta(close, 2)))",
+      "train_sharpe_2021_23": 1.9042
+    },
+    {
+      "id": "untrained_top80_train_k3_002",
+      "name": "sig_002",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.7 * rank(ts_mean(volume, 5) / (ts_mean(volume, 20) + 1e-6)) + 0.3 * rank(delta(vwap / close, 10))",
+      "train_sharpe_2021_23": 1.7529
+    },
+    {
+      "id": "untrained_top80_train_k3_003",
+      "name": "sig_003",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "5 * zscore(ts_corr(close, vwap, 10)) + zscore(delta(volume, 3) / (delay(volume, 3) + 1e-6))",
+      "train_sharpe_2021_23": 1.641
+    },
+    {
+      "id": "untrained_top80_train_k3_004",
+      "name": "sig_004",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(-delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.4 * zscore(log(volume * close / (adv20 + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 1.6182
+    },
+    {
+      "id": "untrained_top80_train_k3_005",
+      "name": "sig_005",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "2 * ts_corr(delta(close, 1), delta(close, 2), 5) - 1",
+      "train_sharpe_2021_23": 1.5794
+    },
+    {
+      "id": "untrained_top80_train_k3_006",
+      "name": "sig_006",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(-delta(close, 1)/(delay(close,1)+1e-6)) + 0.4 * zscore(log(volume / (delay(volume, 5) + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 1.4689
+    },
+    {
+      "id": "untrained_top80_train_k3_007",
+      "name": "sig_007",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(volume, 10) / (delay(volume, 10) + 1e-6)) + 0.5 * zscore(abs(returns))",
+      "train_sharpe_2021_23": 1.4254
+    },
+    {
+      "id": "untrained_top80_train_k3_008",
+      "name": "sig_008",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "1 + ts_corr(close, vwap, 10)",
+      "train_sharpe_2021_23": 1.4207
+    },
+    {
+      "id": "untrained_top80_train_k3_009",
+      "name": "sig_009",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(vwap / (close + 1e-6)) + 0.5 * rank(volume / (adv20 + 1e-6))",
+      "train_sharpe_2021_23": 1.3621
+    },
+    {
+      "id": "untrained_top80_train_k3_010",
+      "name": "sig_010",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.7 * rank(delta(volume, 5) / (delay(volume, 5) + 1e-6)) - 0.3 * rank((close - open) / (high - low + 1e-6))",
+      "train_sharpe_2021_23": 1.3171
+    },
+    {
+      "id": "untrained_top80_train_k3_011",
+      "name": "sig_011",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delay(volume, 1) / (adv20 + 1e-6)) + 0.5 * rank(vwap / (close + 1e-6))",
+      "train_sharpe_2021_23": 1.3079
+    },
+    {
+      "id": "untrained_top80_train_k3_012",
+      "name": "sig_012",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_std(delta(close, 1), 20)) + 0.5 * rank(log(volume / (adv20 + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 1.2349
+    },
+    {
+      "id": "untrained_top80_train_k3_013",
+      "name": "sig_013",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap - close, 1)) + 0.5 * rank(delta(volume, 5) / (delay(volume, 5) + 1e-6))",
+      "train_sharpe_2021_23": 1.2218
+    },
+    {
+      "id": "untrained_top80_train_k3_014",
+      "name": "sig_014",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap / close, 5)) + 0.5 * rank(ts_std(delta(close, 5) / (delay(close, 5) + 1e-6), 10))",
+      "train_sharpe_2021_23": 1.2038
+    },
+    {
+      "id": "untrained_top80_train_k3_015",
+      "name": "sig_015",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(rank(delta(vwap, 10))) + 0.5 * demean(delta(volume, 5))",
+      "train_sharpe_2021_23": 1.1715
+    },
+    {
+      "id": "untrained_top80_train_k3_016",
+      "name": "sig_016",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "2 * zscore(vwap - close) + rank(volume)",
+      "train_sharpe_2021_23": 1.1622
+    },
+    {
+      "id": "untrained_top80_train_k3_017",
+      "name": "sig_017",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(zscore(log(volume * close / (adv20 + 1e-6) + 1e-6))) + 0.5 * -rank((close - open) / (high - low + 1e-6))",
+      "train_sharpe_2021_23": 1.1554
+    },
+    {
+      "id": "untrained_top80_train_k3_018",
+      "name": "sig_018",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * zscore(log(volume / (adv20 + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 1.1537
+    },
+    {
+      "id": "untrained_top80_train_k3_019",
+      "name": "sig_019",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * zscore(ts_std(returns, 20)) + 0.4 * zscore(ts_corr(returns, vwap, 60))",
+      "train_sharpe_2021_23": 1.1031
+    },
+    {
+      "id": "untrained_top80_train_k3_020",
+      "name": "sig_020",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(close / delay(close, 10) - 1) + 0.5 * rank((high - low) / (close + 1e-6))",
+      "train_sharpe_2021_23": 1.095
+    },
+    {
+      "id": "untrained_top80_train_k3_021",
+      "name": "sig_021",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(-delta(close / (delay(close,1) + 1e-6), 5)) + 0.5 * rank(log(volume + 1) - ts_mean(log(volume + 1), 20))",
+      "train_sharpe_2021_23": 1.0921
+    },
+    {
+      "id": "untrained_top80_train_k3_022",
+      "name": "sig_022",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * zscore(ts_std(delta(log(close), 1), 20)) + 0.4 * -rank(delta(close, 60) / (delay(close, 60) + 1e-6))",
+      "train_sharpe_2021_23": 1.0904
+    },
+    {
+      "id": "untrained_top80_train_k3_023",
+      "name": "sig_023",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "(close + 1e-6)**(-0.5)",
+      "train_sharpe_2021_23": 1.0892
+    },
+    {
+      "id": "untrained_top80_train_k3_024",
+      "name": "sig_024",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * zscore(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 20))",
+      "train_sharpe_2021_23": 1.083
+    },
+    {
+      "id": "untrained_top80_train_k3_025",
+      "name": "sig_025",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * ts_std(delta(close, 1), 10) * ts_mean(delta(volume, 1), 10)",
+      "train_sharpe_2021_23": 1.0608
+    },
+    {
+      "id": "untrained_top80_train_k3_026",
+      "name": "sig_026",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(close / delay(close, 10) - 1, 5)) + 0.5 * zscore(ts_std(close / delay(close, 1) - 1, 10))",
+      "train_sharpe_2021_23": 1.0544
+    },
+    {
+      "id": "untrained_top80_train_k3_027",
+      "name": "sig_027",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * -rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.4 * rank(ts_rank(volume, 10))",
+      "train_sharpe_2021_23": 1.0516
+    },
+    {
+      "id": "untrained_top80_train_k3_028",
+      "name": "sig_028",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * zscore(ts_std(returns, 20)) + 0.4 * zscore(log(volume))",
+      "train_sharpe_2021_23": 1.0471
+    },
+    {
+      "id": "untrained_top80_train_k3_029",
+      "name": "sig_029",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "3 * rank(ts_rank(volume, 20) - 0.5)",
+      "train_sharpe_2021_23": 1.0421
+    },
+    {
+      "id": "untrained_top80_train_k3_030",
+      "name": "sig_030",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(vwap / (close + 1e-6)) + 0.5 * rank(ts_std(delta(close / (delay(close, 1) + 1e-6), 1), 10))",
+      "train_sharpe_2021_23": 1.0389
+    },
+    {
+      "id": "untrained_top80_train_k3_031",
+      "name": "sig_031",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 20)) + 0.5 * zscore(rank(vwap / close - 1.0))",
+      "train_sharpe_2021_23": 1.0356
+    },
+    {
+      "id": "untrained_top80_train_k3_032",
+      "name": "sig_032",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * ts_corr(close, vwap, 20) + 0.4 * rank(volume)",
+      "train_sharpe_2021_23": 1.0321
+    },
+    {
+      "id": "untrained_top80_train_k3_033",
+      "name": "sig_033",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 20))",
+      "train_sharpe_2021_23": 1.0251
+    },
+    {
+      "id": "untrained_top80_train_k3_034",
+      "name": "sig_034",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.4 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.6 * zscore(volume / (adv20 + 1e-6))",
+      "train_sharpe_2021_23": 1.0194
+    },
+    {
+      "id": "untrained_top80_train_k3_035",
+      "name": "sig_035",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "rank(ts_corr(returns, high, 20))",
+      "train_sharpe_2021_23": 1.0154
+    },
+    {
+      "id": "untrained_top80_train_k3_036",
+      "name": "sig_036",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(delta(close, 2)/delay(close, 2), 10)) + 0.5 * rank(ts_std(delta(close, 1)/delay(close, 1), 20))",
+      "train_sharpe_2021_23": 1.0063
+    },
+    {
+      "id": "untrained_top80_train_k3_037",
+      "name": "sig_037",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "1 - ts_rank(delta(returns, 10), 10)",
+      "train_sharpe_2021_23": 1.0056
+    },
+    {
+      "id": "untrained_top80_train_k3_038",
+      "name": "sig_038",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "1/decay_linear(delay(close, 1), 60)",
+      "train_sharpe_2021_23": 1.0012
+    },
+    {
+      "id": "untrained_top80_train_k3_039",
+      "name": "sig_039",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(volume, 1) / (adv20 + 1e-6)) + 0.4 * rank(ts_std(returns, 10))",
+      "train_sharpe_2021_23": 0.9997
+    },
+    {
+      "id": "untrained_top80_train_k3_040",
+      "name": "sig_040",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "98 * zscore(ts_std(delta(close / (delay(close,1) + 1e-6), 1), 20))",
+      "train_sharpe_2021_23": 0.9996
+    },
+    {
+      "id": "untrained_top80_train_k3_041",
+      "name": "sig_041",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * zscore(ts_std(returns, 20)) - 0.4 * rank(delta(close, 10))",
+      "train_sharpe_2021_23": 0.9956
+    },
+    {
+      "id": "untrained_top80_train_k3_042",
+      "name": "sig_042",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(vwap / close - 1) + 0.5 * -rank(ts_std(delta(close, 1), 20))",
+      "train_sharpe_2021_23": 0.9911
+    },
+    {
+      "id": "untrained_top80_train_k3_043",
+      "name": "sig_043",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 20)) + 0.5 * zscore(adv20)",
+      "train_sharpe_2021_23": 0.99
+    },
+    {
+      "id": "untrained_top80_train_k3_044",
+      "name": "sig_044",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "3 * rank(vwap / close - 1) + zscore(delta(volume, 2) / (delay(volume, 2) + 1e-6))",
+      "train_sharpe_2021_23": 0.9749
+    },
+    {
+      "id": "untrained_top80_train_k3_045",
+      "name": "sig_045",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.3 * rank(delay(close, 1) / (delay(close, 6) + 1e-6)) + 0.7 * rank(log(volume * close / (adv20 + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 0.9732
+    },
+    {
+      "id": "untrained_top80_train_k3_046",
+      "name": "sig_046",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.7 * rank(ts_mean(close / (adv20 + 1e-6), 10)) + 0.3 * zscore(ts_std(returns, 20))",
+      "train_sharpe_2021_23": 0.968
+    },
+    {
+      "id": "untrained_top80_train_k3_047",
+      "name": "sig_047",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap, 10) / (delay(vwap, 10) + 1e-6)) + 0.5 * rank(ts_std(returns, 20))",
+      "train_sharpe_2021_23": 0.9602
+    },
+    {
+      "id": "untrained_top80_train_k3_048",
+      "name": "sig_048",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.4 * zscore(log(volume / (adv20 + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 0.9519
+    },
+    {
+      "id": "untrained_top80_train_k3_049",
+      "name": "sig_049",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "2 * (-rank(delta(close, 1) / (delay(close, 1) + 1e-6))) + rank(delta(close, 10) / (delay(close, 10) + 1e-6))",
+      "train_sharpe_2021_23": 0.9214
+    },
+    {
+      "id": "untrained_top80_train_k3_050",
+      "name": "sig_050",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_std(delta(close,1) / (delay(close,1) + 1e-6), 10)) - 0.25 * zscore(volume)",
+      "train_sharpe_2021_23": 0.9128
+    },
+    {
+      "id": "untrained_top80_train_k3_051",
+      "name": "sig_051",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "-rank((close - delay(close, 1)) / (delay(close, 1) + 1e-6))",
+      "train_sharpe_2021_23": 0.9089
+    },
+    {
+      "id": "untrained_top80_train_k3_052",
+      "name": "sig_052",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) - 0.5 * sector_demean(close)",
+      "train_sharpe_2021_23": 0.9083
+    },
+    {
+      "id": "untrained_top80_train_k3_053",
+      "name": "sig_053",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "2 * rank(delta(close, 10)) - 3 * rank(delta(close, 60))",
+      "train_sharpe_2021_23": 0.9055
+    },
+    {
+      "id": "untrained_top80_train_k3_054",
+      "name": "sig_054",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.7 * sector_demean(-scale(delta(close, 1) / (delay(close, 1) + 1e-6)))",
+      "train_sharpe_2021_23": 0.8913
+    },
+    {
+      "id": "untrained_top80_train_k3_055",
+      "name": "sig_055",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delay(close, 1) / close - 1) + 0.4 * rank(delay(vwap, 1) / close - 1)",
+      "train_sharpe_2021_23": 0.8904
+    },
+    {
+      "id": "untrained_top80_train_k3_056",
+      "name": "sig_056",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_std(close, 21) / (close + 1e-6)) + 0.5 * -rank(delta(close, 2) / (delay(close, 2) + 1e-6))",
+      "train_sharpe_2021_23": 0.8875
+    },
+    {
+      "id": "untrained_top80_train_k3_057",
+      "name": "sig_057",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_corr(delta(close, 5), vwap - close, 10)) + 0.5 * rank(demean(log(volume)))",
+      "train_sharpe_2021_23": 0.8808
+    },
+    {
+      "id": "untrained_top80_train_k3_058",
+      "name": "sig_058",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * zscore(log(volume)) + 0.4 * rank(delta(close, 10) / (delay(close, 10) + 1e-6))",
+      "train_sharpe_2021_23": 0.8787
+    },
+    {
+      "id": "untrained_top80_train_k3_059",
+      "name": "sig_059",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_corr(close, vwap, 10)) - 0.4 * rank(ts_rank(volume, 20))",
+      "train_sharpe_2021_23": 0.8782
+    },
+    {
+      "id": "untrained_top80_train_k3_060",
+      "name": "sig_060",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(vwap - close, 10)) + 0.5 * rank(delta(volume, 5) / (adv20 + 1e-6))",
+      "train_sharpe_2021_23": 0.8714
+    },
+    {
+      "id": "untrained_top80_train_k3_061",
+      "name": "sig_061",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "vwap - close",
+      "train_sharpe_2021_23": 0.8711
+    },
+    {
+      "id": "untrained_top80_train_k3_062",
+      "name": "sig_062",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10)) - 0.5 * zscore(delta(close, 60))",
+      "train_sharpe_2021_23": 0.8677
+    },
+    {
+      "id": "untrained_top80_train_k3_063",
+      "name": "sig_063",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * ts_corr(delta(volume,1), delta(close,1), 20) + 0.5 * rank(volume / (adv20 + 1e-6))",
+      "train_sharpe_2021_23": 0.8666
+    },
+    {
+      "id": "untrained_top80_train_k3_064",
+      "name": "sig_064",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * zscore(volume / (adv20 + 1e-6))",
+      "train_sharpe_2021_23": 0.8632
+    },
+    {
+      "id": "untrained_top80_train_k3_065",
+      "name": "sig_065",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * ts_corr(close, open, 20) + 0.4 * decay_linear(log(volume + 1), 10)",
+      "train_sharpe_2021_23": 0.8554
+    },
+    {
+      "id": "untrained_top80_train_k3_066",
+      "name": "sig_066",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(vwap / close) - 0.5 * rank(vwap / open)",
+      "train_sharpe_2021_23": 0.8546
+    },
+    {
+      "id": "untrained_top80_train_k3_067",
+      "name": "sig_067",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(volume, 10) / adv20) - 0.5 * rank(ts_std(delta(close, 1), 10))",
+      "train_sharpe_2021_23": 0.847
+    },
+    {
+      "id": "untrained_top80_train_k3_068",
+      "name": "sig_068",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(volume, 5)) - 0.5 * rank(delta(close, 5))",
+      "train_sharpe_2021_23": 0.8468
+    },
+    {
+      "id": "untrained_top80_train_k3_069",
+      "name": "sig_069",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.4 * zscore(log(volume / (delay(volume, 10) + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 0.8446
+    },
+    {
+      "id": "untrained_top80_train_k3_070",
+      "name": "sig_070",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 21) / (delay(close, 21) + 1e-6)) + 0.5 * rank(ts_std(delta(log(close), 1), 20))",
+      "train_sharpe_2021_23": 0.8415
+    },
+    {
+      "id": "untrained_top80_train_k3_071",
+      "name": "sig_071",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * zscore(log(volume * close / (adv20 + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 0.8294
+    },
+    {
+      "id": "untrained_top80_train_k3_072",
+      "name": "sig_072",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_std(close, 20) / (close + 1e-6)) - 0.5 * rank(log(volume * close))",
+      "train_sharpe_2021_23": 0.8285
+    },
+    {
+      "id": "untrained_top80_train_k3_073",
+      "name": "sig_073",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_corr(close, volume, 10)) + 0.5 * rank(delta(volume, 5))",
+      "train_sharpe_2021_23": 0.8224
+    },
+    {
+      "id": "untrained_top80_train_k3_074",
+      "name": "sig_074",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.7 * rank(vwap - close) + 0.3 * rank(log(volume * close + 1))",
+      "train_sharpe_2021_23": 0.8223
+    },
+    {
+      "id": "untrained_top80_train_k3_075",
+      "name": "sig_075",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 2) / (delay(close, 2) + 1e-6)) + 0.4 * zscore(log(volume / (adv20 + 1e-6) + 1e-6))",
+      "train_sharpe_2021_23": 0.8089
+    },
+    {
+      "id": "untrained_top80_train_k3_076",
+      "name": "sig_076",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(vwap/close - 1, 5)) + 0.5 * rank(ts_std(returns, 20))",
+      "train_sharpe_2021_23": 0.8075
+    },
+    {
+      "id": "untrained_top80_train_k3_077",
+      "name": "sig_077",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(ts_mean(close, 10) - close) + 0.5 * rank(volume / (adv20 + 1e-6))",
+      "train_sharpe_2021_23": 0.7962
+    },
+    {
+      "id": "untrained_top80_train_k3_078",
+      "name": "sig_078",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 10)) + 0.5 * rank(delta(close, 2) / (delay(close, 2) + 1e-6))",
+      "train_sharpe_2021_23": 0.7948
+    },
+    {
+      "id": "untrained_top80_train_k3_079",
+      "name": "sig_079",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_mean(returns, 10) * 100) + 0.4 * zscore(vwap / close - 1)",
+      "train_sharpe_2021_23": 0.7912
+    },
+    {
+      "id": "untrained_top80_train_k3_080",
+      "name": "sig_080",
+      "family": "untrained_top80_train",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap, 5) / (delay(vwap, 5) + 1e-6)) + 0.5 * zscore(log(volume + 1e-6))",
+      "train_sharpe_2021_23": 0.7911
+    }
+  ]
+}

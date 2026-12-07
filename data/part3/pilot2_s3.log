@@ -1,0 +1,39 @@
+[config] run=pilot2_s3 seed=3 lr=1.08e-04 batch=64
+[pilot2_s3 step   0] reward -0.596 valid 0.66 uniq 1.00 train-Sharpe med -0.15 novelty med -0.15 max +1.32 share 1.9 crowd 0.8386 archive 2 (+2) (53.8s)
+[pilot2_s3 step   1] reward -0.106 valid 0.88 uniq 1.00 train-Sharpe med -0.10 novelty med +0.18 max +1.02 share 2.57 crowd 0.8528 archive 4 (+2) (26.2s)
+[pilot2_s3 step   2] reward -0.255 valid 0.88 uniq 1.00 train-Sharpe med -0.07 novelty med -0.05 max +0.57 share 1.57 crowd 0.8414 archive 5 (+1) (36.5s)
+[pilot2_s3 step   3] reward -0.087 valid 0.94 uniq 0.97 train-Sharpe med -0.10 novelty med +0.06 max +0.58 share 3.17 crowd 0.8793 archive 6 (+1) (27.2s)
+[pilot2_s3 step   4] reward -0.048 valid 0.97 uniq 0.94 train-Sharpe med -0.02 novelty med +0.03 max +0.56 share 2.58 crowd 0.8941 archive 7 (+1) (31.5s)
+[ckpt] pilot2_s3 step 5: tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/sampler_weights/pilot2_s3-s005-sampler
+[pilot2_s3 step   5] reward +0.030 valid 1.00 uniq 0.94 train-Sharpe med -0.13 novelty med +0.06 max +0.68 share 3.16 crowd 0.8874 archive 8 (+1) (26.7s)
+[pilot2_s3 step   6] reward -0.071 valid 0.95 uniq 0.92 train-Sharpe med -0.15 novelty med +0.04 max +0.28 share 3.2 crowd 0.9002 archive 8 (+0) (27.1s)
+[pilot2_s3 step   7] reward -0.012 valid 0.98 uniq 0.87 train-Sharpe med -0.12 novelty med +0.10 max +0.35 share 3.86 crowd 0.9047 archive 8 (+0) (26.9s)
+[pilot2_s3 step   8] reward +0.026 valid 1.00 uniq 0.91 train-Sharpe med -0.10 novelty med +0.10 max +0.56 share 2.84 crowd 0.9142 archive 9 (+1) (36.2s)
+[pilot2_s3 step   9] reward -0.030 valid 0.97 uniq 0.89 train-Sharpe med -0.02 novelty med +0.08 max +0.43 share 3.13 crowd 0.8971 archive 9 (+0) (39.6s)
+[ckpt] pilot2_s3 step 10: tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/sampler_weights/pilot2_s3-s010-sampler
+[ckpt] pilot2_s3 state step 10: tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/weights/pilot2_s3-s010
+[pilot2_s3 step  10] reward -0.031 valid 1.00 uniq 0.89 train-Sharpe med +0.11 novelty med +0.03 max +0.24 share 4.56 crowd 0.9285 archive 9 (+0) (27.8s)
+[pilot2_s3 step  11] reward -0.019 valid 0.98 uniq 0.81 train-Sharpe med +0.40 novelty med +0.03 max +0.38 share 4.68 crowd 0.9353 archive 9 (+0) (35.9s)
+[pilot2_s3 step  12] reward -0.003 valid 1.00 uniq 0.67 train-Sharpe med +0.73 novelty med +0.03 max +0.33 share 7.0 crowd 0.9394 archive 9 (+0) (27.3s)
+[pilot2_s3 step  13] reward -0.031 valid 0.97 uniq 0.73 train-Sharpe med +0.52 novelty med +0.03 max +0.44 share 6.45 crowd 0.935 archive 9 (+0) (34.9s)
+[pilot2_s3 step  14] reward -0.010 valid 0.98 uniq 0.54 train-Sharpe med +0.81 novelty med +0.05 max +0.44 share 7.57 crowd 0.9712 archive 9 (+0) (33.2s)
+[ckpt] pilot2_s3 step 15: tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/sampler_weights/pilot2_s3-s015-sampler
+[pilot2_s3 step  15] reward +0.013 valid 1.00 uniq 0.55 train-Sharpe med +0.81 novelty med +0.03 max +0.36 share 9.28 crowd 0.9656 archive 9 (+0) (29.4s)
+[pilot2_s3 step  16] reward +0.004 valid 1.00 uniq 0.52 train-Sharpe med +0.83 novelty med +0.06 max +0.39 share 9.53 crowd 0.9766 archive 9 (+0) (30.5s)
+[pilot2_s3 step  17] reward +0.035 valid 1.00 uniq 0.67 train-Sharpe med +0.63 novelty med +0.06 max +0.54 share 4.91 crowd 0.9475 archive 10 (+1) (31.3s)
+[pilot2_s3 step  18] reward -0.118 valid 1.00 uniq 0.50 train-Sharpe med +0.85 novelty med -0.15 max +0.27 share 9.5 crowd 0.9712 archive 10 (+0) (28.3s)
+[pilot2_s3 step  19] reward -0.088 valid 0.98 uniq 0.63 train-Sharpe med +0.83 novelty med +0.04 max +0.22 share 6.05 crowd 0.9721 archive 10 (+0) (26.9s)
+[ckpt] pilot2_s3 step 20: tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/sampler_weights/pilot2_s3-s020-sampler
+[ckpt] pilot2_s3 state step 20: tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/weights/pilot2_s3-s020
+[pilot2_s3 step  20] reward -0.070 valid 1.00 uniq 0.55 train-Sharpe med +0.85 novelty med -0.04 max +0.56 share 7.19 crowd 0.9676 archive 11 (+1) (23.4s)
+[pilot2_s3 step  21] reward -0.190 valid 0.98 uniq 0.49 train-Sharpe med +0.85 novelty med -0.19 max +0.18 share 7.25 crowd 0.957 archive 11 (+0) (26.6s)
+[pilot2_s3 step  22] reward -0.137 valid 1.00 uniq 0.53 train-Sharpe med +0.85 novelty med -0.19 max +0.21 share 6.56 crowd 0.9682 archive 11 (+0) (27.9s)
+[pilot2_s3 step  23] reward -0.096 valid 1.00 uniq 0.48 train-Sharpe med +0.84 novelty med -0.12 max +0.25 share 7.06 crowd 0.9578 archive 11 (+0) (41.5s)
+[pilot2_s3 step  24] reward -0.088 valid 0.98 uniq 0.52 train-Sharpe med +0.72 novelty med -0.07 max +0.53 share 4.84 crowd 0.9305 archive 12 (+1) (33.6s)
+[ckpt] pilot2_s3 step 25: tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/sampler_weights/pilot2_s3-s025-sampler
+[pilot2_s3 step  25] reward -0.098 valid 0.98 uniq 0.73 train-Sharpe med +0.35 novelty med -0.06 max +0.75 share 3.57 crowd 0.924 archive 13 (+1) (29.7s)
+[pilot2_s3 step  26] reward -0.045 valid 0.98 uniq 0.76 train-Sharpe med -0.13 novelty med +0.02 max +0.30 share 4.84 crowd 0.9211 archive 13 (+0) (30.4s)
+[pilot2_s3 step  27] reward -0.019 valid 0.98 uniq 0.89 train-Sharpe med +0.05 novelty med +0.03 max +0.37 share 3.79 crowd 0.9077 archive 13 (+0) (28.6s)
+[pilot2_s3 step  28] reward -0.037 valid 0.98 uniq 0.87 train-Sharpe med -0.18 novelty med +0.01 max +0.38 share 3.83 crowd 0.8973 archive 13 (+0) (25.8s)
+[pilot2_s3 step  29] reward -0.045 valid 0.97 uniq 0.87 train-Sharpe med +0.05 novelty med +0.06 max +0.41 share 4.71 crowd 0.8848 archive 13 (+0) (24.8s)
+[ckpt] pilot2_s3 step 30: tinker://c476a0e4-77df-5c9f-823d-5d747bd845df:train:0/sampler_weights/pilot2_s3-s030-sampler
