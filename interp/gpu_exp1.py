@@ -260,7 +260,7 @@ def main():
             "qwen3_8b_base", "qwen3_8b_inst",
             "llama31_8b_base", "llama31_8b_inst",
             "gemma4_12b_base", "gemma4_12b_inst",
-        ],  # inkling2_mini is defined above but needs >40 GB; not part of the reported runs
+        ],  # inkling2_mini needs >40 GB here; it was run on Tinker instead (interp/tinker_exp1.py)
     )
     ap.add_argument("--seeds", type=int, nargs="+", default=[101, 202])
     ap.add_argument("--target", type=int, default=100)

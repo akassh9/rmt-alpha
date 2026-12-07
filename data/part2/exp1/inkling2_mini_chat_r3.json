@@ -1,0 +1,727 @@
+{
+  "pool": "inkling2_mini_chat_r3",
+  "family": "inkling2_mini",
+  "role": "instruct",
+  "mode": "chat",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "backend": "tinker",
+  "tinker_model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "thinking_effort": 0.0,
+  "max_tokens": 4096,
+  "seed": 303,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 100,
+  "syntax_valid_total": 100,
+  "syntax_valid_rate": 1.0,
+  "fewshot_copies": 0,
+  "duplicates": 0,
+  "truncated": 0,
+  "samples_with_thinking": 100,
+  "mean_generated_tokens": 1294.6,
+  "elapsed_sec": 104.7,
+  "top_fail_reasons": [],
+  "fail_samples": [],
+  "accepted": [
+    {
+      "id": "inkling2_mini_chat_r3_001",
+      "name": "sig_001",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( decay_linear( returns, 8 ) ) - 0.6 * ts_rank( abs( returns ), 20 ) + 0.2 * zscore( ( vwap - delay( close, 1 ) ) / delay( close, 1 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_002",
+      "name": "sig_002",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(-delta(returns,1)/(ts_std(returns,10)+1e-6)+0.6*(volume/adv20-ts_mean(volume/adv20,5))/(ts_std(volume/adv20,5)+1e-6)+0.4*(close-vwap)/(vwap+1e-6)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_003",
+      "name": "sig_003",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( signed_power( delta( log(close) - log(vwap), 4 ) / ( ts_std( returns, 12 ) + 1e-4 ), 2 ) ) + zscore( ts_rank( volume / ( ts_mean(volume,20) + 1e-6 ), 15 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_004",
+      "name": "sig_004",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( clip( zscore( (close - vwap) / (high - low + 1e-6) ) - 0.35 * zscore( close / delay(close, 1) - 1 ), -3, 3 ) * where( ts_mean(volume, 5) / ts_mean(volume, 20) > 1.0, 1.2, 0.8 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_005",
+      "name": "sig_005",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( demean( ts_mean( (close/vwap - 1) * (volume / ts_mean(volume,20)), 5 ) / (ts_std(returns,5)+1e-8) ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_006",
+      "name": "sig_006",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( decay_linear(returns,15) / (ts_std(returns,15)+1e-6) ) + 0.25*zscore(log(adv20)) - zscore( delta(returns,1) / (ts_std(returns,5)+1e-6) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_007",
+      "name": "sig_007",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip(zscore(ts_mean(returns,5)/(ts_std(returns,20)+1e-6)) + zscore(delta(close,1)/(delay(vwap,1)+1e-6)) - zscore(ts_mean(volume/adv20,5)), -5, 5))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_008",
+      "name": "sig_008",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(zscore(ts_mean(returns,5)/(ts_std(returns,10)+1e-6)) - 0.65*zscore((close-vwap)/vwap) + 0.35*zscore(ts_rank(volume/adv20,20))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_009",
+      "name": "sig_009",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( (close - vwap) / max(high - low, 0.01) ) - zscore( ts_mean(returns, 5) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_010",
+      "name": "sig_010",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( clip( zscore( (close/vwap - 1) * log(volume/adv20 + 1) / (ts_std(returns, 20) + 1e-6) ) - zscore( ts_mean(returns, 3) ), -4, 4 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_011",
+      "name": "sig_011",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( ts_mean( returns, 5 ) - 0.5 * delta( returns, 1 ) ) / ( ts_std( returns, 20 ) + 1e-8 ) + 0.4 * zscore( volume / adv20 ) - 0.3 * zscore( delta( close, 1 ) / delay( close, 1 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_012",
+      "name": "sig_012",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(signed_power(ts_mean(returns,5)/(ts_std(returns,20)+1e-6) - 0.5*returns/(ts_std(returns,10)+1e-6),1.5)*sqrt(volume/(ts_mean(volume,20)+1e-9)) + sector_demean(close/vwap - 1))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_013",
+      "name": "sig_013",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( decay_linear(returns,5) / (ts_std(returns,20) + 1e-6) ) + 0.25 * zscore( delta(vwap/close,10) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_014",
+      "name": "sig_014",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(zscore(clip((close - vwap)/(high - low + close*0.01), -5, 5) * (volume/adv20) * ts_mean(returns,5) * (1 - ts_rank(returns,20)))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_015",
+      "name": "sig_015",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(demean(signed_power(ts_sum(returns,5)/max(ts_std(returns,10),0.01),1.5)+0.7*clip((close-vwap)/vwap,-0.1,0.1)+0.3*ts_rank(volume,20)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_016",
+      "name": "sig_016",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(clip((close/(vwap+1e-8)-1)*log(1+volume/(adv20+1e-8)) - 0.5*ts_mean(returns,10), -5, 5)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_017",
+      "name": "sig_017",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_mean( (close / vwap - 1) * (volume / adv20), 5 ) / (ts_std((close / vwap - 1) * (volume / adv20), 20) + 1e-9) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_018",
+      "name": "sig_018",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( ts_mean( (close - vwap) / (vwap + 1e-9), 5 ) - 0.75 * ts_mean( returns, 10 ) / (ts_std(returns, 20) + 1e-9) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_019",
+      "name": "sig_019",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(((close - vwap)/(ts_std(returns,20)+1e-6))*sqrt((close*volume)/(adv20+1e-6)) + ts_mean(returns,5)/(ts_std(returns,20)+1e-6)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_020",
+      "name": "sig_020",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(ts_mean(returns,5)/(ts_std(returns,10)+1e-6) + 0.5*zscore(close/vwap - 1)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_021",
+      "name": "sig_021",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_mean( (close - vwap) / vwap, 4 ) * ts_mean( volume / adv20, 5 ) ) - zscore( ts_std( returns, 10 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_022",
+      "name": "sig_022",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(-delta(close,5)/delay(close,5) + zscore(delta(vwap,3)/delay(vwap,3)) * ts_rank(volume/adv20,10)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_023",
+      "name": "sig_023",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( (close/vwap - 1) / (ts_std(returns, 10) + 1e-6) ) - ts_mean( delay(returns, 1), 5 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_024",
+      "name": "sig_024",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_mean(returns,5) / (ts_std(returns,20)+1e-6) ) * zscore( (close - vwap) / (vwap + 1e-6) ) - 0.5 * zscore( ts_rank( volume / (adv20 + 1e-6), 20 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_025",
+      "name": "sig_025",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ((close - vwap)/(close + 1e-9)) * sqrt(max(volume,1.0)/max(adv20,1.0)) ) + zscore( ts_sum(returns,5) - ts_sum(returns,20)/4 ) - zscore( ts_std(returns,10) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_026",
+      "name": "sig_026",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank((sector_demean(zscore(returns)) + signed_power(zscore((close-vwap)/vwap),2)) * (1 + clip(ts_corr(returns, delta(log(volume+1),1), 10), -1, 1)) / (ts_std(returns,20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_027",
+      "name": "sig_027",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( (close/delay(close,1) - 1) / (ts_std(returns,10) + 0.01) * ts_mean(volume/adv20,5) ) + 0.25*zscore(ts_rank(adv20,20)) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_028",
+      "name": "sig_028",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(decay_linear(returns,5) - decay_linear(returns,20) + 0.30*(close/vwap - 1)) - 0.20*ts_std(returns,10))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_029",
+      "name": "sig_029",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(signed_power((close - vwap)/(high - low + 1e-6), 1.5) * clip(volume/ts_mean(volume, 20), 0.25, 4) / (1 + ts_std(returns, 10)) - 0.5 * ts_mean(returns, 5)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_030",
+      "name": "sig_030",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( ts_mean( (close - vwap) / (high - low + 1e-6), 5 ) - 0.75 * ts_mean( returns, 5 ) + 0.35 * log( clip( volume / adv20, 0.25, 4.0 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_031",
+      "name": "sig_031",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( demean( signed_power( ts_mean( (close - vwap) / vwap, 5 ), 2 ) * ts_mean( returns, 10 ) - 0.5 * ts_std( returns, 5 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_032",
+      "name": "sig_032",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( zscore( ts_mean(returns,10)/(ts_std(returns,10)+1e-6) * (0.5 + ts_rank(volume/adv20,10)) ) - zscore( delta(vwap,1)/vwap ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_033",
+      "name": "sig_033",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(ts_mean((close-vwap)/vwap,5) * ts_rank(volume/ts_mean(volume,20),10)) - zscore(delta(log(close),20)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_034",
+      "name": "sig_034",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip(zscore(delta(returns,5)-delta(returns,20))*zscore(log(volume/adv20+1e-6)),-5,5))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_035",
+      "name": "sig_035",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(ts_rank((close - vwap) / ((high - low) + 1e-6), 20) - ts_rank(volume / adv20, 20)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_036",
+      "name": "sig_036",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "sector_demean(rank((returns - delay(returns, 1)) / (ts_std(returns, 10) + 1e-6) + (ts_mean(volume, 5) / (ts_mean(volume, 20) + 1e-6) - 1.0)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_037",
+      "name": "sig_037",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(decay_linear(returns,5)) - 0.7*zscore(ts_std(returns,20)) + zscore(delay((close-vwap)/clip(high-low,0.01,10),1)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_038",
+      "name": "sig_038",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(decay_linear(returns * clip(volume / adv20, 0.1, 5.0), 10)) - 0.6 * zscore(ts_mean((close - open) / open, 3)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_039",
+      "name": "sig_039",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( signed_power( delta(log(close), 5) / (ts_std(returns, 20) + 1e-6), 0.5 ) + (close - vwap) / (high - low + 1e-6) - 0.25 * clip(volume / (ts_mean(volume, 20) + 1e-9) - 1, -3, 3) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_040",
+      "name": "sig_040",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(ts_mean(returns, 5) / (ts_std(returns, 20) + 1e-6)) - 0.7 * zscore(delta(close / vwap - 1, 1)) + 0.3 * zscore(delta(log(volume / adv20), 1)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_041",
+      "name": "sig_041",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( clip( ts_mean( (close - open) / (high - low + 1e-6), 3 ) * ts_rank( volume / (adv20 + 1e-6), 8 ) - ts_mean( returns, 5 ) * ts_std( returns, 5 ), -10, 10 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_042",
+      "name": "sig_042",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(ts_mean(returns,5)/(ts_std(returns,10)+0.0001)) + zscore(ts_mean(volume/adv20,5)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_043",
+      "name": "sig_043",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(zscore(delta(close/vwap,1)*ts_mean(volume/adv20,5) + 0.7*ts_mean(returns,5) - 0.3*ts_std(returns,20))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_044",
+      "name": "sig_044",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( (close-vwap)/max(high-low,1e-6) ) - 0.6*zscore( delta(returns,1) ) + 0.3*zscore( ts_mean( volume/adv20, 5 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_045",
+      "name": "sig_045",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( zscore( ts_mean( returns, 5 ) / ( ts_std( returns, 20 ) + 1e-8 ) ) ) + zscore( decay_linear( volume / adv20, 10 ) ) - zscore( ts_std( returns, 10 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_046",
+      "name": "sig_046",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ((close - vwap)/max(vwap,1e-9)) * sqrt(max(volume/adv20,1e-9)) * ((close - ts_min(low,10))/max(ts_max(high,10)-ts_min(low,10),1e-9)) ) - zscore(ts_std(returns,20)) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_047",
+      "name": "sig_047",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( ts_mean(returns,5) - 0.65*ts_mean(returns,20) + 0.35*ts_corr(returns, volume/adv20, 10) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_048",
+      "name": "sig_048",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( decay_linear( (vwap - close)/close, 5 ) ) + 0.5 * zscore( delta(returns, 5) ) - zscore( log(adv20) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_049",
+      "name": "sig_049",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(0.8*ts_mean(returns,5)-0.6*ts_mean(returns,1)+0.9*clip((close-vwap)/vwap,-0.1,0.1)*ts_rank(volume/adv20,10)-0.4*ts_std(returns,20)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_050",
+      "name": "sig_050",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore(delta(returns,3)) - 0.8*zscore(ts_corr(returns, volume/adv20, 15)) + 0.4*zscore(decay_linear(returns,5)) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_051",
+      "name": "sig_051",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( zscore( decay_linear( returns, 12 ) ) * clip( ts_corr( returns, log( clip( adv20, 1.0, 1e12 ) ), 30 ), -1.0, 1.0 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_052",
+      "name": "sig_052",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( ts_mean(returns,5)/(ts_std(returns,10)+1e-6) + 0.35*(close/vwap - 1) - 0.25*ts_rank(volume/(adv20+1e-9),20) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_053",
+      "name": "sig_053",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(signed_power(ts_mean(delay(returns,1),5)/(ts_std(delay(returns,1),20)+0.02),3) * (0.25 + ts_rank(delay(volume,1),20)) - ts_mean(delay(abs(returns)/(adv20+1.0),1),10)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_054",
+      "name": "sig_054",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(signed_power((close-open)/close - ts_mean((close-open)/close,5),3) * log(volume/(ts_mean(volume,20)+1e-9)) / (ts_std(returns,10)+1e-9)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_055",
+      "name": "sig_055",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_mean( (close - vwap) / (high - low + 1e-6), 5 ) ) * zscore( ts_mean( volume / (adv20 + 1e-6), 5 ) ) - zscore( ts_std( returns, 10 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_056",
+      "name": "sig_056",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(signed_power(clip(log(close/vwap), -0.1, 0.1), 2) * (adv20/(ts_mean(adv20, 20) + 1e-6)) - ts_mean(returns, 5)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_057",
+      "name": "sig_057",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( decay_linear( returns * clip( volume / adv20, 0.2, 3.0 ), 10 ) / ( ts_std( returns, 20 ) + 1e-6 ) + 0.4 * ( close / vwap - 1.0 ) - 0.2 * ts_std( returns, 5 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_058",
+      "name": "sig_058",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_mean(returns,5) - ts_mean(returns,25) ) + zscore( decay_linear( (close - vwap) / close, 10 ) ) - zscore( ts_std(returns,20) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_059",
+      "name": "sig_059",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(signed_power(ts_rank(returns,20)-0.5,3.0)*(1.0+clip(log(volume/(ts_mean(volume,20)+1e-9)),-0.5,2.0))-0.5*ts_std(returns,5)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_060",
+      "name": "sig_060",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean((close/vwap - 1.0) * sqrt(abs(ts_sum(returns, 5)) + 1e-6) - 0.6 * ts_sum(returns, 3) + 0.3 * clip(volume / ts_mean(volume, 20) - 1.0, -2.0, 2.0) - 0.2 * (high - low) / (ts_mean(high - low, 20) + 1e-6)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_061",
+      "name": "sig_061",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( demean( zscore( - ts_mean( close / vwap - 1, 5 ) ) + 0.5 * zscore( ts_mean( volume / adv20, 5 ) ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_062",
+      "name": "sig_062",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( (ts_mean(returns,3) - ts_mean(returns,20)) / (1 + ts_std(returns,10)) * (1 + clip(delta(volume,1)/ts_mean(volume,20), -1, 1)) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_063",
+      "name": "sig_063",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(ts_mean(returns,3)*(1+ts_corr(returns,delay(returns,1),10))/(ts_std(returns,20)+1e-6)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_064",
+      "name": "sig_064",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "zscore(ts_mean(returns,5)/(ts_std(returns,20)+1e-6) + 0.5*(close-vwap)/(high-low+1e-6) - 0.75*ts_mean(returns,20)/(ts_std(returns,20)+1e-6))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_065",
+      "name": "sig_065",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( decay_linear( clip( (close - vwap) / (high - low + 1e-6), -1, 1 ) * sqrt( volume / ts_mean(volume, 20) ), 10 ) - 0.5 * ts_mean(returns, 5) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_066",
+      "name": "sig_066",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( ts_mean(returns,10) / max(ts_std(returns,20), 0.0001) - 0.5*ts_corr(returns, delay(returns,1),20) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_067",
+      "name": "sig_067",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ((close - vwap) / (high - low + 1e-9)) * log(adv20 / ts_mean(adv20, 20) + 1e-9) ) - zscore(delta(returns, 5)) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_068",
+      "name": "sig_068",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(decay_linear((close/vwap - 1) * (close*volume/adv20), 5) / max(ts_std(returns, 10), 0.01)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_069",
+      "name": "sig_069",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_sum(returns, 20) - 0.5 * ts_sum(returns, 3) ) * (1 + clip(zscore(log(volume / adv20)), -1, 1)) / (ts_std(returns, 20) + 0.01) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_070",
+      "name": "sig_070",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(ts_mean(returns,5) * (0.5 + ts_rank(volume/adv20,20)) - 0.2*ts_std(returns,10)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_071",
+      "name": "sig_071",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_mean(returns,3) - 0.6*ts_std(returns,5) + 0.4*(close/vwap - 1) + 0.3*log(volume/ts_mean(volume,20)) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_072",
+      "name": "sig_072",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( ts_rank( (close - vwap) / max(high - low, 1e-6), 5 ) - ts_rank( volume / adv20, 5 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_073",
+      "name": "sig_073",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(0.55*zscore(delay(returns,1)) + 0.35*zscore(delay(close/vwap - 1,1)) - 0.25*zscore(ts_std(delay(returns,1),10)) + 0.20*zscore(decay_linear(delay(returns,1),10)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_074",
+      "name": "sig_074",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore((ts_mean(returns,3) - ts_mean(returns,10)) * (1 + clip(volume/adv20 - 1, -0.9, 3)) - 0.35 * (vwap - close)/close))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_075",
+      "name": "sig_075",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(-delta(returns,3) * clip(volume/adv20,0,3) / (ts_std(returns,20)+0.01) + zscore((close-delay(vwap,1))/delay(vwap,1))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_076",
+      "name": "sig_076",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(0.55*zscore(ts_mean(returns,5)/(ts_std(returns,20)+1e-6)) + 0.30*zscore(close/vwap-1) + 0.15*zscore(ts_corr(returns,log(volume),10)) - 0.25*zscore(ts_std(returns,20))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_077",
+      "name": "sig_077",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(sector_demean(((open-delay(close,1))/max(delay(close,1),1e-9))*sqrt(max(volume,1e-9)/max(adv20,1e-9))+(close-vwap)/max(vwap,1e-9)-0.2*ts_std(returns,10))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_078",
+      "name": "sig_078",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_mean(returns,5)/(ts_std(returns,20)+1e-6) + signed_power( delta((close-vwap)/vwap,1), 3 )/(ts_std(delta((close-vwap)/vwap,1),20)+1e-6) ) - 0.2*zscore(log(adv20)) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_079",
+      "name": "sig_079",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(signed_power((ts_mean(returns,3)/(ts_std(returns,10)+1e-6)-ts_mean(returns,20)/(ts_std(returns,20)+1e-6))*clip(ts_mean(volume,5)/(ts_mean(volume,20)+1e-6),0.25,4.0),1.5))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_080",
+      "name": "sig_080",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( decay_linear( returns * clip( volume / adv20, 0.25, 4.0 ), 10 ) + 0.5 * zscore( close / vwap - 1 ) - 0.75 * zscore( ts_std( returns, 20 ) + 1e-8 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_081",
+      "name": "sig_081",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( clip( zscore( (close/vwap - 1) * log(volume/delay(volume,1)) ) - 0.75*zscore( ts_std(returns,5) ), -4, 4 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_082",
+      "name": "sig_082",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( clip( sector_demean( decay_linear( returns, 10 ) * zscore( adv20 ) ) - zscore( delta( returns, 1 ) ), -5, 5 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_083",
+      "name": "sig_083",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( sector_demean( ts_corr( returns, volume / adv20, 10 ) - 0.5 * ts_mean( returns, 5 ) ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_084",
+      "name": "sig_084",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(ts_mean((close / vwap - 1) * volume / adv20 / (1 + ts_std(returns, 10)), 4)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_085",
+      "name": "sig_085",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore(signed_power(ts_mean(returns,5)-0.6*ts_std(returns,20),2))-zscore(clip(volume/adv20,0,4)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_086",
+      "name": "sig_086",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( sector_demean( zscore(-returns) * sqrt( max( zscore( 1 / ( ts_std( returns, 10 ) + 1e-6 ) ) + 2, 0.01 ) ) + zscore( vwap / close - 1 ) + 0.5 * zscore( volume / adv20 ) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_087",
+      "name": "sig_087",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(zscore(clip(ts_mean((close/vwap-1)*(adv20/ts_mean(adv20,20)),5),-0.2,0.2))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_088",
+      "name": "sig_088",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(zscore(decay_linear(returns,10)) * zscore(clip(volume/ts_mean(volume,20),0.25,4.0)) + zscore((close-low)/(high-low+1e-9))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_089",
+      "name": "sig_089",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( (ts_sum(returns,3) - ts_sum(returns,10)) / (ts_std(returns,10) + 1e-6) - zscore(log(adv20/delay(adv20,5))) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_090",
+      "name": "sig_090",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(decay_linear(close/vwap - 1, 10) - 0.35*ts_sum(returns, 5) + 0.2*clip(volume/ts_mean(volume, 20) - 1, -2, 2)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_091",
+      "name": "sig_091",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "sector_demean(zscore(((close - ts_min(low,10)) / max(ts_max(high,10) - ts_min(low,10), 1e-6)) * log(max(volume / ts_mean(volume,20), 1e-6)))) - zscore(returns)"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_092",
+      "name": "sig_092",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( signed_power( ts_mean( (close/vwap - 1) * sqrt(volume/ts_mean(volume,20)), 5 ) - ts_mean(returns,10), 2 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_093",
+      "name": "sig_093",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(clip(signed_power((close - vwap) / (vwap + 1e-9), 1.5) * sqrt(volume / (ts_mean(volume, 20) + 1e-9)) + ts_mean(returns, 5), -5, 5))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_094",
+      "name": "sig_094",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( ts_sum(returns,5) - 0.75*ts_sum(returns,20) ) - zscore( (close - low)/(high - low + 1e-6) ) * where( volume/(adv20 + 1e-6) < 0.75, 1.0, 0.25 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_095",
+      "name": "sig_095",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(zscore((close - low)/(high - low + 1e-6) * clip(volume/adv20, 0.2, 5) - ts_mean(returns, 10)))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_096",
+      "name": "sig_096",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank(sector_demean(zscore(delta(log(close),5)) + 0.5*zscore(close/vwap - 1) + 0.5*zscore(delta(log(volume),5)/(ts_std(delta(log(volume),1),10)+1e-6))))"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_097",
+      "name": "sig_097",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( (close - vwap) / vwap ) - zscore( decay_linear(returns, 10) ) + 0.5 * zscore( delta(log(volume), 3) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_098",
+      "name": "sig_098",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( (close - vwap) / vwap ) + 0.6 * zscore( volume / ts_mean(volume, 20) ) - 0.7 * zscore( delay(returns, 1) ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_099",
+      "name": "sig_099",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( (ts_mean(returns,2) - ts_mean(returns,12)) / (ts_std(returns,12)+1e-6) + signed_power(ts_corr(returns, log(volume/(adv20+1)),12), 2) * 0.3 ) )"
+    },
+    {
+      "id": "inkling2_mini_chat_r3_100",
+      "name": "sig_100",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "rank( zscore( (close - vwap) / vwap * volume / ts_mean(volume, 20) - delta(returns, 5) * ts_std(returns, 20) ) )"
+    }
+  ]
+}

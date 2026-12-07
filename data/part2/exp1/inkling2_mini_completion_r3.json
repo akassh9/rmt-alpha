@@ -1,0 +1,793 @@
+{
+  "pool": "inkling2_mini_completion_r3",
+  "family": "inkling2_mini",
+  "role": "instruct",
+  "mode": "completion",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "backend": "tinker",
+  "tinker_model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "thinking_effort": null,
+  "max_tokens": 72,
+  "seed": 303,
+  "temperature": 0.85,
+  "top_p": 0.95,
+  "total_trials": 149,
+  "syntax_valid_total": 118,
+  "syntax_valid_rate": 0.7919,
+  "fewshot_copies": 0,
+  "duplicates": 18,
+  "truncated": 5,
+  "samples_with_thinking": 0,
+  "mean_generated_tokens": 49.4,
+  "elapsed_sec": 26.1,
+  "top_fail_reasons": [
+    [
+      "invalid call",
+      26
+    ],
+    [
+      "syntax: '(' was never closed",
+      3
+    ],
+    [
+      "no market variable used",
+      1
+    ],
+    [
+      "syntax: invalid decimal literal",
+      1
+    ]
+  ],
+  "fail_samples": [
+    {
+      "raw": "1.0 / (1.0 + exp(-1.5 * zscore(delta(close, 10) / (delay(close, 10) + 1e-6)))) * 2 - 1\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "1 / (1 + exp(-rank(ts_corr(delta(close,1), delta(close,2), 20))))\n\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "tanh(-ts_corr(delta(close, 1), delta(close, 5), 21))\n\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "tanh(ts_mean(delta(close, 1) / (delay(close, 1) + 1e-6), 5) * 100)\n\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "tanh(rank(delta(close, 10)))\n\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "1.0\n",
+      "reason": "no market variable used"
+    },
+    {
+      "raw": "tanh((close - delay(close, 20)) / (ts_std(close, 20) + 1e-6))\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "tanh(0.1 * zscore(delta(close, 3))) * 0.5\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "1/5 * (rank(close / delay(close, 60) - 1) + rank(volume / delay(volume, 5) - 1) + rank(vwap / delay(vwap, 5) - 1) + rank((high - low) / (close + 1e-6)",
+      "reason": "syntax: '(' was never closed"
+    },
+    {
+      "raw": "tanh(0.01 * rank(ts_corr(delta(close, 1), delta(close, 5), 30)))\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "tanh(ts_mean(delta(close, 1), 5) * 100)\n\n",
+      "reason": "invalid call"
+    },
+    {
+      "raw": "tanh(rank(delta(close, 10) / (delay(close, 10) + 1e-6)) * 2.0)\n",
+      "reason": "invalid call"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "inkling2_mini_completion_r3_001",
+      "name": "sig_001",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 3) / (delay(close, 3) + 1e-6)) + 0.5 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_002",
+      "name": "sig_002",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1/sqrt(252) * scale(zscore(ts_mean(delta(close, 1), 10)))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_003",
+      "name": "sig_003",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 3) / (delay(close, 3) + 1e-6)) + 0.4 * rank(vwap / close - 1.0)"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_004",
+      "name": "sig_004",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 2) / (delay(close, 2) + 1e-6)) + 0.4 * rank(ts_mean(delta(close, 1) / (delay(close, 1) + 1e-6), 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_005",
+      "name": "sig_005",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(delta(vwap, 5) / (delay(vwap, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_006",
+      "name": "sig_006",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) - 0.5 * rank(ts_mean(volume, 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_007",
+      "name": "sig_007",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.7 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.3 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_008",
+      "name": "sig_008",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) - rank(delta(close, 1) / (delay(close, 1) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_009",
+      "name": "sig_009",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.4 * rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_010",
+      "name": "sig_010",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap, 10) / (delay(vwap, 10) + 1e-6)) + 0.5 * rank(-delta(volume, 5))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_011",
+      "name": "sig_011",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 3) / (delay(close, 3) + 1e-6)) + 0.5 * rank(delta(volume, 3) / (delay(volume, 3) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_012",
+      "name": "sig_012",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(log(volume / (adv20 + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_013",
+      "name": "sig_013",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5)) + 0.4 * rank(delta(close, 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_014",
+      "name": "sig_014",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 2) / (delay(close, 2) + 1e-6)) + 0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_015",
+      "name": "sig_015",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 20)) - 0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_016",
+      "name": "sig_016",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_017",
+      "name": "sig_017",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.5 * -rank(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_018",
+      "name": "sig_018",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * rank(-delta(close, 1) / (delay(close, 1) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_019",
+      "name": "sig_019",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(close, 5) - ts_mean(close, 20)) - 0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_020",
+      "name": "sig_020",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * rank(delta(volume, 10) / (delay(volume, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_021",
+      "name": "sig_021",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_022",
+      "name": "sig_022",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) - 0.4 * rank(-delta(close, 3) / (delay(close, 3) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_023",
+      "name": "sig_023",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(-delta(close, 21) / (delay(close, 21) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_024",
+      "name": "sig_024",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) - rank(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_025",
+      "name": "sig_025",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(close / (delay(close, 10) + 1e-6)) + 0.5 * zscore(log(volume / (adv20 + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_026",
+      "name": "sig_026",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.4 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_027",
+      "name": "sig_027",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * rank(delta(close, 30) / (delay(close, 30) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_028",
+      "name": "sig_028",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(close) - 0.5 * rank(volume)"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_029",
+      "name": "sig_029",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) - 0.5 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_030",
+      "name": "sig_030",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(delta(close, 1), 10)) + 0.5 * rank(-ts_std(delta(close, 1), 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_031",
+      "name": "sig_031",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.4 * rank(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_032",
+      "name": "sig_032",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 1)) + 0.4 * rank(ts_std(delta(close, 1), 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_033",
+      "name": "sig_033",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) - 0.4 * rank(ts_std(delta(close, 1), 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_034",
+      "name": "sig_034",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 1)) + 0.4 * rank(delta(close, 5))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_035",
+      "name": "sig_035",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(log(volume * close / (adv20 + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_036",
+      "name": "sig_036",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_mean(delta(close, 1), 5)) + 0.4 * rank(-ts_std(delta(close, 1), 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_037",
+      "name": "sig_037",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap, 10) / (delay(vwap, 10) + 1e-6)) - 0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_038",
+      "name": "sig_038",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * rank(-delta(close, 2) / (delay(close, 2) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_039",
+      "name": "sig_039",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1.5 * ts_mean(delta(close, 1) / (delay(close, 1) + 1e-6), 10) + 0.5 * ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 10)"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_040",
+      "name": "sig_040",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.4 * rank(delta(close, 60) / (delay(close, 60) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_041",
+      "name": "sig_041",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 1)) + 0.5 * rank(delta(close, 5))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_042",
+      "name": "sig_042",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.4 * rank(vwap - close)"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_043",
+      "name": "sig_043",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 2) / (delay(close, 2) + 1e-6)) + 0.5 * -rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_044",
+      "name": "sig_044",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(vwap, 10) / (delay(vwap, 10) + 1e-6)) + 0.4 * zscore(ts_std(delta(close, 1), 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_045",
+      "name": "sig_045",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(delta(close, 5) / (delay(close, 5) + 1e-6)) - 0.5 * zscore(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_046",
+      "name": "sig_046",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) - 0.5 * rank(ts_std(returns, 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_047",
+      "name": "sig_047",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 3) / (delay(close, 3) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_048",
+      "name": "sig_048",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 1)) + 0.4 * rank(ts_mean(delta(close, 1), 5))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_049",
+      "name": "sig_049",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(-delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_050",
+      "name": "sig_050",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap, 10) / (delay(vwap, 10) + 1e-6)) + 0.5 * zscore(delta(volume, 5) / (delay(volume, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_051",
+      "name": "sig_051",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5)) + 0.4 * -rank(ts_std(delta(close, 1), 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_052",
+      "name": "sig_052",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "2 * rank(ts_corr(delta(close, 1), delta(close, 5), 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_053",
+      "name": "sig_053",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * zscore(delta(close, 10)) - 0.5 * zscore(delta(close, 2))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_054",
+      "name": "sig_054",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10)) + 0.5 * rank(delta(vwap, 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_055",
+      "name": "sig_055",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(ts_std(delta(close, 1), 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_056",
+      "name": "sig_056",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(delta(close, 1) / (delay(close, 1) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_057",
+      "name": "sig_057",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_058",
+      "name": "sig_058",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(vwap / close - 1.0, 10)) + 0.5 * rank(ts_std(vwap / close - 1.0, 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_059",
+      "name": "sig_059",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap, 1)) + 0.5 * rank(delta(vwap, 5))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_060",
+      "name": "sig_060",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(vwap / (close + 1e-6)) + 0.5 * rank(volume / (adv20 + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_061",
+      "name": "sig_061",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.5 * rank(-delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_062",
+      "name": "sig_062",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5)) + 0.5 * rank(-delta(close, 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_063",
+      "name": "sig_063",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.7 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.3 * rank(delta(close, 5) / (delay(close, 5) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_064",
+      "name": "sig_064",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) - 0.5 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_065",
+      "name": "sig_065",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * rank(log(volume / (adv20 + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_066",
+      "name": "sig_066",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 2)) + 0.4 * rank(delta(close, 5))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_067",
+      "name": "sig_067",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(volume / (adv20 + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_068",
+      "name": "sig_068",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_069",
+      "name": "sig_069",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(vwap / (close + 1e-6), 20)) + 0.5 * rank(delta(close, 3))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_070",
+      "name": "sig_070",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_std(returns, 20)) + 0.5 * -rank(ts_corr(returns, returns, 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_071",
+      "name": "sig_071",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_mean(close, 5) / (delay(close, 5) + 1e-6)) - 0.4 * rank(ts_std(close, 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_072",
+      "name": "sig_072",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1.0 / (1.0 + abs(rank(delta(close, 10) / (delay(close, 10) + 1e-6))))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_073",
+      "name": "sig_073",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.4 * rank(-delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_074",
+      "name": "sig_074",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_mean(close, 10)) + 0.4 * rank(ts_mean(volume, 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_075",
+      "name": "sig_075",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 1)) + 0.5 * rank(delta(volume, 5))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_076",
+      "name": "sig_076",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_mean(delta(close, 1), 5)) + 0.4 * rank(delta(vwap, 3) / (delay(vwap, 3) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_077",
+      "name": "sig_077",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 2) / (delay(close, 2) + 1e-6)) + 0.4 * -rank(ts_std(delta(close, 1) / (delay(close, 1) + 1e-6), 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_078",
+      "name": "sig_078",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.5 * -rank(delta(close, 60) / (delay(close, 60) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_079",
+      "name": "sig_079",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 3) / (delay(close, 3) + 1e-6)) + 0.5 * -rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_080",
+      "name": "sig_080",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * rank(log(volume * close / (adv20 + 1e-6) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_081",
+      "name": "sig_081",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6)) + 0.5 * rank(ts_std(delta(close, 1), 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_082",
+      "name": "sig_082",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.4 * zscore(volume)"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_083",
+      "name": "sig_083",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_mean(delta(close, 1) / (delay(close, 1) + 1e-6), 5)) + 0.4 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_084",
+      "name": "sig_084",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) + 0.4 * rank(ts_std(delta(close, 1), 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_085",
+      "name": "sig_085",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(vwap, 10) / (delay(vwap, 10) + 1e-6)) + 0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_086",
+      "name": "sig_086",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1 / sqrt(max(1, ts_std(delta(close, 1), 21)))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_087",
+      "name": "sig_087",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 1)) + 0.5 * rank(ts_mean(delta(close, 1), 5))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_088",
+      "name": "sig_088",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 1) / (delay(close, 1) + 1e-6)) - 0.5 * rank(delta(close, 10) / (delay(close, 10) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_089",
+      "name": "sig_089",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5) / (delay(close, 5) + 1e-6)) - 0.4 * rank(delta(close, 20) / (delay(close, 20) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_090",
+      "name": "sig_090",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5)) + 0.4 * rank(delta(close, 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_091",
+      "name": "sig_091",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 5)) + 0.5 * rank(delta(close, 20))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_092",
+      "name": "sig_092",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(delta(close, 2) / (delay(close, 2) + 1e-6)) + 0.5 * rank(ts_mean(delta(close, 1) / (delay(close, 1) + 1e-6), 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_093",
+      "name": "sig_093",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_mean(volume / (adv20 + 1e-6), 20)) - 0.4 * rank(delta(close, 3) / (delay(close, 3) + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_094",
+      "name": "sig_094",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "1.0 - 2.0 * rank(abs(delta(close, 1)))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_095",
+      "name": "sig_095",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * zscore(ts_mean(close, 10)) - 0.4 * zscore(ts_mean(volume, 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_096",
+      "name": "sig_096",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 10)) + 0.4 * rank(delta(close, 30))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_097",
+      "name": "sig_097",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(ts_std(delta(close, 1), 20)) + 0.4 * rank(-delta(close, 1))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_098",
+      "name": "sig_098",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.5 * rank(ts_mean(delta(close, 1), 10)) + 0.5 * rank(ts_std(delta(close, 1), 10))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_099",
+      "name": "sig_099",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * zscore(delta(close, 1) / (delay(close, 1) + 1e-6)) + 0.4 * rank(log(volume + 1e-6))"
+    },
+    {
+      "id": "inkling2_mini_completion_r3_100",
+      "name": "sig_100",
+      "family": "instruct",
+      "hypothesis": "",
+      "expression": "0.6 * rank(delta(close, 5)) + 0.4 * rank(delta(close, 21))"
+    }
+  ]
+}

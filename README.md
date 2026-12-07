@@ -2,7 +2,7 @@
 
 > **Headline:** Frontier models across three separate labs — Anthropic (Claude 5.5), Google (Gemini 4), and OpenAI (GPT-6) — converge on the same few factors and the same textbook directions before seeing a single day of market data, even when stripped of factor hints in a minimal-prompt ablation. None show detectable direction skill over random formulas. Once you backtest, everyone crowds anyway — and forcing orthogonality, with or without an LLM in the loop, was the only thing that widened the set of independent bets, modestly.
 >
-> **Part II:** in open-weight models (Qwen3-8B, Llama-3.1-8B, Gemma-4-12B), the same textbook direction is already present in *base* models and survives sign-flipped prompt examples, so it comes from pretraining. Post-training adds collapse (the same book every run), not the direction. See [NOTES_PART2.md](NOTES_PART2.md).
+> **Part II:** in open-weight models (Qwen3-8B, Llama-3.1-8B, Gemma-4-12B), the same textbook direction is already present in *base* models and survives sign-flipped prompt examples, so it comes from pretraining. Post-training adds collapse (the same book every run), not the direction. Inkling 2 Mini, run on Thinking Machines' Tinker service, is the most textbook and most crowded open model tested (seed agreement `+0.98`, inside the frontier range). See [NOTES_PART2.md](NOTES_PART2.md).
 
 ## Part I
 
@@ -24,12 +24,13 @@ See **[paper/same_brain_same_book.pdf](paper/same_brain_same_book.pdf)** ([LaTeX
 
 ## Part II: where the shared prior comes from
 
-Open-weight models on one Colab A100, backtested on Part I's exact panel with Part I's code. Full tables, controls and caveats in **[NOTES_PART2.md](NOTES_PART2.md)**.
+Open-weight models on one Colab A100 (Inkling 2 Mini on Tinker's free tier instead, since it didn't fit), backtested on Part I's exact panel with Part I's code. Full tables, controls and caveats in **[NOTES_PART2.md](NOTES_PART2.md)**.
 
 - **Experiment 1, base vs instruct:** the same 4-example completion prompt (no chat template) for base and instruct weights, plus instruct in chat mode; 8 seeds per arm, 100 unique valid formulas per pool.
   - Gemma-4-12B base leans momentum `+0.44 ± 0.07` and 20d reversal `−0.65 ± 0.09`; Llama-3.1-8B base `+0.39` / `−0.41`. Llama instruct's book on the same prompt correlates with base's (`+0.50`) as closely as two base seeds do (`+0.55`).
   - **Imitation control:** flipping the signs of the prompt's momentum and reversal examples leaves base models' books unchanged (Gemma orig-vs-flip `+0.80`, seed agreement `+0.76`).
   - **Post-training adds collapse:** instruct models in chat mode give nearly the same book every seed (Gemma `+0.95`) and repeat `35–47%` of formulas, without leaning harder toward the textbook factors.
+  - **Inkling 2 Mini (instruct only; no public base):** the strongest textbook book of any open model (momentum `+0.36`, 20d reversal `−0.65`, 5d reversal `−0.92` in completion mode), seed agreement `+0.98` completion / `+0.91` chat, and the lowest breadth (`2.60` / `3.21`). In chat it repeats no formula string across 800 samples yet lands on the same book every seed, so duplicate counts understate collapse. Its chat arm reasons ~1,300 tokens per answer even at thinking effort `0.0`.
 - **Experiment 2, probes and steering (Qwen3-8B, Llama-3.1-8B-Instruct; 4 seeds per condition):**
   - Ridge probes on last-token activations recover a formula's momentum loading at `R² ≈ 0.35–0.38`, mostly by layer 3 (surface wording).
   - Steering Qwen along the momentum direction *or a random direction* pushes its neutral chat book to the textbook book (momentum `+0.29` to `+0.35`, reversal `−0.51` to `−0.57`). Only the momentum direction cuts breadth (`4.95 → 3.25`; random keeps `4.58`).
@@ -55,6 +56,7 @@ data/
 interp/                    # Part II
   prompts.py               # DSL spec, few-shot completion prompts (original + sign-flipped), chat prompts, validator
   gpu_exp1.py              # GPU: base vs instruct generation (completion / chat / completion_flip)
+  tinker_exp1.py           # Tinker: the same Experiment 1 arms for Inkling 2 Mini (no local GPU)
   gpu_exp2_steer.py        # GPU: layer probes, difference-in-means steering, random + negative-prompt controls
   build_probe_dataset.py   # Part I signals + in-sample factor loadings -> probe training set
   analyze.py               # Local: backtests Part II pools on Part I's panel -> data/part2/results_*.json

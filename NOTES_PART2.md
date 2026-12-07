@@ -1,6 +1,6 @@
 # Part II: Where does the shared prior come from?
 
-*Run 2026-11-29 on one Colab A100 (40 GB), about 30 Colab compute units. Part I's results are in [NOTES.md](NOTES.md).*
+*Run 2026-11-29 on one Colab A100 (40 GB), about 30 Colab compute units; Inkling 2 Mini added 2026-12-07 on Thinking Machines' Tinker service (free tier). Part I's results are in [NOTES.md](NOTES.md).*
 
 Part I found that frontier models from Anthropic, Google and OpenAI place the same bets before seeing any data: long 60-day momentum, long low volatility, short 20-day reversal. Part II asks where that comes from, using open-weight models you can look inside.
 
@@ -14,6 +14,8 @@ Part I found that frontier models from Anthropic, Google and OpenAI place the sa
 **Post-training adds something else: collapse.** In chat mode, instruct models produce the same book run after run and repeat formulas a lot, but not necessarily the textbook book.
 
 **The prior behaves like a default the model falls back to.** Push Qwen's activations along the momentum direction or a random direction of the same size, or tell it *not* to propose momentum, and its book moves *toward* the textbook prior.
+
+**Inkling 2 Mini is the most textbook and most crowded open model tested.** Its 8 seeds agree at +0.98 (completion) and +0.91 (chat), inside Part I's frontier range (+0.78 to +0.96). It leans hardest into short-term continuation (5-day reversal loading −0.92) and has the lowest breadth of any arm. In chat it never repeats a formula string, yet still lands on the same book every seed: string duplicates understate collapse.
 
 ## Experiment 1: base vs instruct
 
@@ -34,6 +36,10 @@ Part I found that frontier models from Anthropic, Google and OpenAI place the sa
 | Qwen3-8B base | +0.22 ± 0.14 | +0.03 ± 0.33 | −0.33 ± 0.24 | +0.15 ± 0.21 | 4.13 ± 0.30 | 0.00 |
 | Qwen3-8B instruct, completion | +0.29 ± 0.14 | +0.07 ± 0.14 | −0.32 ± 0.27 | +0.19 ± 0.22 | 4.76 ± 0.46 | 0.11 |
 | Qwen3-8B instruct, chat | +0.04 ± 0.12 | −0.05 ± 0.07 | −0.11 ± 0.20 | +0.69 ± 0.08 | 4.95 ± 0.33 | 0.47 |
+| Inkling-2-Mini (instruct), completion ‡ | +0.36 ± 0.03 | +0.22 ± 0.06 | −0.65 ± 0.02 | **+0.98 ± 0.01** | **2.60 ± 0.21** | 0.11 |
+| Inkling-2-Mini (instruct), chat ‡ | +0.26 ± 0.06 | +0.49 ± 0.10 | −0.46 ± 0.09 | +0.91 ± 0.04 | 3.21 ± 0.10 | 0.00 |
+
+‡ Run on Tinker, not the A100; no public base checkpoint, so no base arm or flip control. The chat arm reasons ~1,300 tokens per answer even at thinking effort 0.0, unlike the other chat arms. See "Inkling 2 Mini" below.
 
 References:
 - Part I frontier models agree with themselves at +0.78 to +0.96 raw; Random DSL scores −0.01 ± 0.19.
@@ -95,12 +101,23 @@ Reading the Qwen results:
 
 **Llama-3.1-8B-Instruct shows no measurable steering effect.** Its seeds vary by ±0.2–0.4 in every condition, and only about 30% of its chat outputs pass the syntax check. One weak echo of the Qwen result: under the negative prompt, Llama's low-vol loading turned positive (+0.33 ± 0.16 vs −0.12 ± 0.43), despite the prompt saying "avoid buying low-volatility stocks."
 
-## Not included
+## Inkling 2 Mini (Experiment 1 only, run on Tinker)
 
-**Inkling-2-Mini (Thinking Machines).**
-- transformers 5.22 doesn't recognise its architecture. It loads under 5.24.1, but every arm then ran out of memory on the 40 GB A100: loading filled about 38 GB, which is consistent with its NVFP4/MXFP8 weights being expanded on Ampere.
-- It needs a Blackwell G4 or an 80 GB A100. Both were unavailable (G4 and A100 high-mem returned 503 when Neon tried them).
-- Failure records are in `data/part2/exp1/FAILED_inkling2_mini*.txt`.
+**Why Tinker.** On the A100, transformers 5.22 didn't recognise the architecture; under 5.24.1 every arm ran out of memory (loading filled ~38 GB, consistent with NVFP4/MXFP8 weights expanded on Ampere). Failure records are in `data/part2/exp1/FAILED_inkling2_mini*.txt`. On 2026-12-07 both arms ran instead on Thinking Machines' Tinker service, free tier (`thinkingmachines/Inkling-2-Mini:peft:65536:free`), about 4 minutes in all.
+
+**Setup — same as the other models except:**
+- *Completion:* identical prompt text, encoded raw (Inkling's tokenizer has no BOS token).
+- *Chat:* Inkling's own renderer (`tml_v0`) at thinking effort 0.0, the closest thing to `enable_thinking=False`. It still reasons before every answer (~1,240–1,320 tokens on average per pool), so chat samples had a 4,096-token budget and only the final answer was parsed. No other chat arm reasoned. Part I's Carbon LOW vs MEDIUM ablation found ~10k reasoning tokens didn't change crowding, but that was a different model.
+- *Seeds:* one request per sample with its own seed (seed × 100,000 + sample index). On Tinker a seeded multi-sample request returns the same text for every sample (checked: 1 distinct of 8), which would have looked like collapse.
+- Weights are served by Tinker (NVFP4), not run locally. Experiment 2 (probes, steering) needs activations, which Tinker doesn't expose, so it was not run.
+
+**Results (8 seeds per arm, analysed by `interp/analyze.py` exactly like the other pools; all 76 existing pools reproduced unchanged):**
+- **Strongest textbook book of any open model.** Long momentum (+0.36 / +0.26), long low-vol (+0.22 / +0.49), short 20-day reversal (−0.65 / −0.46), completion / chat.
+- **Strongest short-term continuation.** 5-day reversal loading −0.92 ± 0.01 (completion) and −0.73 ± 0.07 (chat). The prompt's examples load +0.31 on this factor, so this is not imitation, though completion pools resemble the examples more than chance (mean max |r| 0.66 vs ~0.5 for Part I pools; chat 0.59).
+- **Frontier-level crowding, lowest breadth.** Seed agreement +0.98 ± 0.01 (completion) and +0.91 ± 0.04 (chat); trimmed PR 2.60 and 3.21, below every other arm (3.84–4.95).
+- **Collapse without repetition.** Chat produced 0 duplicate strings in 800 samples (Qwen 0.47, Gemma 0.35 per sample) and still agreed +0.91 across seeds. Completion and chat books correlate +0.74 ± 0.06 (64 pairs). Duplicate counts alone miss this kind of collapse.
+- **Nearest neighbours.** Inkling's completion book correlates +0.84 with Gemma-4-12B base and +0.61 with Llama base (r1 vs r1, held-out raw). Against Part I's flagship pools it sits at −0.35 to +0.40 (Carbon −0.35, Opus −0.21, Sol +0.35, Haiku +0.37), the same spread as the other open models.
+- **Direction skill.** Held-out hit rate 29% (completion r1) and 34% (chat r1), below Random DSL's 52.5%. Same caveat as Part I: correlated books tilted onto factors that lost money flip together, so this is not evidence of anti-skill.
 
 ## Caveats
 
@@ -113,7 +130,7 @@ Reading the Qwen results:
 
 ## How the data was produced, and fixes made along the way
 
-- **Code:** `interp/gpu_exp1.py` (generation) and `interp/gpu_exp2_steer.py` (probes, steering, `--seed-sweep`) on the VM; `interp/analyze.py [--only=exp1|exp2]` locally. Commands are under "Reproducing" below.
+- **Code:** `interp/gpu_exp1.py` (generation) and `interp/gpu_exp2_steer.py` (probes, steering, `--seed-sweep`) on the VM; `interp/analyze.py [--only=exp1|exp2]` locally. Inkling 2 Mini: `interp/tinker_exp1.py` on Tinker, log in `data/part2/vm_logs/inkling_tinker.log`. Commands are under "Reproducing" below.
 - **Results:** `data/part2/results_exp1.json` and `data/part2/results_exp2.json`.
 - **Raw outputs:** pools in `data/part2/exp1/` and `data/part2/exp2/`; steering vectors in `data/part2/exp2/vmom_*.npy` and `vrand_*.npy`; VM logs in `data/part2/vm_logs/`.
 
@@ -151,4 +168,10 @@ python -m interp.gpu_exp1 --models qwen3_8b_base llama31_8b_base gemma4_12b_base
 python -m interp.gpu_exp2_steer --probe-data part1_probe_dataset.json --target 100 --out-dir out_exp2
 python -m interp.gpu_exp2_steer --models qwen3_8b llama31_8b --seed-sweep 404 505 606 --target 100 --out-dir out_exp2
 ```
+**Inkling 2 Mini (Tinker, no GPU).** In any environment with `tinker` and `tinker-cookbook` (only `interp/prompts.py` is imported from this repo), signed in with `tinker auth login` or `TINKER_API_KEY`:
+```bash
+python -m interp.tinker_exp1   # 2 modes x 8 seeds -> data/part2/exp1/inkling2_mini_*.json, free tier, ~4 min
+```
+Tinker sampling is seeded per sample, but server-side numerics can still differ between runs.
+
 Then copy `out_exp1/` and `out_exp2/` to `data/part2/exp1/` and `data/part2/exp2/`. Sampling on GPU isn't bit-for-bit deterministic, so a rerun gives new pools with the same statistics, not identical files.
